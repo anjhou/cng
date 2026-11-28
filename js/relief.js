@@ -27,19 +27,26 @@ function calculateRelief(){
 }
 function flowSamples(s){return Array.from({length:81},(_,i)=>{const t=i/20,lift=(1-Math.cos(Math.PI*t))/2;return {t,lift,mass:s.peak*lift,volume:s.scfh*lift};});}
 function drawChart(){
- const svg=el('flowPlot');if(!svg)return;svg.replaceChildren();const ns='http://www.w3.org/2000/svg';
+ const svg=el('flowPlot');if(!svg)return;svg.replaceChildren();el('flowTip').hidden=true;svg.onpointermove=null;svg.onpointerleave=null;const ns='http://www.w3.org/2000/svg';
  function add(tag,attrs,txt){const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(txt!==undefined)n.textContent=txt;svg.append(n);return n;}
  const text=(x,y,t,anchor='start',fill='#17334e')=>add('text',{x,y,'font-size':8,'text-anchor':anchor,fill},t);
  if(result?.peak==null){text(150,55,'No valid selected orifice','middle');return;}
- const s=result,L=45,R=252,U=19,B=89;
- text(L,9,'lb/hr','middle','#0057c8');text(R,9,'SCFH','middle','#b91c1c');
+ const s=result,L=45,R=252,U=30,B=88;
+ text(L,9,'lb/hr','middle','#0057c8');text(R,9,'SCFH','middle','#b91c1c');text(150,9,'Valve opening (%)','middle');
  for(let i=0;i<=2;i++){const y=B-(B-U)*i/2;add('path',{d:`M${L} ${y}H${R}`,stroke:'#d5dfe8'});text(L-3,y+3,fmt(s.peak*i/2),'end','#0057c8');text(R+3,y+3,fmt(s.scfh*i/2),'start','#b91c1c');}
  const samples=flowSamples(s);
- for(let i=0;i<=8;i++){const t=i/2,x=L+(R-L)*t/4;text(x,101,String(t),'middle');}
+ for(let i=0;i<=8;i++){const t=i/2,x=L+(R-L)*t/4;text(x,101,t.toFixed(1),'middle');text(x,23,String(Math.round(50*(1-Math.cos(Math.PI*t)))),'middle');}
  text(150,116,'Time (sec) · 2 s cycle','middle');
  const pts=samples.map(p=>`${L+(R-L)*p.t/4},${B-(B-U)*p.lift}`).join(' ');
  add('polyline',{points:pts,fill:'none',stroke:'#0057c8','stroke-width':2.5,'stroke-linejoin':'round'});add('polyline',{points:pts,fill:'none',stroke:'#b91c1c','stroke-width':1.5,'stroke-dasharray':'4 4','stroke-linejoin':'round'});
- samples.filter((p,i)=>i%10===0).forEach(p=>{const n=add('circle',{cx:L+(R-L)*p.t/4,cy:B-(B-U)*p.lift,r:3,fill:'#0057c8',stroke:'#fff','stroke-width':.8,tabindex:0});const title=document.createElementNS(ns,'title');title.textContent=`${p.t.toFixed(1)} sec: ${fmt(p.mass)} lb/hr | ${fmt(p.volume)} SCFH`;n.setAttribute('aria-label',title.textContent);n.append(title);});
+ samples.filter((p,i)=>i%10===0).forEach(p=>{const n=add('circle',{cx:L+(R-L)*p.t/4,cy:B-(B-U)*p.lift,r:2.5,fill:'#0057c8',stroke:'#fff','stroke-width':.8,tabindex:0});n.setAttribute('aria-label',`${p.t.toFixed(2)} sec: ${fmt(p.mass)} lb/hr | ${fmt(p.volume)} SCFH`);n.addEventListener('focus',()=>show(p));n.addEventListener('blur',hide);});
+ const tip=el('flowTip');
+ const guide=add('path',{stroke:'#64748b','stroke-dasharray':'2 2','pointer-events':'none',visibility:'hidden'});
+ const dot=add('circle',{r:3.5,fill:'#007f86',stroke:'white','pointer-events':'none',visibility:'hidden'});
+ function show(p){const x=L+(R-L)*p.t/4,y=B-(B-U)*p.lift;guide.setAttribute('d',`M${x} ${U}V${B}`);dot.setAttribute('cx',x);dot.setAttribute('cy',y);guide.setAttribute('visibility','visible');dot.setAttribute('visibility','visible');const phase=p.t%2;const status=phase===0?'Closed':phase===1?'Fully open':phase<1?'Opening':'Closing';tip.textContent=`Time: ${p.t.toFixed(2)} sec\nMass: ${fmt(p.mass)} lb/hr\nVolume: ${fmt(p.volume)} SCFH\nOpening: ${fmt(p.lift*100,1)}% · ${status}`;tip.hidden=false;}
+ function hide(){tip.hidden=true;guide.setAttribute('visibility','hidden');dot.setAttribute('visibility','hidden');}
+ svg.onpointermove=e=>{const m=svg.getScreenCTM();if(!m)return;const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());if(pt.x<L||pt.x>R||pt.y<U-8||pt.y>B+8){hide();return;}show(samples[Math.max(0,Math.min(80,Math.round((pt.x-L)/(R-L)*80)))]);};svg.onpointerleave=hide;
+
 }
 function init(){for(let i=0;i<7;i++){const tr=document.createElement('tr');for(const o of [api526[i],api526[i+7]])for(const val of [o.letter,o.area.toFixed(3)]){const td=document.createElement('td');td.dataset.orifice=o.letter;td.textContent=val;tr.append(td);}el('orificeRows').append(tr);}
  document.querySelectorAll('input[name=valveType]').forEach(n=>n.addEventListener('change',calculateRelief));
