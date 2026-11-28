@@ -1,162 +1,48 @@
-const api526 = [
-{letter:"D", area:0.110},
-{letter:"E", area:0.196},
-{letter:"F", area:0.307},
-{letter:"G", area:0.503},
-{letter:"H", area:0.785},
-{letter:"J", area:1.287},
-{letter:"K", area:1.838},
-{letter:"L", area:2.853},
-{letter:"M", area:3.600},
-{letter:"N", area:4.340},
-{letter:"P", area:6.380},
-{letter:"Q", area:11.050},
-{letter:"R", area:16.000},
-{letter:"T", area:26.000}
-];
-
-document.querySelectorAll('input[name="valveType"]')
-.forEach(r=>{
-    r.addEventListener('change', updateBackpressure);
-});
-
-function updateBackpressure(){
-
-    const type =
-    document.querySelector(
-    'input[name="valveType"]:checked').value;
-
-    let pct = 10;
-
-    if(type==="balanced")
-        pct = 50;
-
-    if(type==="pilot")
-        pct = 90;
-
-    document.getElementById(
-    "backpressurePct").value = pct;
+'use strict';
+const api526 = ['D','E','F','G','H','J','K','L','M','N','P','Q','R','T'].map((letter,i)=>({letter,area:[.110,.196,.307,.503,.785,1.287,1.838,2.853,3.600,4.340,6.380,11.050,16,26][i]}));
+const el=id=>document.getElementById(id);
+let result=null;
+function solve(v){
+ const {W,Pset,T,MW,k,Z,Kd,Kb,bp}=v;
+ if(!Object.values(v).every(Number.isFinite)||W<=0||Pset<=0||T<=-459.67||MW<=0||k<=1||Z<=0||Kd<=0||Kd>1||Kb<=0||Kb>1||bp<0) throw Error('Check positive inputs, k > 1 and coefficients ≤ 1.');
+ const P1=1.1*Pset+14.7,P2=bp*Pset/100+14.7,r=P2/P1,rc=(2/(k+1))**(k/(k-1));
+ if(r>=1) throw Error('Backpressure must be below relieving pressure.');
+ const C=520*Math.sqrt(k*(2/(k+1))**((k+1)/(k-1)));
+ const F=r<=rc?1:Math.sqrt((r**(2/k)-r**((k+1)/k))/(rc**(2/k)-rc**((k+1)/k)));
+ const flux=C*Kd*Kb*P1*Math.sqrt(MW/((T+459.67)*Z))*F;
+ const A=W/flux, selected=api526.find(o=>o.area>=A), peak=selected?selected.area*flux:null;
+ return {...v,P1,P2,r,rc,C,F,A,selected,peak,scfh:peak===null?null:peak*379.48/MW,regime:r<=rc?'Critical':'Subcritical'};
 }
-
-function gasConstantK(k){
-
-    return Math.sqrt(
-        k *
-        Math.pow(
-            (2/(k+1)),
-            ((k+1)/(k-1))
-        )
-    );
-}
-
-function findApi526(requiredArea){
-
-    for(let i=0;i<api526.length;i++){
-
-        if(api526[i].area >= requiredArea){
-            return api526[i];
-        }
-    }
-
-    return {
-        letter:"Larger Than T",
-        area:requiredArea
-    };
-}
-
+const fmt=(x,d=0)=>x.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
 function calculateRelief(){
-
-    const W =
-    parseFloat(document.getElementById("W").value);
-
-    const Pset =
-    parseFloat(document.getElementById("Pset").value);
-
-    const TdegF =
-    parseFloat(document.getElementById("T").value);
-
-    const MW =
-    parseFloat(document.getElementById("MW").value);
-
-    const k =
-    parseFloat(document.getElementById("k").value);
-
-    const Z =
-    parseFloat(document.getElementById("Z").value);
-
-    const Kd =
-    parseFloat(document.getElementById("Kd").value);
-
-    const Kb =
-    parseFloat(document.getElementById("Kb").value);
-
-    const bpPct =
-    parseFloat(
-    document.getElementById("backpressurePct").value);
-
-    const backpressure =
-    Pset * bpPct / 100;
-
-    /*
-      API relief pressure
-      10% overpressure assumed
-    */
-    const P1 =
-    (Pset * 1.10) + 14.7;
-
-    const T =
-    TdegF + 459.67;
-
-    const C =
-    520 * gasConstantK(k);
-
-    /*
-      API 520 gas sizing
-      W = C*Kd*Kb*A*P1*sqrt(MW/(T*Z))
-
-      Solve for A
-    */
-
-    const A =
-    W /
-    (
-        C *
-        Kd *
-        Kb *
-        P1 *
-        Math.sqrt(
-            MW/(T*Z)
-        )
-    );
-
-    const diameter =
-    Math.sqrt(
-        4*A/Math.PI
-    );
-
-    const api =
-    findApi526(A);
-
-    document.getElementById("area")
-    .innerHTML = A.toFixed(4);
-
-    document.getElementById("diameter")
-    .innerHTML = diameter.toFixed(4);
-
-    document.getElementById("orifice")
-    .innerHTML =
-    api.letter +
-    " (" +
-    api.area.toFixed(3) +
-    " in²)";
-
-    document.getElementById("relievingPressure")
-    .innerHTML =
-    P1.toFixed(2);
-
-    document.getElementById("backpressure")
-    .innerHTML =
-    backpressure.toFixed(2);
+ try{
+ const v=Object.fromEntries(['W','Pset','T','MW','k','Z','Kd','Kb'].map(id=>[id,el(id).valueAsNumber]));v.bp=el('backpressurePct').valueAsNumber;
+ result=solve(v);const s=result;const type=document.querySelector('input[name=valveType]:checked').value;
+ el('area').textContent=fmt(s.A,4);el('diameter').textContent=fmt(Math.sqrt(4*s.A/Math.PI),4);el('orifice').textContent=s.selected?`${s.selected.letter} (${s.selected.area.toFixed(3)})`:'Larger than T';el('relievingPressure').textContent=fmt(s.P1,2);el('backpressure').textContent=fmt(s.P2-14.7,2);
+ el('regime').textContent=`${s.regime} · r ${s.r.toFixed(3)} / rc ${s.rc.toFixed(3)} · F ${s.F.toFixed(3)}`;
+ el('orificeStatus').textContent=s.selected?'Selected: '+s.selected.letter+' · Verify vendor limits':'No standard orifice fits.';
+ el('rvTip').textContent=`Valve: ${type}\nSet / full-open: ${fmt(s.Pset,1)} / ${fmt(s.Pset*1.1,1)} psig\nBackpressure: ${fmt(s.P2-14.7,1)} psig; Kb ${s.Kb}\n${s.regime}; r ${s.r.toFixed(3)}; rc ${s.rc.toFixed(3)}\nOrifice: ${s.selected?.letter||'None'}\nPeak: ${s.peak===null?'Unavailable':fmt(s.peak)+' lb/hr | '+fmt(s.scfh)+' SCFH'}\nInitial / final: ${s.peak===null?'Unavailable':'0 lb/hr | 0 SCFH'}\nIllustrative cycle; vendor verification required.`;
+ }catch(e){result=null;for(const id of ['area','diameter','orifice','relievingPressure','backpressure','regime'])el(id).textContent='—';el('orificeStatus').textContent=e.message;el('rvTip').textContent=e.message;}
+ document.querySelectorAll('[data-orifice]').forEach(td=>td.classList.toggle('selected-orifice',td.dataset.orifice===result?.selected?.letter));drawChart();
 }
-
-calculateRelief();
+function flowSamples(s){return Array.from({length:81},(_,i)=>{const t=i/20,lift=(1-Math.cos(Math.PI*t))/2;return {t,lift,mass:s.peak*lift,volume:s.scfh*lift};});}
+function drawChart(){
+ const svg=el('flowPlot');if(!svg)return;svg.replaceChildren();const ns='http://www.w3.org/2000/svg';
+ function add(tag,attrs,txt){const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(txt!==undefined)n.textContent=txt;svg.append(n);return n;}
+ const text=(x,y,t,anchor='start',fill='#17334e')=>add('text',{x,y,'font-size':8,'text-anchor':anchor,fill},t);
+ if(result?.peak==null){text(150,55,'No valid selected orifice','middle');return;}
+ const s=result,L=45,R=252,U=19,B=89;
+ text(L,9,'lb/hr','middle','#0057c8');text(R,9,'SCFH','middle','#b91c1c');
+ for(let i=0;i<=2;i++){const y=B-(B-U)*i/2;add('path',{d:`M${L} ${y}H${R}`,stroke:'#d5dfe8'});text(L-3,y+3,fmt(s.peak*i/2),'end','#0057c8');text(R+3,y+3,fmt(s.scfh*i/2),'start','#b91c1c');}
+ const samples=flowSamples(s);
+ for(let i=0;i<=8;i++){const t=i/2,x=L+(R-L)*t/4;text(x,101,String(t),'middle');}
+ text(150,116,'Time (sec) · 2 s cycle','middle');
+ const pts=samples.map(p=>`${L+(R-L)*p.t/4},${B-(B-U)*p.lift}`).join(' ');
+ add('polyline',{points:pts,fill:'none',stroke:'#0057c8','stroke-width':2.5,'stroke-linejoin':'round'});add('polyline',{points:pts,fill:'none',stroke:'#b91c1c','stroke-width':1.5,'stroke-dasharray':'4 4','stroke-linejoin':'round'});
+ samples.filter((p,i)=>i%10===0).forEach(p=>{const n=add('circle',{cx:L+(R-L)*p.t/4,cy:B-(B-U)*p.lift,r:3,fill:'#0057c8',stroke:'#fff','stroke-width':.8,tabindex:0});const title=document.createElementNS(ns,'title');title.textContent=`${p.t.toFixed(1)} sec: ${fmt(p.mass)} lb/hr | ${fmt(p.volume)} SCFH`;n.setAttribute('aria-label',title.textContent);n.append(title);});
+}
+function init(){for(let i=0;i<7;i++){const tr=document.createElement('tr');for(const o of [api526[i],api526[i+7]])for(const val of [o.letter,o.area.toFixed(3)]){const td=document.createElement('td');td.dataset.orifice=o.letter;td.textContent=val;tr.append(td);}el('orificeRows').append(tr);}
+ document.querySelectorAll('input[name=valveType]').forEach(n=>n.addEventListener('change',calculateRelief));
+ el('toggleFlow').addEventListener('click',()=>{const chart=el('flowChart'),graphic=el('valveGraphic');chart.hidden=!chart.hidden;graphic.hidden=!chart.hidden;el('toggleFlow').textContent=chart.hidden?'Show Flow Chart':'Show Relief Valve';el('toggleFlow').setAttribute('aria-pressed',String(!chart.hidden));drawChart();});calculateRelief();}
+if(typeof document!=='undefined')init();
+if(typeof module!=='undefined')module.exports={solve,flowSamples};
