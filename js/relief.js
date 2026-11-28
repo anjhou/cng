@@ -11,7 +11,7 @@ function solve(v){
  const F=r<=rc?1:Math.sqrt((r**(2/k)-r**((k+1)/k))/(rc**(2/k)-rc**((k+1)/k)));
  const flux=C*Kd*Kb*P1*Math.sqrt(MW/((T+459.67)*Z))*F;
  const A=W/flux, selected=api526.find(o=>o.area>=A), peak=selected?selected.area*flux:null;
- return {...v,P1,P2,r,rc,C,F,A,selected,peak,scfh:peak===null?null:peak*379.48/MW,regime:r<=rc?'Critical':'Subcritical'};
+ return {...v,P1,P2,r,rc,C,F,A,selected,peak,criticalPeak:selected?selected.area*flux/F:null,scfh:peak===null?null:peak*379.48/MW,regime:r<=rc?'Critical':'Subcritical'};
 }
 const fmt=(x,d=0)=>x.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
 function calculateRelief(){
@@ -21,7 +21,7 @@ function calculateRelief(){
  el('area').textContent=fmt(s.A,4);el('diameter').textContent=fmt(Math.sqrt(4*s.A/Math.PI),4);el('orifice').textContent=s.selected?`${s.selected.letter} (${s.selected.area.toFixed(3)})`:'Larger than T';el('relievingPressure').textContent=fmt(s.P1,2);el('backpressure').textContent=fmt(s.P2-14.7,2);
  el('regime').textContent=`${s.regime} · r ${s.r.toFixed(3)} / rc ${s.rc.toFixed(3)} · F ${s.F.toFixed(3)}`;
  el('orificeStatus').textContent=s.selected?'Selected: '+s.selected.letter+' · Verify vendor limits':'No standard orifice fits.';
- el('rvTip').textContent=`Valve: ${type}\nSet / full-open: ${fmt(s.Pset,1)} / ${fmt(s.Pset*1.1,1)} psig\nBackpressure: ${fmt(s.P2-14.7,1)} psig; Kb ${s.Kb}\n${s.regime}; r ${s.r.toFixed(3)}; rc ${s.rc.toFixed(3)}\nOrifice: ${s.selected?.letter||'None'}\nPeak: ${s.peak===null?'Unavailable':fmt(s.peak)+' lb/hr | '+fmt(s.scfh)+' SCFH'}\nInitial / final: ${s.peak===null?'Unavailable':'0 lb/hr | 0 SCFH'}\nIllustrative cycle; vendor verification required.`;
+ el('rvTip').textContent=`Valve: ${type}\nSet / full-open: ${fmt(s.Pset,1)} / ${fmt(s.Pset*1.1,1)} psig\nBackpressure: ${fmt(s.P2-14.7,1)} psig; Kb ${s.Kb}\n${s.regime}; r ${s.r.toFixed(3)}; rc ${s.rc.toFixed(3)}\nOrifice: ${s.selected?.letter||'None'}\nPeak: ${s.peak===null?'Unavailable':fmt(s.peak)+' lb/hr | '+fmt(s.scfh)+' SCFH'}\nCritical capacity: ${s.criticalPeak===null?'Unavailable':fmt(s.criticalPeak)+' lb/hr | '+fmt(s.criticalPeak*379.48/s.MW)+' SCFH'}\nIllustrative cycle; vendor verification required.`;
  }catch(e){result=null;for(const id of ['area','diameter','orifice','relievingPressure','backpressure','regime'])el(id).textContent='—';el('orificeStatus').textContent=e.message;el('rvTip').textContent=e.message;}
  document.querySelectorAll('[data-orifice]').forEach(td=>td.classList.toggle('selected-orifice',td.dataset.orifice===result?.selected?.letter));drawChart();
 }
@@ -43,7 +43,7 @@ function drawChart(){
  const tip=el('flowTip');
  const guide=add('path',{stroke:'#64748b','stroke-dasharray':'2 2','pointer-events':'none',visibility:'hidden'});
  const dot=add('circle',{r:3.5,fill:'#007f86',stroke:'white','pointer-events':'none',visibility:'hidden'});
- function show(p){const x=L+(R-L)*p.t/4,y=B-(B-U)*p.lift;guide.setAttribute('d',`M${x} ${U}V${B}`);dot.setAttribute('cx',x);dot.setAttribute('cy',y);guide.setAttribute('visibility','visible');dot.setAttribute('visibility','visible');const phase=p.t%2;const status=phase===0?'Closed':phase===1?'Fully open':phase<1?'Opening':'Closing';tip.textContent=`Time: ${p.t.toFixed(2)} sec\nMass: ${fmt(p.mass)} lb/hr\nVolume: ${fmt(p.volume)} SCFH\nOpening: ${fmt(p.lift*100,1)}% · ${status}`;tip.hidden=false;}
+ function show(p){const x=L+(R-L)*p.t/4,y=B-(B-U)*p.lift;guide.setAttribute('d',`M${x} ${U}V${B}`);dot.setAttribute('cx',x);dot.setAttribute('cy',y);guide.setAttribute('visibility','visible');dot.setAttribute('visibility','visible');const phase=p.t%2;const status=phase===0?'Closed':phase===1?'Fully open':phase<1?'Opening':'Closing';tip.textContent=`Time: ${p.t.toFixed(2)} sec\nMass: ${fmt(p.mass)} lb/hr\nVolume: ${fmt(p.volume)} SCFH\nOpening: ${fmt(p.lift*100,1)}% · ${status}\nRegime: ${s.regime}\nCritical capacity: ${fmt(s.criticalPeak*p.lift)} lb/hr | ${fmt(s.criticalPeak*p.lift*379.48/s.MW)} SCFH`;tip.hidden=false;}
  function hide(){tip.hidden=true;guide.setAttribute('visibility','hidden');dot.setAttribute('visibility','hidden');}
  svg.onpointermove=e=>{const m=svg.getScreenCTM();if(!m)return;const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());if(pt.x<L||pt.x>R||pt.y<U-8||pt.y>B+8){hide();return;}show(samples[Math.max(0,Math.min(80,Math.round((pt.x-L)/(R-L)*80)))]);};svg.onpointerleave=hide;
 
@@ -52,6 +52,6 @@ function init(){for(let i=0;i<7;i++){const tr=document.createElement('tr');for(c
  const presets={conventional:10,balanced:50,pilot:90};
  document.querySelectorAll('input[name=valveType]').forEach(n=>n.addEventListener('change',()=>{if(n.checked){el('backpressurePct').value=presets[n.value];calculateRelief();}}));
  el('backpressurePct').addEventListener('change',calculateRelief);
- el('toggleFlow').addEventListener('click',()=>{const chart=el('flowChart'),graphic=el('valveGraphic');chart.hidden=!chart.hidden;graphic.hidden=!chart.hidden;el('toggleFlow').textContent=chart.hidden?'Show Flow Chart':'Show Relief Valve';el('toggleFlow').setAttribute('aria-pressed',String(!chart.hidden));drawChart();});calculateRelief();}
+ function toggleView(){const chart=el('flowChart'),graphic=el('valveGraphic');chart.hidden=!chart.hidden;graphic.hidden=!chart.hidden;el('toggleFlow').textContent=chart.hidden?'Show Flow Chart':'Show Relief Valve';el('toggleFlow').setAttribute('aria-pressed',String(!chart.hidden));drawChart();} let timer;function restart(){clearInterval(timer);timer=setInterval(toggleView,6000);} el('toggleFlow').addEventListener('click',()=>{toggleView();restart();});calculateRelief();restart();}
 if(typeof document!=='undefined')init();
 if(typeof module!=='undefined')module.exports={solve,flowSamples};
