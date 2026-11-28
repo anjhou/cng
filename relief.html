@@ -1,195 +1,244 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Relief Valve Sizing Calculator</title>
+<link href="/static/css/global-styles.css?v=20261125p2" rel="stylesheet"/><script defer="" src="/static/js/global.js?v=20261125p2"></script><style>.relief-main{max-width:1320px!important;margin:auto;padding:22px 20px!important;color:#17334e}.relief-hero{background:linear-gradient(120deg,#0b1e39,#1f3b5c);border-radius:8px;padding:20px 24px!important;margin:0 0 18px!important;color:white}.relief-hero h1{color:white!important;font-size:clamp(1.4rem,3vw,2rem);margin:6px 0}.relief-hero small{color:#b9e7e5;font-weight:700;letter-spacing:1px}.relief-hero p{margin:4px 0}.relief-main .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.relief-main .panel{background:white;border:1px solid #d5dfe8;border-radius:7px;padding:16px;min-width:0}.relief-main h2{color:#0b1e39;font-size:1.2rem;margin:0 0 12px}.relief-main label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}.relief-main input[type=number]{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #aab8c7;border-radius:5px;color:#0b1e39;background:#fff;font:inherit}.relief-main .radio-group{display:flex;flex-wrap:wrap;gap:6px 15px}.relief-main .radio-group>label:first-child{flex-basis:100%}.relief-main .radio-group input{width:auto;accent-color:#007f86}.relief-main button{width:100%;margin-top:16px;padding:11px;background:#007078;color:white!important;border:0;border-radius:5px;font-weight:700;cursor:pointer}.relief-main button:hover{background:#005c62}.relief-main table{width:100%;border-collapse:collapse;font-size:14px}.relief-main thead th{background:#0b1e39!important;color:white!important;font-weight:700;text-align:left}.relief-main th,.relief-main td{padding:10px 8px;border:1px solid #d5dfe8}.relief-main tbody th{text-align:left;font-weight:600;background:transparent;color:#17334e}.relief-main tbody tr:nth-child(even){background:#eaf0f5}.relief-main tbody tr:nth-child(odd){background:#f7f9fb}.relief-main tbody td:nth-child(2){font-weight:700;color:#007078;text-align:right;font-variant-numeric:tabular-nums}.relief-note{font-size:12px;line-height:1.5;color:#40536b}.relief-main :focus-visible{outline:2px solid #007f86;outline-offset:2px}@media(max-width:760px){.relief-main .grid{grid-template-columns:1fr}.relief-main{padding:12px!important}}
+.relief-main .grid{width:640px;max-width:100%;height:380px;box-sizing:border-box;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch;margin:0 auto;}
+.relief-main .grid .panel{padding:8px;box-sizing:border-box;min-height:0;overflow:auto;}
+.relief-main .grid h2{font-size:14px;line-height:18px;margin:0 0 5px;}
+.relief-main .relief-field{display:grid;grid-template-columns:minmax(0,1fr) 76px;align-items:center;gap:5px;margin:0 0 3px;}
+.relief-main .relief-field label{font-size:11px;line-height:13px;margin:0;}
+.relief-main .relief-field input[type=number]{height:23px;padding:2px 4px;font-size:12px;line-height:16px;margin:0;}
+.relief-main .radio-group{gap:2px 7px;margin:4px 0;}.relief-main .radio-group label{font-size:10px;line-height:14px;margin:0;display:flex;align-items:center;gap:2px;}.relief-main .radio-group input{margin:0;}
+.relief-main .grid button{margin:5px 0 0;padding:5px;height:28px;font-size:12px;}
+.relief-main .grid table{font-size:11px;line-height:13px;margin:0;}.relief-main .grid th,.relief-main .grid td{padding:3px 4px;}.relief-main .grid tbody th{font-size:11px;}.relief-main .grid td{white-space:nowrap;}
+.relief-main .orifice-ref h3{font-size:12px;margin:8px 0 4px;color:#0b1e39;}.relief-main .orifice-ref th,.relief-main .orifice-ref td{padding:2px 4px;text-align:center;}.relief-main .orifice-ref td.selected-orifice{background:#0047bb!important;color:#fff!important;font-weight:800;animation:orificePulse 2s step-end infinite;}
+@keyframes orificePulse{0%,100%{background:#0047bb}50%{background:#b91c1c}}
+/* Animation overrides normal table cell background without changing text contrast. */
+.relief-main .orifice-ref td.selected-orifice{background-color:#0047bb; background:unset!important;animation:orificePulse 2s step-end infinite;}
+@keyframes orificePulse{0%,100%{box-shadow:inset 0 0 0 100px #0047bb}50%{box-shadow:inset 0 0 0 100px #b91c1c}}
+@media(prefers-reduced-motion:reduce){.relief-main .orifice-ref td.selected-orifice{animation:none;box-shadow:inset 0 0 0 100px #0047bb;}}
+#orificeStatus{font-size:10px;line-height:13px;margin:4px 0;color:#17334e;}.relief-main>.relief-note{max-width:640px;margin:8px auto;}
+@media(max-width:660px){.relief-main .grid{height:auto;grid-template-columns:1fr;}.relief-main .grid .panel{overflow:visible;}}
 
-<style>
-body{
-    font-family:Arial,Helvetica,sans-serif;
-    background:#f4f6f9;
-    margin:20px;
-}
-
-.container{
-    max-width:1100px;
-    margin:auto;
-}
-
-h2{
-    text-align:center;
-}
-
-.grid{
-    display:grid;
-    grid-template-columns: 1fr 1fr;
-    gap:20px;
-}
-
-.panel{
-    background:white;
-    padding:20px;
-    border-radius:8px;
-    box-shadow:0 0 8px rgba(0,0,0,0.1);
-}
-
-label{
-    display:block;
-    margin-top:10px;
-    font-weight:bold;
-}
-
-input{
-    width:100%;
-    padding:8px;
-    box-sizing:border-box;
-}
-
-.radio-group{
-    margin-top:10px;
-}
-
-.radio-group label{
-    display:inline-block;
-    margin-right:15px;
-    font-weight:normal;
-}
-
-button{
-    margin-top:20px;
-    width:100%;
-    padding:12px;
-    background:#1976d2;
-    color:white;
-    border:none;
-    border-radius:5px;
-    cursor:pointer;
-}
-
-button:hover{
-    background:#125aa0;
-}
-
-.result{
-    font-size:18px;
-    margin-top:10px;
-}
-
-.result span{
-    font-weight:bold;
-    color:#1565c0;
-}
-</style>
-</head>
-
-<body>
-
-<div class="container">
-
-<h2>API 520 Gas/Vapor Relief Valve Sizing</h2>
-
+.relief-main .grid .panel{padding:7px;}
+.relief-main .grid h2{font-size:12.5px;line-height:16px;margin:0 0 4px;}
+.relief-main .relief-field{margin-bottom:1px;}
+.relief-main .relief-field input[type=number]{height:19px;padding:0 4px;font-size:11px;line-height:15px;}
+.relief-main .radio-group{margin:3px 0;gap:0 5px;}
+.relief-main .radio-group label{line-height:12px;font-size:10px;}
+.relief-main .grid button{height:23px;margin:3px 0 0;padding:2px;}
+.relief-main .sizing-equation{margin:5px 0 0;padding:4px 5px;border:1px solid #d5dfe8;border-radius:4px;background:#f4f7fa;font-size:10px;line-height:12px;color:#17334e;}
+.relief-main .sizing-equation h3{font-size:10px;line-height:12px;margin:0 0 2px;color:#0b1e39;}
+.relief-main .sizing-equation .formula{font-size:11px;font-weight:700;line-height:14px;color:#007078;}
+.relief-main .sizing-equation sub,.relief-main .sizing-equation sup{font-size:75%;line-height:0;}
+.relief-main .grid th,.relief-main .grid td{padding:2px 4px;}
+</style></head>
+<body class="hce-page">
+<div id="header"><header class="site-header">
+<div class="header-top">
+<h1 style="color:#ffffff;">Houston Chemical and Energy AI Consulting</h1>
+<!-- Hamburger Button -->
+<button aria-label="Toggle navigation" class="nav-toggle" id="navToggle">
+            ☰
+        </button>
+</div>
+<!-- Collapsible Navigation -->
+<nav class="nav-collapsed" id="navMenu">
+<!-- Home Dropdown -->
+<div class="dropdown">
+<button class="dropdown-btn">Home</button>
+<div class="dropdown-content">
+<a href="index.html">Home</a>
+<a href="contact.html">Contact</a>
+<a href="about.html">About</a>
+<a href="search.html">Search</a>
+<a href="vendor.html">Vendor</a>
+<a href="training1.html">Training</a>
+</div>
+</div>
+<!-- Subscription Dropdown -->
+<div class="dropdown">
+<button class="dropdown-btn">Subscription</button>
+<div class="dropdown-content">
+<a href="price.html">Prices</a>
+<a href="market.html">Market</a>
+<a href="fuel.html">Fuels</a>
+<a href="chem.html">Chemicals</a>
+<a href="ener.html">Energy</a>
+<a href="quality.html">Quality</a>
+<a href="spec.html">Specifications</a>
+<a href="training1.html">Get-Started</a>
+</div>
+</div>
+<!-- Services Dropdown -->
+<div class="dropdown">
+<button class="dropdown-btn">Services</button>
+<div class="dropdown-content">
+<!-- Subscription Nested Dropdown -->
+<div class="dropdown nested">
+<button class="dropdown-btn">Subscription</button>
+<div class="dropdown-content">
+<a href="price.html">Prices</a>
+<a href="market.html">Market</a>
+<a href="fuel.html">Fuels</a>
+<a href="chem.html">Chemicals</a>
+<a href="ener.html">Energy</a>
+<a href="quality.html">Quality</a>
+<a href="spec.html">Specifications</a>
+<a href="training1.html">Get-Started</a>
+</div>
+</div>
+<a href="product.html">Front End Dev</a>
+<a href="FEED.html">FEED</a>
+<a href="licensor.html">License</a>
+<a href="technology.html">Technology</a>
+<a href="Vendors.html">Fabricator</a>
+<a href="Vendors.html">Vendors</a>
+<!-- EPC Nested Dropdown -->
+<div class="dropdown nested">
+<button class="dropdown-btn nested-btn">EPC</button>
+<div class="dropdown-content nested-content">
+<a href="cngpfd.html">PFD-Pellet</a>
+<a href="pfd-template.html">PFD-View</a>
+<a href="FEED.html">FEED</a>
+<a href="Modeling.html">Modeling</a>
+<a href="Study.html">Study</a>
+<a href="Relief.html">Relief</a>
+<a href="Project-Control.html">Project Control</a>
+<a href="Instrumentation.html">Instrumentation</a>
+<a href="Model-Review.html">Model Review</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Tools Dropdown -->
+<div class="dropdown">
+<button class="dropdown-btn">Tools </button>
+<div class="dropdown-content">
+<a href="tools.html">Sustainability Tools</a>
+<a href="gtg-lng-power.html">Gas turbine Power - LNG Plant</a>
+<a href="ethylene-glycol.html">Ethylene Glycol (EG)</a>
+<a href="pet-polyester.html">PET Resin –Polyester Fiber</a>
+<a href="pta-plant.html">Purified Terephthalic Acid (PTA)</a>
+<a href="acetic-acid.html">Acetic Acid (AA)</a>
+<a href="pp-plant.html">Polypropylene (PP)</a>
+<a href="ethylene-oxide.html">Ethylene Oxide (EO)</a>
+<a href="lldpe-plant.html">LLDPE</a>
+<a href="cryogenic-air-separation.html">N2O2</a>
+<a href="river-water-treatment.html">Demineralized Water (DMW)</a>
+<a href="desalination-plant.html">Desalination Plant (DSAL)</a>
+<a href="ethane-cracker.html">Ethane-Cracker (EC) </a>
+<a href="refinery-plant.html">Refinery (REF)</a>
+<a href="lng-plant.html">LNG </a>
+<a href="mru.html">Mercury Removal (MRU)</a>
+<a href="ngl-fractionation.html">NGL-Frac</a>
+<a href="molecular-sieve-beds.html">Molecular-Sieve-Dehy</a>
+<a href="glycol-dehydrator.html">Glycol-dehyd.</a>
+<a href="amine.html">Amine Sweetening (ASW).</a>
+<a href="property.html">Property</a>
+<a href="Crude-Tower.html">Crude-Tower</a>
+<a href="column.html">Column Hydraulic</a>
+<a href="pipe.html">Pipe Size</a>
+<a href="relief.html">Relief Valve</a>
+<a href="hex.html">HEX-HTR-CLR</a>
+<a href="rotating.html">Rotating Equipment</a>
+<a href="System-design.html">System Design</a>
+<a href="Flowsheet.html">Flowsheet</a>
+<a href="Quiz.html">EIT-Quiz</a>
+<a href="Quiz.html">PE-Quiz</a>
+<a href="diesel-blend-optimizer.html">ULSD blender</a>
+<a href="gasoline-blender.html">Gasoline blender</a>
+<a href="conversion.html">Unit Conversion</a>
+</div>
+</div>
+<!-- Articles Dropdown -->
+<div class="dropdown">
+<button class="dropdown-btn">Leaders’ Pulse</button>
+<div class="dropdown-content">
+<a href="eia-demand.html">EIA-demand</a>
+<a href="eia-supply.html">EIA-supply</a>
+<a href="eia-prices.html">EIA-prices</a>
+<a href="prices.html">Prices</a>
+<a href="economics.html">Economics</a>
+<a href="project-risk.html">Project</a>
+<a href="Chemicals.html">Chemicals</a>
+<a href="aromatics.html">Aromatics(C6-C8)</a>
+<a href="Upstream.html">Oil&amp;Gas</a>
+<a href="Midstream.html">H2-LNG-to-C5</a>
+<a href="Downstream.html">Refined Products</a>
+<a href="Renewal.html">Renewal</a>
+<a href="Coal.html">Coal</a>
+<a href="us-energy.html">USA Energy</a>
+<a href="Fuel-quality.html">Fuel Quality</a>
+<a href="quality-map.html">Quality Map</a>
+<a href="Transportation.html">Transportation</a>
+</div>
+</div>
+<!-- Contact / about US Dropdown -->
+<div class="dropdown">
+<button class="dropdown-btn">Contact</button>
+<div class="dropdown-content">
+<a href="contact.html">Contact</a>
+<a href="search.html">Search</a>
+<a href="vendor.html">Vendor</a>
+<a href="training1.html">Training</a>
+<a href="about.html">About</a>
+</div>
+</div>
+</nav>
+</header></div><main class="relief-main" id="main">
+<section class="relief-hero"><small>ENGINEERING TOOLS · PROCESS SAFETY</small><h1>API 520 Gas/Vapor Relief Valve Sizing</h1><p>Gas and vapor relief valve sizing · US customary units</p></section>
 <div class="grid">
+<div class="panel"><h2>Relief Valve Design Input</h2>
+<div class="relief-field"><label for="W">Relief Load (lb/hr)</label><input id="W" type="number" value="10000"/></div>
 
-<div class="panel">
+<div class="relief-field"><label for="Pset">Set Pressure (psig)</label><input id="Pset" type="number" value="100"/></div>
 
-<label>Relief Load (lb/hr)</label>
-<input type="number" id="W" value="10000">
+<div class="relief-field"><label for="T">Relieving Temperature (°F)</label><input id="T" type="number" value="100"/></div>
 
-<label>Set Pressure (psig)</label>
-<input type="number" id="Pset" value="100">
+<div class="relief-field"><label for="MW">Molecular Weight (MW)</label><input id="MW" type="number" value="20"/></div>
 
-<label>Relieving Temperature (°F)</label>
-<input type="number" id="T" value="100">
+<div class="relief-field"><label for="k">Specific Heat Ratio (k = Cp/Cv)</label><input id="k" step="0.01" type="number" value="1.30"/></div>
 
-<label>Molecular Weight (MW)</label>
-<input type="number" id="MW" value="20">
+<div class="relief-field"><label for="Z">Compressibility Factor (Z)</label><input id="Z" step="0.01" type="number" value="1.00"/></div>
 
-<label>Specific Heat Ratio (k = Cp/Cv)</label>
-<input type="number" step="0.01" id="k" value="1.30">
+<div class="relief-field"><label for="Kd">Discharge Coefficient (Kd)</label><input id="Kd" step="0.01" type="number" value="0.975"/></div>
 
-<label>Compressibility Factor (Z)</label>
-<input type="number" step="0.01" id="Z" value="1.00">
+<div class="relief-field"><label for="Kb">Backpressure Correction Factor (Kb)</label><input id="Kb" step="0.01" type="number" value="1.0"/></div>
 
-<label>Discharge Coefficient (Kd)</label>
-<input type="number" step="0.01" id="Kd" value="0.975">
 
-<label>Backpressure Correction Factor (Kb)</label>
-<input type="number" step="0.01" id="Kb" value="1.0">
+<div class="relief-field"><label for="backpressurePct">Backpressure (% of Set Pressure)</label><input id="backpressurePct" type="number" value="10"/></div>
 
 <div class="radio-group">
-
 <label><b>Valve Type</b></label>
-
 <label>
-<input type="radio"
-       name="valveType"
-       value="conventional"
-       checked>
+<input checked="" name="valveType" type="radio" value="conventional"/>
 Conventional
 </label>
-
 <label>
-<input type="radio"
-       name="valveType"
-       value="balanced">
+<input name="valveType" type="radio" value="balanced"/>
 Balanced Bellows
 </label>
-
 <label>
-<input type="radio"
-       name="valveType"
-       value="pilot">
+<input name="valveType" type="radio" value="pilot"/>
 Pilot Operated
 </label>
-
+</div><button onclick="calculateRelief(); highlightOrifice();">Calculate</button>
+<section class="sizing-equation" aria-label="Sizing equation used"><h3>Gas/vapor sizing equation — US units</h3><div class="formula">A = W √(TZ/MW) / (C K<sub>d</sub> K<sub>b</sub> P<sub>1</sub>)</div><div>C = 520 √[k(2/(k+1))<sup>(k+1)/(k−1)</sup>]</div><div>P<sub>1</sub> = 1.10 P<sub>set</sub> + 14.7; T = T<sub>°F</sub> + 459.67</div><div>A: in²; W: lb/hr; MW: lb/lbmol; T: °R</div><div>P<sub>1</sub>: psia; P<sub>set</sub>: psig; Z, k, K<sub>d</sub>, K<sub>b</sub>: unitless</div><div>d = √(4A/π) (in); P<sub>b</sub> = P<sub>set</sub> × BP% / 100 (psig)</div></section>
 </div>
-
-<label>Backpressure (% of Set Pressure)</label>
-<input type="number" id="backpressurePct" value="10">
-
-<button onclick="calculateRelief()">
-Calculate Relief Valve Size
-</button>
-
-</div>
-
 <div class="panel">
-
-<h3>Results</h3>
-
-<div class="result">
-Required Area:
-<span id="area">-</span> in²
-</div>
-
-<div class="result">
-Equivalent Diameter:
-<span id="diameter">-</span> in
-</div>
-
-<div class="result">
-API 526 Orifice:
-<span id="orifice">-</span>
-</div>
-
-<div class="result">
-Relieving Pressure:
-<span id="relievingPressure">-</span> psia
-</div>
-
-<div class="result">
-Actual Backpressure:
-<span id="backpressure">-</span> psig
-</div>
-
-</div>
-
-</div>
-
-</div>
-
+<h2>Relief Valve Orifice Calculation Results</h2>
+<table><thead><tr><th scope="col">Parameter</th><th scope="col">Result</th><th scope="col">Units</th></tr></thead><tbody><tr><th scope="row">Required Area</th><td><span id="area">-</span></td><td>in²</td></tr><tr><th scope="row">Equivalent Diameter</th><td><span id="diameter">-</span></td><td>in</td></tr><tr><th scope="row">API 526 Orifice</th><td><span id="orifice">-</span></td><td>—</td></tr><tr><th scope="row">Relieving Pressure</th><td><span id="relievingPressure">-</span></td><td>psia</td></tr><tr><th scope="row">Actual Backpressure</th><td><span id="backpressure">-</span></td><td>psig</td></tr></tbody></table><section aria-label="API 526 orifice reference" class="orifice-ref"><h3>API 526 — Effective orifice areas (in²)</h3><table><thead><tr><th>Orifice</th><th>Area</th><th>Orifice</th><th>Area</th></tr></thead><tbody id="orificeRows"></tbody></table><p id="orificeStatus" role="status">Press Calculate to highlight the selected orifice.</p></section></div>
+</div><p class="relief-note">Preliminary screening only. Existing calculation assumes 10% overpressure and critical gas flow. Verify flow regime, applicable correction factors, allowable backpressure and vendor-certified capacity before design use.</p>
+</main><div id="footer"><footer class="hce-footer"><div class="hce-footer-grid"><div><strong>Houston Chemical &amp; Energy</strong><p>Engineering, industrial intelligence and digital technology.</p><p>Houston, Texas, USA</p></div><div><strong>Solutions</strong><a href="/consulting.html">Consulting</a><a href="/industries.html">Industries</a><a href="/engineering-tools.html">Engineering tools</a></div><div><strong>Resources</strong><a href="/intelligence.html">Market intelligence</a><a href="/databases.html">Global databases</a><a href="/subs.html">Subscriptions</a></div><div><strong>Company</strong><a href="/about.html">About us</a><a href="/contact.html">Contact</a><a href="/disclaimer.html">Engineering disclaimer</a></div></div><div class="hce-footer-bottom">© 2026 Houston Chemical &amp; Energy. All rights reserved.</div></footer></div>
 <script src="js/relief.js"></script>
-
-</body>
+<script>
+const rows=document.getElementById('orificeRows');
+for(let i=0;i<7;i++){const tr=document.createElement('tr');for(const item of [api526[i],api526[i+7]]){for(const value of [item.letter,item.area.toFixed(3)]){const td=document.createElement('td');td.dataset.orifice=item.letter;td.textContent=value;tr.append(td);}}rows.append(tr);}
+function highlightOrifice(){const output=document.getElementById('orifice').textContent.trim();const letter=output.split(' ')[0];const area=Number(document.getElementById('area').textContent);const valid=Number.isFinite(area)&&area>0;let found=false;rows.querySelectorAll('td').forEach(td=>{const selected=valid&&td.dataset.orifice===letter;td.classList.toggle('selected-orifice',selected);if(selected)found=true;});document.getElementById('orificeStatus').textContent=!valid?'Invalid calculated area — check inputs.':found?'Selected orifice: '+output:'No standard orifice selected: '+output;}
+</script></body>
 </html>
