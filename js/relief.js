@@ -49,7 +49,9 @@ function drawChart(){
 
 }
 function init(){for(let i=0;i<7;i++){const tr=document.createElement('tr');for(const o of [api526[i],api526[i+7]])for(const val of [o.letter,o.area.toFixed(3)]){const td=document.createElement('td');td.dataset.orifice=o.letter;td.textContent=val;tr.append(td);}el('orificeRows').append(tr);}
- document.querySelectorAll('input[name=valveType]').forEach(n=>n.addEventListener('change',calculateRelief));
+ const presets={conventional:10,balanced:50,pilot:90};
+ document.querySelectorAll('input[name=valveType]').forEach(n=>n.addEventListener('change',()=>{if(n.checked){el('backpressurePct').value=presets[n.value];calculateRelief();}}));
+ el('backpressurePct').addEventListener('change',calculateRelief);
  el('toggleFlow').addEventListener('click',()=>{const chart=el('flowChart'),graphic=el('valveGraphic');chart.hidden=!chart.hidden;graphic.hidden=!chart.hidden;el('toggleFlow').textContent=chart.hidden?'Show Flow Chart':'Show Relief Valve';el('toggleFlow').setAttribute('aria-pressed',String(!chart.hidden));drawChart();});calculateRelief();}
 if(typeof document!=='undefined')init();
 if(typeof module!=='undefined')module.exports={solve,flowSamples};
