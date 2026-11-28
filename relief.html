@@ -36,6 +36,21 @@
 .relief-main .sizing-equation .formula{font-size:11px;font-weight:700;line-height:14px;color:#007078;}
 .relief-main .sizing-equation sub,.relief-main .sizing-equation sup{font-size:75%;line-height:0;}
 .relief-main .grid th,.relief-main .grid td{padding:2px 4px;}
+
+.relief-main .grid{width:640px;height:380px;max-width:100%;gap:6px;grid-template-columns:1fr 1fr;}
+.relief-main .grid .panel{padding:5px;overflow:visible;min-width:0;}
+.relief-main .grid h2{font-size:12px;line-height:15px;margin:0 0 3px;white-space:normal;}
+.relief-main .relief-field{grid-template-columns:minmax(0,1fr) 70px;gap:4px;margin:0;min-height:17px;}
+.relief-main .relief-field label{font-size:10px;line-height:12px;}
+.relief-main .relief-field input[type=number]{height:17px;min-height:0;font-size:11px;padding:0 3px;line-height:14px;}
+.relief-main .radio-group{margin:2px 0;gap:0 5px;}.relief-main .radio-group label{font-size:9px;line-height:12px;}.relief-main .radio-group input{height:11px;width:11px;}
+.relief-main .grid button{height:21px;min-height:0;margin:2px 0;padding:0;font-size:11px;line-height:19px;}
+.relief-main .orifice-ref h3{font-size:10px;line-height:12px;margin:3px 0 2px;}
+.relief-main .grid table{font-size:10px;line-height:12px;}.relief-main .grid th,.relief-main .grid td{padding:2px 3px;}.relief-main .grid tbody th{font-size:10px;}
+.relief-main .orifice-ref th,.relief-main .orifice-ref td{padding:0 3px;line-height:13px;}
+#orificeStatus{font-size:9px;line-height:11px;margin:2px 0;}
+.relief-main .sizing-equation{margin:8px 0 0;padding:7px;font-size:11px;line-height:16px;overflow-wrap:anywhere;}.relief-main .sizing-equation h3{font-size:11px;line-height:15px;margin-bottom:5px;}.relief-main .sizing-equation .formula{font-size:12px;line-height:17px;margin-bottom:4px;}
+@media(max-width:660px){.relief-main .grid{height:auto;grid-template-columns:1fr;}.relief-main .grid .panel{overflow:visible;}}
 </style></head>
 <body class="hce-page">
 <div id="header"><header class="site-header">
@@ -195,24 +210,14 @@
 <div class="grid">
 <div class="panel"><h2>Relief Valve Design Input</h2>
 <div class="relief-field"><label for="W">Relief Load (lb/hr)</label><input id="W" type="number" value="10000"/></div>
-
 <div class="relief-field"><label for="Pset">Set Pressure (psig)</label><input id="Pset" type="number" value="100"/></div>
-
 <div class="relief-field"><label for="T">Relieving Temperature (°F)</label><input id="T" type="number" value="100"/></div>
-
 <div class="relief-field"><label for="MW">Molecular Weight (MW)</label><input id="MW" type="number" value="20"/></div>
-
 <div class="relief-field"><label for="k">Specific Heat Ratio (k = Cp/Cv)</label><input id="k" step="0.01" type="number" value="1.30"/></div>
-
 <div class="relief-field"><label for="Z">Compressibility Factor (Z)</label><input id="Z" step="0.01" type="number" value="1.00"/></div>
-
 <div class="relief-field"><label for="Kd">Discharge Coefficient (Kd)</label><input id="Kd" step="0.01" type="number" value="0.975"/></div>
-
 <div class="relief-field"><label for="Kb">Backpressure Correction Factor (Kb)</label><input id="Kb" step="0.01" type="number" value="1.0"/></div>
-
-
 <div class="relief-field"><label for="backpressurePct">Backpressure (% of Set Pressure)</label><input id="backpressurePct" type="number" value="10"/></div>
-
 <div class="radio-group">
 <label><b>Valve Type</b></label>
 <label>
@@ -228,11 +233,11 @@ Balanced Bellows
 Pilot Operated
 </label>
 </div><button onclick="calculateRelief(); highlightOrifice();">Calculate</button>
-<section class="sizing-equation" aria-label="Sizing equation used"><h3>Gas/vapor sizing equation — US units</h3><div class="formula">A = W √(TZ/MW) / (C K<sub>d</sub> K<sub>b</sub> P<sub>1</sub>)</div><div>C = 520 √[k(2/(k+1))<sup>(k+1)/(k−1)</sup>]</div><div>P<sub>1</sub> = 1.10 P<sub>set</sub> + 14.7; T = T<sub>°F</sub> + 459.67</div><div>A: in²; W: lb/hr; MW: lb/lbmol; T: °R</div><div>P<sub>1</sub>: psia; P<sub>set</sub>: psig; Z, k, K<sub>d</sub>, K<sub>b</sub>: unitless</div><div>d = √(4A/π) (in); P<sub>b</sub> = P<sub>set</sub> × BP% / 100 (psig)</div></section>
-</div>
+
+<section aria-label="API 526 orifice reference" class="orifice-ref"><h3>API 526 — Effective orifice areas (in²)</h3><table><thead><tr><th>Orifice</th><th>Area</th><th>Orifice</th><th>Area</th></tr></thead><tbody id="orificeRows"></tbody></table><p id="orificeStatus" role="status">Press Calculate to highlight the selected orifice.</p></section></div>
 <div class="panel">
 <h2>Relief Valve Orifice Calculation Results</h2>
-<table><thead><tr><th scope="col">Parameter</th><th scope="col">Result</th><th scope="col">Units</th></tr></thead><tbody><tr><th scope="row">Required Area</th><td><span id="area">-</span></td><td>in²</td></tr><tr><th scope="row">Equivalent Diameter</th><td><span id="diameter">-</span></td><td>in</td></tr><tr><th scope="row">API 526 Orifice</th><td><span id="orifice">-</span></td><td>—</td></tr><tr><th scope="row">Relieving Pressure</th><td><span id="relievingPressure">-</span></td><td>psia</td></tr><tr><th scope="row">Actual Backpressure</th><td><span id="backpressure">-</span></td><td>psig</td></tr></tbody></table><section aria-label="API 526 orifice reference" class="orifice-ref"><h3>API 526 — Effective orifice areas (in²)</h3><table><thead><tr><th>Orifice</th><th>Area</th><th>Orifice</th><th>Area</th></tr></thead><tbody id="orificeRows"></tbody></table><p id="orificeStatus" role="status">Press Calculate to highlight the selected orifice.</p></section></div>
+<table><thead><tr><th scope="col">Parameter</th><th scope="col">Result</th><th scope="col">Units</th></tr></thead><tbody><tr><th scope="row">Required Area</th><td><span id="area">-</span></td><td>in²</td></tr><tr><th scope="row">Equivalent Diameter</th><td><span id="diameter">-</span></td><td>in</td></tr><tr><th scope="row">API 526 Orifice</th><td><span id="orifice">-</span></td><td>—</td></tr><tr><th scope="row">Relieving Pressure</th><td><span id="relievingPressure">-</span></td><td>psia</td></tr><tr><th scope="row">Actual Backpressure</th><td><span id="backpressure">-</span></td><td>psig</td></tr></tbody></table><section aria-label="Sizing equation used" class="sizing-equation"><h3>Gas/vapor sizing equation — US units</h3><div class="formula">A = W √(TZ/MW) / (C K<sub>d</sub> K<sub>b</sub> P<sub>1</sub>)</div><div>C = 520 √[k(2/(k+1))<sup>(k+1)/(k−1)</sup>]</div><div>P<sub>1</sub> = 1.10 P<sub>set</sub> + 14.7; T = T<sub>°F</sub> + 459.67</div><div>A: in²; W: lb/hr; MW: lb/lbmol; T: °R</div><div>P<sub>1</sub>: psia; P<sub>set</sub>: psig; Z, k, K<sub>d</sub>, K<sub>b</sub>: unitless</div><div>d = √(4A/π) (in); P<sub>b</sub> = P<sub>set</sub> × BP% / 100 (psig)</div></section></div>
 </div><p class="relief-note">Preliminary screening only. Existing calculation assumes 10% overpressure and critical gas flow. Verify flow regime, applicable correction factors, allowable backpressure and vendor-certified capacity before design use.</p>
 </main><div id="footer"><footer class="hce-footer"><div class="hce-footer-grid"><div><strong>Houston Chemical &amp; Energy</strong><p>Engineering, industrial intelligence and digital technology.</p><p>Houston, Texas, USA</p></div><div><strong>Solutions</strong><a href="/consulting.html">Consulting</a><a href="/industries.html">Industries</a><a href="/engineering-tools.html">Engineering tools</a></div><div><strong>Resources</strong><a href="/intelligence.html">Market intelligence</a><a href="/databases.html">Global databases</a><a href="/subs.html">Subscriptions</a></div><div><strong>Company</strong><a href="/about.html">About us</a><a href="/contact.html">Contact</a><a href="/disclaimer.html">Engineering disclaimer</a></div></div><div class="hce-footer-bottom">© 2026 Houston Chemical &amp; Energy. All rights reserved.</div></footer></div>
 <script src="js/relief.js"></script>
