@@ -4,7 +4,7 @@
     const el = document.getElementById(id);
     if (!el || el.querySelector(selector)) return;
     try {
-      const response = await fetch(url);
+      const response = await fetch(url, {cache: 'no-cache'});
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       el.innerHTML = await response.text();
     } catch (error) { console.error('Shared fragment:', url, error); }
@@ -50,6 +50,29 @@
       move('/cngpfd.html', deliverables, 'Process flow diagram tools'); move('/pfd-template.html', deliverables, 'Process flow diagram viewer');
       move('/Training.html', group(consulting, 'Project development'), 'Training');
       consulting.querySelectorAll('a').forEach(a => { if (['modeling','model review','relief','instrumentation','relief review'].includes(a.textContent.trim().toLowerCase())) a.remove(); });
+      const plants = findMenu('plants') || findMenu('database') || findMenu('databases') || findMenu('locations');
+      const contact = findMenu('contact us') || findMenu('company');
+      const intelligence = findMenu('intelligence');
+      const path = a => { try { return new URL(a.getAttribute('href'), location.origin).pathname.toLowerCase(); } catch { return ''; } };
+      consulting.querySelectorAll('a').forEach(a => { if (a.textContent.trim().toLowerCase() === 'front-end project development') a.remove(); });
+      engineering.querySelectorAll('a').forEach(a => { if (path(a) === '/relief.html' || path(a) === '/relief') a.textContent = 'Size Relief Valve'; if (path(a) === '/relief-size.html' || path(a) === '/relief-size') a.textContent = 'Fire Relief Sizing'; });
+      intelligence?.querySelectorAll('a').forEach(a => { if (path(a) === '/price.html') a.remove(); });
+      if (plants) {
+        plants.querySelector('summary').textContent = 'Plants';
+        const overview = plants.querySelector('.hce-overview'); if (overview) overview.textContent = 'Explore plants →';
+        const target = group(plants, 'Plant models');
+        nav.querySelectorAll('.hce-mega > div').forEach(g => {
+          if (g === target || g.querySelector('strong')?.textContent.trim().toLowerCase() !== 'plant models') return;
+          g.querySelectorAll('a').forEach(a => { if (!Array.from(target.querySelectorAll('a')).some(b => path(b) === path(a))) target.append(a); }); g.remove();
+        });
+      }
+      if (contact) {
+        contact.querySelector('summary').textContent = 'Contact Us';
+        const target = group(contact, 'About & contact');
+        let a = Array.from(contact.querySelectorAll('a')).find(a => ['/product','/product.html'].includes(path(a)));
+        if (!a) a = document.createElement('a'); a.href = '/product'; a.textContent = 'Products'; target.append(a);
+      }
+
     });
     const compare = (a,b) => { const x=a.textContent.trim().toLowerCase(), y=b.textContent.trim().toLowerCase(); return x<y?-1:x>y?1:0; };
     document.querySelectorAll('.hce-nav .hce-mega').forEach(mega => {
