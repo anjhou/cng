@@ -1,47 +1,53 @@
 <!DOCTYPE html>
+
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Integrated CDU / VDU Simulator</title><link rel="stylesheet" href="css/tower.css"></head>
-<body><main class="app">
-<header class="hero"><h1>Integrated CDU / VDU Simulator</h1><p>Clean package with crude assay selection, report header, button feedback, and TBP curve comparison.</p></header>
-<section class="card"><h2>Report Header</h2><div class="grid">
-<label>Computer Name<input id="computerName" type="text" placeholder="Enter computer/workstation name"></label>
-<label>Engineer Name<input id="engineerName" type="text" placeholder="Optional"></label>
-<label>Project Name<input id="projectName" type="text" value="CDU / VDU Study"></label>
-</div></section>
-<section class="card"><h2>Crude Feed and Assay Selection</h2><div class="grid">
+<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Integrated CDU / VDU Simulator</title><link href="/static/css/global-styles.css?v=20261125p2" rel="stylesheet"/><style>
+.crude-main{max-width:1324px;margin:0 auto;padding:12px;display:grid;grid-template-columns:repeat(2,minmax(0,640px));gap:12px;justify-content:center;align-items:start;font:12px/1.35 Arial,sans-serif;color:#17334e}
+.crude-main .hero{grid-column:1/-1;background:#0b1e39;color:white;padding:12px 16px;border-radius:8px}.crude-main .hero h1{color:white;font-size:23px;margin:0}.crude-main .hero p{margin:4px 0;color:white}
+.crude-frame{box-sizing:border-box;width:640px;max-width:100%;height:380px;min-height:0;overflow:auto;border:1px solid #c0c7d1;border-radius:8px;background:white;padding:0 10px 8px;box-shadow:0 2px 8px #0b1e3912}
+.crude-frame>h2{position:sticky;top:0;z-index:3;background:#0b1e39;color:white!important;font-size:16px;margin:0 -10px 6px;padding:8px 10px}.crude-sub{margin:0 0 5px;padding:0;background:transparent}.crude-sub h3{font-size:12px;color:#1f3b5c;margin:3px 0;background:#e9eff5;padding:3px 5px;border-radius:3px}.crude-sub .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px 7px}.crude-sub label{display:block;font-size:10px;font-weight:600;line-height:1.2}.crude-sub input,.crude-sub select{box-sizing:border-box;width:100%;min-width:0;height:23px;padding:2px 4px;margin:2px 0 0;border:1px solid #b7c0c7;border-radius:4px;color:#1749b0;background:white;font:12px Arial}.crude-sub .note{margin:2px 0;font-size:10px}.crude-sub.actions{display:flex;flex-wrap:wrap;gap:5px}.crude-main button{background:#0b1e39;color:white;border:0;border-radius:4px;padding:6px 9px;font-size:11px;font-weight:700;cursor:pointer}.crude-main button:hover,.crude-main button:focus-visible{background:#007f86;color:white}.crude-main table{width:100%;border-collapse:collapse;font-size:11px}.crude-main th,.crude-main td{border:1px solid #d6dee6;padding:3px 5px;text-align:right}.crude-main th{background:#0b1e39;color:white}.crude-main td:first-child,.crude-main th:first-child{text-align:left}.crude-main tbody tr:nth-child(even){background:#eef5fb}.crude-main td:nth-child(n+3){color:#b91c1c}.crude-main canvas{max-width:100%;max-height:180px}.crude-main pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f9;color:#17334e;font:11px/1.4 monospace;padding:8px;margin:4px 0}.crude-frame:last-child .grid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:950px){.crude-main{grid-template-columns:minmax(0,640px)}}@media(max-width:480px){.crude-sub .grid,.crude-frame:last-child .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media print{.crude-main{display:block}.crude-frame{height:auto;overflow:visible;width:100%;break-inside:avoid}}
+</style></head>
+<body class="hce-page"><header class="site-header hce-header"><div class="hce-top"><a class="hce-brand" href="/index.html"><img alt="" height="48" src="/static/images/logo.svg" width="48"/><span>Houston Chemical &amp; Energy<small>ENGINEERING · INTELLIGENCE · TECHNOLOGY</small></span></a><a class="hce-contact" href="/contact.html">Discuss your project ↗</a></div><nav aria-label="Main navigation" class="hce-nav"><a href="/index.html">Home</a><details class="hce-menu"><summary>Consulting</summary><div class="hce-mega"><a class="hce-overview" href="/consulting.html">Explore consulting →</a><div><strong>Deliverables</strong><a href="/Flowsheet.html">Flowsheet</a><a href="/cngpfd.html">Process flow diagram tools</a><a href="/pfd-template.html">Process flow diagram viewer</a><a href="/System-design.html">System Design</a></div><div><strong>Project development</strong><a href="/FEED.html">FEED</a><a href="/Project-Control.html">Project Control</a><a href="/Study.html">Study</a><a href="/Training.html">Training</a></div><div><strong>Project Resources</strong><a href="/Vendors.html">Fabricators &amp; vendors</a><a href="/vendor.html">Vendor</a></div><div><strong>Technology &amp; execution</strong><a href="/licensor.html">License</a><a href="/technology.html">Technology</a></div></div></details><details class="hce-menu"><summary>Industries</summary><div class="hce-mega"><a class="hce-overview" href="/industries.html">Explore industries →</a><div><strong>Chemicals</strong><a href="/aromatics.html">Aromatics(C6-C8)</a><a href="/Chemicals.html">Chemicals</a><a href="/chem.html">Chemicals</a><a href="/ener.html">Energy</a></div><div><strong>Energy</strong><a href="/Coal.html">Coal</a><a href="/Midstream.html">H2-LNG-to-C5</a><a href="/Upstream.html">Oil&amp;Gas</a><a href="/Downstream.html">Refined Products</a><a href="/Renewal.html">Renewable energy</a><a href="/us-energy.html">USA Energy</a></div></div></details><details class="hce-menu"><summary>Intelligence</summary><div class="hce-mega"><a class="hce-overview" href="/intelligence.html">Explore intelligence →</a><div><strong>Market data</strong><a href="/economics.html">Economics</a><a href="/eia-demand.html">EIA-demand</a><a href="/eia-prices.html">EIA-prices</a><a href="/eia-supply.html">EIA-supply</a><a href="/market.html">Market</a><a href="/prices.html">Prices</a><a href="/project-risk.html">Project</a></div><div><strong>Products &amp; specifications</strong><a href="/Fuel-quality.html">Fuel Quality</a><a href="/fuel.html">Fuels</a><a href="/quality.html">Quality</a><a href="/quality-map.html">Quality Map</a><a href="/spec.html">Specifications</a><a href="/Transportation.html">Transportation</a></div></div></details><details class="hce-menu"><summary>Engineering tools</summary><div class="hce-mega"><a class="hce-overview" href="/engineering-tools.html">Explore engineering tools →</a><div><strong>Calculations</strong><a href="/Crude-Tower.html">Crude Distillation Tower</a><a href="/gasoline-blender.html">Gasoline blender</a><a href="/property.html">Property</a><a href="/tools.html">Sustainability tools</a><a href="/diesel-blend-optimizer.html">ULSD blender</a><a href="/conversion.html">Unit Conversion</a><a href="/sep-liq-vap.html">Vapor–liquid analysis</a></div><div><strong>Equipment Sizing</strong><a href="/pump-cent.html">Centrifugal Pump Sizing</a><a href="/relief-size.html">Fire Relief Sizing</a><a href="/hex.html">HEX-HTR-CLR</a><a href="/orifice-liq.html">Orifice Plate</a><a href="/pipe.html">Pipe Size</a><a href="/pump-size.html">Pump Sizing</a><a href="/pump-rpt.html">Reciprocating Pump Sizing</a><a href="/rotating.html">Rotating Equipment</a><a href="/sep-size.html">Separator Sizing</a><a href="/relief.html">Size Relief Valve</a><a href="/valve-nkv.html">Valve Cv</a></div><div><strong>Exams Practice</strong><a href="/Quiz.html">EIT/PE quizzes</a><a href="/training1.html">Training &amp; getting started</a></div><div><strong>Hydraulics</strong><a href="/annular-flow.html">Annular Flow</a><a href="/column.html">Column Hydraulic</a><a href="/Comgas.html">Compressible Gas Flow</a><a href="/pipe-flow.html">Flow Hydraulics</a><a href="/hem-tpflow.html">Flow Model</a><a href="/froude-gravity.html">Vortex Gravity Flow</a></div></div></details><details class="hce-menu"><summary>Plants</summary><div class="hce-mega"><a class="hce-overview" href="/databases.html">Explore plants →</a><div><strong>Industrial resources</strong><a href="/gbl-nh3.html">Ammonia plants</a><a href="/gbl-aro.html">Aromatics plants</a><a href="/top-company.html">Company directory</a><a href="/gbl-crack.html">Ethylene crackers</a><a href="/gbl-ref.html">Global refineries</a><a href="/gbl-lng.html">LNG facilities</a></div><div><strong>Plant models</strong><a href="/acetic-acid.html">Acetic Acid (AA)</a><a href="/amine.html">Amine Sweetening (ASW).</a><a href="/river-water-treatment.html">Demineralized Water (DMW)</a><a href="/desalination-plant.html">Desalination Plant (DSAL)</a><a href="/ethane-cracker.html">Ethane-Cracker (EC)</a><a href="/ethylene-glycol.html">Ethylene Glycol (EG)</a><a href="/ethylene-oxide.html">Ethylene Oxide (EO)</a><a href="/gtg-lng-power.html">Gas turbine Power - LNG Plant</a><a href="/glycol-dehydrator.html">Glycol-dehyd.</a><a href="/lldpe-plant.html">LLDPE</a><a href="/lng-plant.html">LNG</a><a href="/mru.html">Mercury Removal (MRU)</a><a href="/molecular-sieve-beds.html">Molecular-Sieve-Dehy</a><a href="/cryogenic-air-separation.html">N2O2</a><a href="/ngl-fractionation.html">NGL-Frac</a><a href="/pet-polyester.html">PET Resin –Polyester Fiber</a><a href="/pp-plant.html">Polypropylene (PP)</a><a href="/pta-plant.html">Purified Terephthalic Acid (PTA)</a><a href="/refinery-plant.html">Refinery (REF)</a></div></div></details><details class="hce-menu"><summary>Contact Us</summary><div class="hce-mega"><div><strong>About &amp; contact</strong><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/product">Products</a><a href="/search.html">Search</a><a href="/subs.html">Subscriptions</a></div></div></details><a class="hce-subscribe" href="/subs.html">Subscribe</a></nav></header><main class="crude-main">
+
+
+
+
+
+
+
+
+
+
+<header class="hero"><h1>Integrated CDU / VDU Simulator</h1><p>Clean package with crude assay selection, report header, button feedback, and TBP curve comparison.</p></header><section class="crude-frame"><h2>Crude Feed and Assay - Input</h2><section class="crude-sub"><h3>Crude Feed and Assay Selection</h3><div class="grid">
 <label>Crude Assay<select id="assaySelect"></select></label>
-<label>Feed Rate, BPD<input id="feedRate" type="number" value="100000" min="1" step="100"></label>
-<label>API Gravity<input id="apiGravity" type="number" step="0.1"></label>
-<label>Sulfur, wt%<input id="sulfur" type="number" step="0.01"></label>
-<label>TAN, mg KOH/g<input id="tan" type="number" step="0.01"></label>
-<label>CCR, wt%<input id="ccr" type="number" step="0.1"></label>
-<label>Chloride, ppm<input id="chloride" type="number" step="0.1"></label>
-<label>Nitrogen, ppm<input id="nitrogen" type="number" step="10"></label>
-</div></section>
-<section class="card"><h2>PONA Analysis</h2><div class="grid">
-<label>Paraffins, vol%<input id="ponaParaffins" type="number" step="0.1"></label>
-<label>Olefins, vol%<input id="ponaOlefins" type="number" step="0.1"></label>
-<label>Naphthenes, vol%<input id="ponaNaphthenes" type="number" step="0.1"></label>
-<label>Aromatics, vol%<input id="ponaAromatics" type="number" step="0.1"></label>
-</div><p id="ponaCheck" class="note"></p></section>
-<section class="card"><h2>TBP Curve Input, °F</h2><div class="grid">
-<label>IBP<input id="tbp0" type="number"></label><label>10%<input id="tbp10" type="number"></label>
-<label>30%<input id="tbp30" type="number"></label><label>50%<input id="tbp50" type="number"></label>
-<label>70%<input id="tbp70" type="number"></label><label>90%<input id="tbp90" type="number"></label>
-<label>FBP<input id="tbp100" type="number"></label>
-</div></section>
-<section class="card"><h2>TBP Curve Comparison</h2><div class="grid">
+<label>Feed Rate, BPD<input id="feedRate" min="1" step="100" type="number" value="100000"/></label>
+<label>API Gravity<input id="apiGravity" step="0.1" type="number"/></label>
+<label>Sulfur, wt%<input id="sulfur" step="0.01" type="number"/></label>
+<label>TAN, mg KOH/g<input id="tan" step="0.01" type="number"/></label>
+<label>CCR, wt%<input id="ccr" step="0.1" type="number"/></label>
+<label>Chloride, ppm<input id="chloride" step="0.1" type="number"/></label>
+<label>Nitrogen, ppm<input id="nitrogen" step="10" type="number"/></label>
+</div></section><section class="crude-sub"><h3>PONA Analysis</h3><div class="grid">
+<label>Paraffins, vol%<input id="ponaParaffins" step="0.1" type="number"/></label>
+<label>Olefins, vol%<input id="ponaOlefins" step="0.1" type="number"/></label>
+<label>Naphthenes, vol%<input id="ponaNaphthenes" step="0.1" type="number"/></label>
+<label>Aromatics, vol%<input id="ponaAromatics" step="0.1" type="number"/></label>
+</div><p class="note" id="ponaCheck"></p></section><section class="crude-sub"><h3>TBP Curve Input, °F</h3><div class="grid">
+<label>IBP<input id="tbp0" type="number"/></label><label>10%<input id="tbp10" type="number"/></label>
+<label>30%<input id="tbp30" type="number"/></label><label>50%<input id="tbp50" type="number"/></label>
+<label>70%<input id="tbp70" type="number"/></label><label>90%<input id="tbp90" type="number"/></label>
+<label>FBP<input id="tbp100" type="number"/></label>
+</div></section><section class="crude-sub"><h3>TBP Curve Comparison</h3><div class="grid">
 <label>Additional TBP Curve 1<select id="tbpCompare1"><option value="">None</option></select></label>
 <label>Additional TBP Curve 2<select id="tbpCompare2"><option value="">None</option></select></label>
-</div></section>
-<section class="card actions"><button id="runBtn">Run Simulation</button><button id="resetAssayBtn">Reload Selected Assay</button><button id="csvBtn">Export CSV</button></section>
-<section class="card"><h2>TBP Curve</h2><canvas id="tbpChart"></canvas></section>
-<section class="card"><h2>Product Yield Estimate</h2><table id="productTable"><thead><tr><th>Product</th><th>TBP Range, °F</th><th>Vol %</th><th>BPD</th></tr></thead><tbody></tbody></table></section>
-<section class="card"><h2>Engineering Report</h2><pre id="report"></pre></section>
-</main>
+</div></section></section><section class="crude-frame"><h2>Product Output Results</h2><section class="crude-sub actions"><button id="runBtn">Run Simulation</button><button id="resetAssayBtn">Reload Selected Assay</button><button id="csvBtn">Export CSV</button></section><section class="crude-sub"><h3>Product Yield Estimate</h3><table id="productTable"><thead><tr><th>Product</th><th>TBP Range, °F</th><th>Vol %</th><th>BPD</th></tr></thead><tbody></tbody></table></section><section class="crude-sub"><h3>TBP Curve</h3><canvas id="tbpChart"></canvas></section></section><section class="crude-frame"><h2>Engineering Report</h2><section class="crude-sub"><h3>Report Header</h3><div class="grid">
+<label>Computer Name<input id="computerName" placeholder="Enter computer/workstation name" type="text"/></label>
+<label>Engineer Name<input id="engineerName" placeholder="Optional" type="text"/></label>
+<label>Project Name<input id="projectName" type="text" value="CDU / VDU Study"/></label>
+</div></section><section class="crude-sub"><pre id="report"></pre></section></section></main><div id="footer"></div>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="js/units.js"></script>\n<script src="js/systemInfo.js"></script>\n<script src="js/tbp.js"></script>
 <script src="js/assayManager.js"></script><script src="js/productCuts.js"></script><script src="js/chartManager.js"></script>
 <script src="js/report.js"></script><script src="js/utility.js"></script><script src="js/crudeTower.js"></script>
-</body></html>
+<script defer="True" src="/static/js/global.js?v=20261128exams"></script></body></html>
