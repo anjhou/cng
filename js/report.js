@@ -63,7 +63,8 @@ PRODUCT ESTIMATE
       txt += `${x.name.padEnd(28)} ${String(x.min+"-"+x.max).padEnd(12)} ${x.volPct.toFixed(2).padStart(8)} vol% ${Units.fmt(x.bpd,0).padStart(12)} BPD\n`;
     });
 
-    return txt;
+    data.energy = CrudeEnergy.calculate(data);
+    return txt + CrudeEnergy.report(data.energy);
   }
 
   static exportCSV(data){
@@ -102,6 +103,7 @@ PRODUCT ESTIMATE
       csv += `Product,${x.name},${x.volPct.toFixed(3)} vol%,${x.bpd.toFixed(0)} BPD\n`;
     });
 
+    if(data.energy){const e=data.energy; csv += `Thermal,Furnace fired duty,${e.furnace},MMBtu/h\nThermal,Total reboiler,${e.totalReboiler},MMBtu/h\nThermal,Total condenser,${e.condenser},MMBtu/h\n`; e.sides.forEach((x,i)=>{csv += `Thermal,Side stripper ${i+1} reboiler,${x.reboiler},MMBtu/h\n`;});}
     const blob = new Blob([csv], {type:"text/csv"});
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
