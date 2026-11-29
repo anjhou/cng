@@ -1,204 +1,83 @@
 <!DOCTYPE html>
+
 <html lang="en">
-
 <head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Engineering Unit Converter</title>
 
-    <meta charset="UTF-8" />
+<link href="/static/css/global-styles.css?v=20261125p2" rel="stylesheet"/><script defer="" src="/static/js/global.js?v=20261128exams"></script><link href="https://houstoncng.com/conversion" rel="canonical"/><style>
+.converter-main{max-width:1320px!important;margin:0 auto!important;padding:16px!important;display:flex;justify-content:center}
+.unit-converter{box-sizing:border-box;width:640px;max-width:100%;height:380px;overflow:auto;background:#fff;color:#17334e;border:1px solid #c0c7d1;border-radius:8px;box-shadow:0 2px 8px #0b1e3912;padding:0 14px 12px;line-height:1.35}
+.unit-converter h2{margin:0 -14px 12px!important;padding:10px 14px;background:#0b1e39;color:#fff!important;font-size:19px;line-height:1.3;text-align:left}
+.converter-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px}
+.unit-converter .form-group{margin:0;min-width:0}
+.unit-converter label{display:block;margin:0 0 4px;font-size:12px;font-weight:700;color:#1f3b5c}
+.unit-converter input,.unit-converter select{box-sizing:border-box;width:100%;min-width:0;height:32px;padding:5px 8px;border:1px solid #aab8c7;border-radius:4px;background:#fff;color:#0b1e39;font:13px Arial,sans-serif}
+.unit-converter #mwGroup{display:none;grid-column:1/-1}
+.unit-converter button{display:block;width:100%;margin:12px 0 0;padding:7px 12px;border:0;border-radius:4px;background:#0b1e39!important;color:#fff!important;font-size:13px;font-weight:700;cursor:pointer}
+.unit-converter button:hover{background:#007078!important}
+.unit-converter :focus-visible{outline:2px solid #007078;outline-offset:2px}
+.unit-converter .result{margin:10px 0 0;padding:8px 10px;border:1px solid #d5dfe8;border-left:4px solid #007f86;border-radius:4px;background:#f0f5fa;color:#0b1e39;font-size:14px;overflow-wrap:anywhere;min-height:45px}
+.unit-converter .result br+br{display:none}
+.unit-converter .footer-note{margin:9px 0 0;color:#40536b;font-size:11px;line-height:1.35}
+@media(max-width:480px){.converter-main{padding:8px!important}.unit-converter{height:auto;min-height:380px}.converter-fields{grid-template-columns:1fr}}
+</style></head>
+<body class="hce-page">
+<div id="header"><header class="site-header hce-header"><div class="hce-top"><a class="hce-brand" href="/index.html"><img alt="" height="48" src="/static/images/logo.svg" width="48"/><span>Houston Chemical &amp; Energy<small>ENGINEERING · INTELLIGENCE · TECHNOLOGY</small></span></a><a class="hce-contact" href="/contact.html">Discuss your project ↗</a></div><nav aria-label="Main navigation" class="hce-nav"><a href="/index.html">Home</a><details class="hce-menu"><summary>Consulting</summary><div class="hce-mega"><a class="hce-overview" href="/consulting.html">Explore consulting →</a><div><strong>Deliverables</strong><a href="/Flowsheet.html">Flowsheet</a><a href="/cngpfd.html">Process flow diagram tools</a><a href="/pfd-template.html">Process flow diagram viewer</a><a href="/System-design.html">System Design</a></div><div><strong>Project development</strong><a href="/FEED.html">FEED</a><a href="/Project-Control.html">Project Control</a><a href="/Study.html">Study</a><a href="/Training.html">Training</a></div><div><strong>Project Resources</strong><a href="/Vendors.html">Fabricators &amp; vendors</a><a href="/vendor.html">Vendor</a></div><div><strong>Technology &amp; execution</strong><a href="/licensor.html">License</a><a href="/technology.html">Technology</a></div></div></details><details class="hce-menu"><summary>Industries</summary><div class="hce-mega"><a class="hce-overview" href="/industries.html">Explore industries →</a><div><strong>Chemicals</strong><a href="/aromatics.html">Aromatics(C6-C8)</a><a href="/Chemicals.html">Chemicals</a><a href="/chem.html">Chemicals</a><a href="/ener.html">Energy</a></div><div><strong>Energy</strong><a href="/Coal.html">Coal</a><a href="/Midstream.html">H2-LNG-to-C5</a><a href="/Upstream.html">Oil&amp;Gas</a><a href="/Downstream.html">Refined Products</a><a href="/Renewal.html">Renewable energy</a><a href="/us-energy.html">USA Energy</a></div></div></details><details class="hce-menu"><summary>Intelligence</summary><div class="hce-mega"><a class="hce-overview" href="/intelligence.html">Explore intelligence →</a><div><strong>Market data</strong><a href="/economics.html">Economics</a><a href="/eia-demand.html">EIA-demand</a><a href="/eia-prices.html">EIA-prices</a><a href="/eia-supply.html">EIA-supply</a><a href="/market.html">Market</a><a href="/prices.html">Prices</a><a href="/project-risk.html">Project</a></div><div><strong>Products &amp; specifications</strong><a href="/Fuel-quality.html">Fuel Quality</a><a href="/fuel.html">Fuels</a><a href="/quality.html">Quality</a><a href="/quality-map.html">Quality Map</a><a href="/spec.html">Specifications</a><a href="/Transportation.html">Transportation</a></div></div></details><details class="hce-menu"><summary>Engineering tools</summary><div class="hce-mega"><a class="hce-overview" href="/engineering-tools.html">Explore engineering tools →</a><div><strong>Calculations</strong><a href="/Crude-Tower.html">Crude Distillation Tower</a><a href="/gasoline-blender.html">Gasoline blender</a><a href="/property.html">Property</a><a href="/tools.html">Sustainability tools</a><a href="/diesel-blend-optimizer.html">ULSD blender</a><a href="/conversion.html">Unit Conversion</a><a href="/sep-liq-vap.html">Vapor–liquid analysis</a></div><div><strong>Equipment Sizing</strong><a href="/pump-cent.html">Centrifugal Pump Sizing</a><a href="/relief-size.html">Fire Relief Sizing</a><a href="/hex.html">HEX-HTR-CLR</a><a href="/orifice-liq.html">Orifice Plate</a><a href="/pipe.html">Pipe Size</a><a href="/pump-size.html">Pump Sizing</a><a href="/pump-rpt.html">Reciprocating Pump Sizing</a><a href="/rotating.html">Rotating Equipment</a><a href="/sep-size.html">Separator Sizing</a><a href="/relief.html">Size Relief Valve</a><a href="/valve-nkv.html">Valve Cv</a></div><div><strong>Exams Practice</strong><a href="/Quiz.html">EIT/PE quizzes</a><a href="/training1.html">Training &amp; getting started</a></div><div><strong>Hydraulics</strong><a href="/annular-flow.html">Annular Flow</a><a href="/column.html">Column Hydraulic</a><a href="/Comgas.html">Compressible Gas Flow</a><a href="/pipe-flow.html">Flow Hydraulics</a><a href="/hem-tpflow.html">Flow Model</a><a href="/froude-gravity.html">Vortex Gravity Flow</a></div></div></details><details class="hce-menu"><summary>Plants</summary><div class="hce-mega"><a class="hce-overview" href="/databases.html">Explore plants →</a><div><strong>Industrial resources</strong><a href="/gbl-nh3.html">Ammonia plants</a><a href="/gbl-aro.html">Aromatics plants</a><a href="/top-company.html">Company directory</a><a href="/gbl-crack.html">Ethylene crackers</a><a href="/gbl-ref.html">Global refineries</a><a href="/gbl-lng.html">LNG facilities</a></div><div><strong>Plant models</strong><a href="/acetic-acid.html">Acetic Acid (AA)</a><a href="/amine.html">Amine Sweetening (ASW).</a><a href="/river-water-treatment.html">Demineralized Water (DMW)</a><a href="/desalination-plant.html">Desalination Plant (DSAL)</a><a href="/ethane-cracker.html">Ethane-Cracker (EC)</a><a href="/ethylene-glycol.html">Ethylene Glycol (EG)</a><a href="/ethylene-oxide.html">Ethylene Oxide (EO)</a><a href="/gtg-lng-power.html">Gas turbine Power - LNG Plant</a><a href="/glycol-dehydrator.html">Glycol-dehyd.</a><a href="/lldpe-plant.html">LLDPE</a><a href="/lng-plant.html">LNG</a><a href="/mru.html">Mercury Removal (MRU)</a><a href="/molecular-sieve-beds.html">Molecular-Sieve-Dehy</a><a href="/cryogenic-air-separation.html">N2O2</a><a href="/ngl-fractionation.html">NGL-Frac</a><a href="/pet-polyester.html">PET Resin –Polyester Fiber</a><a href="/pp-plant.html">Polypropylene (PP)</a><a href="/pta-plant.html">Purified Terephthalic Acid (PTA)</a><a href="/refinery-plant.html">Refinery (REF)</a></div></div></details><details class="hce-menu"><summary>Contact Us</summary><div class="hce-mega"><div><strong>About &amp; contact</strong><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/product">Products</a><a href="/search.html">Search</a><a href="/subs.html">Subscriptions</a></div></div></details><a class="hce-subscribe" href="/subs.html">Subscribe</a></nav></header></div>
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<main class="converter-main" id="main"><div aria-labelledby="converter-title" class="unit-converter">
+<h2 id="converter-title">Engineering Unit Converter</h2><div class="converter-fields"><div class="form-group">
+<label for="unitType">Select Unit Type</label>
+<select id="unitType" onchange="updateUnits()">
+<option value="temperature">Temperature</option>
+<option value="pressure">Pressure</option>
+<option value="mass">Mass</option>
+<option value="volume">Volume</option>
+<option value="energy">Energy</option>
+<option value="force">Force</option>
+<option value="flowrate">Volume Flow Rate</option>
+<option value="density">Density</option>
+<option value="moles">Mass to Moles</option>
+</select>
+</div><div class="form-group">
+<label for="inputValue">Enter Value</label>
+<input id="inputValue" placeholder="Enter value" type="number"/>
+</div><div class="form-group" id="mwGroup">
+<label for="mwInput">Enter Molecular Weight (MW)</label>
+<input id="mwInput" placeholder="Enter MW (kg/kmol or g/mol)" type="number"/>
+</div><div class="form-group">
+<label for="fromUnit">From Unit</label>
+<select id="fromUnit"></select>
+</div><div class="form-group">
+<label for="toUnit">Convert To</label>
+<select id="toUnit"></select>
+</div></div>
+<!-- UNIT TYPE -->
 
-    <title>Engineering Unit Converter</title>
+<!-- INPUT VALUE -->
 
-    <style>
+<!-- MOLECULAR WEIGHT -->
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            margin: 0;
-            padding: 40px;
-        }
+<!-- FROM UNIT -->
 
-        .container {
-            max-width: 820px;
-            margin: auto;
-            background: #ffffff;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        }
+<!-- TO UNIT -->
 
-        h2 {
-            text-align: center;
-            margin-bottom: 30px;
-            color: #222;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: bold;
-            color: #333;
-        }
-
-        input,
-        select {
-            width: 100%;
-            padding: 12px;
-            font-size: 16px;
-            border-radius: 6px;
-            border: 1px solid #ccc;
-            box-sizing: border-box;
-        }
-
-        button {
-            width: 100%;
-            padding: 14px;
-            font-size: 16px;
-            border: none;
-            border-radius: 6px;
-            background: #0078d7;
-            color: white;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        button:hover {
-            background: #005fa3;
-        }
-
-        .result {
-            margin-top: 25px;
-            padding: 18px;
-            background: #eef4ff;
-            border-left: 5px solid #0078d7;
-            border-radius: 6px;
-            font-size: 18px;
-            color: #222;
-        }
-
-        .footer-note {
-            margin-top: 20px;
-            text-align: center;
-            color: #666;
-            font-size: 13px;
-        }
-
-        #mwGroup {
-            display: none;
-        }
-
-    </style>
-
-</head>
-
-<body>
-
-<div id="header"></div>
-<script>
-fetch("header.html").then(r=>r.text()).then(d=>document.getElementById("header").innerHTML=d);
-</script>
-
-<div class="container">
-
-    <h2>Engineering Unit Converter</h2>
-
-    <!-- UNIT TYPE -->
-
-    <div class="form-group">
-
-        <label for="unitType">Select Unit Type</label>
-
-        <select id="unitType" onchange="updateUnits()">
-
-            <option value="temperature">Temperature</option>
-
-            <option value="pressure">Pressure</option>
-
-            <option value="mass">Mass</option>
-
-            <option value="volume">Volume</option>
-
-            <option value="energy">Energy</option>
-
-            <option value="force">Force</option>
-
-            <option value="flowrate">Volume Flow Rate</option>
-
-            <option value="density">Density</option>
-
-            <option value="moles">Mass to Moles</option>
-
-        </select>
-
-    </div>
-
-    <!-- INPUT VALUE -->
-
-    <div class="form-group">
-
-        <label for="inputValue">Enter Value</label>
-
-        <input type="number" id="inputValue" placeholder="Enter value">
-
-    </div>
-
-    <!-- MOLECULAR WEIGHT -->
-
-    <div class="form-group" id="mwGroup">
-
-        <label for="mwInput">Enter Molecular Weight (MW)</label>
-
-        <input type="number"
-               id="mwInput"
-               placeholder="Enter MW (kg/kmol or g/mol)">
-
-    </div>
-
-    <!-- FROM UNIT -->
-
-    <div class="form-group">
-
-        <label for="fromUnit">From Unit</label>
-
-        <select id="fromUnit"></select>
-
-    </div>
-
-    <!-- TO UNIT -->
-
-    <div class="form-group">
-
-        <label for="toUnit">Convert To</label>
-
-        <select id="toUnit"></select>
-
-    </div>
-
-    <!-- BUTTON -->
-
-    <button onclick="convertUnits()">Convert</button>
-
-    <!-- RESULT -->
-
-    <div class="result" id="result">
+<!-- BUTTON -->
+<button onclick="convertUnits()" type="button">Convert</button>
+<!-- RESULT -->
+<div aria-live="polite" class="result" id="result" role="status">
 
         Converted value will appear here.
 
     </div>
-
-    <div class="footer-note">
+<div class="footer-note">
 
         Supports Engineering Unit Conversions including
         Density and Mass-to-Moles calculations.
 
     </div>
-
-</div>
-
+</div></main>
 <script>
 
     // =========================================
@@ -993,9 +872,6 @@ fetch("header.html").then(r=>r.text()).then(d=>document.getElementById("header")
 
 </script>
 <div id="footer"></div>
-<script>
-fetch("footer.html").then(r=>r.text()).then(d=>document.getElementById("footer").innerHTML=d);
-</script>
-</body>
 
+</body>
 </html>
