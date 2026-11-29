@@ -45,7 +45,7 @@
         a.setAttribute('href', href); target.append(a);
         matches.filter(x => x !== a && (consulting.contains(x) || target.contains(x))).forEach(x => x.remove());
       };
-      const resources = group(consulting, 'Project Resources'), deliverables = group(engineering, 'Deliverables');
+      const resources = group(consulting, 'Project Resources'), deliverables = group(consulting, 'Deliverables');
       move('/Vendors.html', resources, 'Fabricators & vendors'); move('/vendor.html', resources, 'Vendor');
       move('/cngpfd.html', deliverables, 'Process flow diagram tools'); move('/pfd-template.html', deliverables, 'Process flow diagram viewer');
       move('/Training.html', group(consulting, 'Project development'), 'Training');
@@ -66,6 +66,28 @@
           g.querySelectorAll('a').forEach(a => { if (!Array.from(target.querySelectorAll('a')).some(b => path(b) === path(a))) target.append(a); }); g.remove();
         });
       }
+
+      // Engineering menu taxonomy; normalize older embedded headers too.
+      const taxonomy = {"Deliverables": [["Flowsheet", "/Flowsheet.html"], ["Process flow diagram tools", "/cngpfd.html"], ["Process flow diagram viewer", "/pfd-template.html"], ["System Design", "/System-design.html"]], "Equipment Sizing": [["Centrifugal Pump Sizing", "/pump-cent.html"], ["Fire Relief Sizing", "/relief-size.html"], ["HEX-HTR-CLR", "/hex.html"], ["Orifice Plate", "/orifice-liq.html"], ["Pipe Size", "/pipe.html"], ["Pump Sizing", "/pump-size.html"], ["Reciprocating Pump Sizing", "/pump-rpt.html"], ["Rotating Equipment", "/rotating.html"], ["Separator Sizing", "/sep-size.html"], ["Size Relief Valve", "/relief.html"], ["Valve Cv", "/valve-nkv.html"]], "Hydraulics": [["Annular Flow", "/annular-flow.html"], ["Column Hydraulic", "/column.html"], ["Compressible Gas Flow", "/Comgas.html"], ["Flow Hydraulics", "/pipe-flow.html"], ["Flow Model", "/hem-tpflow.html"], ["Vortex Gravity Flow", "/froude-gravity.html"]], "Calculations": [["Crude Distillation Tower", "/Crude-Tower.html"], ["Property", "/property.html"], ["Unit Conversion", "/conversion.html"], ["Vapor–liquid analysis", "/sep-liq-vap.html"], ["Gasoline blender", "/gasoline-blender.html"], ["Sustainability tools", "/tools.html"], ["ULSD blender", "/diesel-blend-optimizer.html"]], "Exams Practice": [["EIT/PE quizzes", "/Quiz.html"], ["Training & getting started", "/training1.html"]]};
+      const canonical = p => p.toLowerCase().replace(/\.html$/, '').replace(/\/$/, '');
+      for (const [name, items] of Object.entries(taxonomy)) {
+        const target = group(name === 'Deliverables' ? consulting : engineering, name);
+        for (const [label, href] of items) {
+          const matches = [...consulting.querySelectorAll('a'), ...engineering.querySelectorAll('a')].filter(a => canonical(path(a)) === canonical(href));
+          const a = matches.find(a => target.contains(a)) || matches[0] || document.createElement('a');
+          a.setAttribute('href', href); a.textContent = label; target.append(a);
+          matches.filter(b => b !== a).forEach(b => b.remove());
+        }
+      }
+      // If an older embedded header has a separate Vapor link, preserve its URL.
+      const calc = group(engineering, 'Calculations');
+      engineering.querySelectorAll('a').forEach(a => {
+        if (a.textContent.trim().toLowerCase() === 'vapor') calc.append(a);
+      });
+      engineering.querySelectorAll('.hce-mega > div').forEach(g => {
+        if (!g.querySelector('a')) g.remove();
+      });
+
       if (contact) {
         contact.querySelector('summary').textContent = 'Contact Us';
         const target = group(contact, 'About & contact');
