@@ -40,6 +40,11 @@
 .unit-converter section[aria-label="Engineering reference"]{margin:4px 0 0!important;padding:4px 6px!important;font-size:10px!important;line-height:1.2!important}
 .unit-converter section[aria-label="Engineering reference"] div{margin:0!important;padding:0!important;line-height:1.2}
 @media(max-width:480px){.unit-converter{height:auto;min-height:380px}.unit-converter .converter-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.unit-converter input[type=number],.unit-converter select,.conversion-input{color:#1749b0!important;font-weight:600}
+.conversion-output{color:#b91c1c!important;font-weight:700;cursor:help;text-decoration:underline dotted;text-underline-offset:2px}
+#conversion-chart{position:fixed;z-index:99999;width:min(600px,calc(100vw - 16px));box-sizing:border-box;background:white;color:#0b1e39;border:1px solid #aab8c7;border-radius:6px;box-shadow:0 5px 20px #0003;padding:8px;font:12px Arial,sans-serif}
+#conversion-chart[hidden]{display:none}#conversion-chart svg{display:block;width:100%;height:auto;font:11px Arial,sans-serif}#conversion-chart .chart-readout{padding:5px;background:#f0f5fa;font-variant-numeric:tabular-nums}
 </style></head>
 <body class="hce-page">
 <div id="header"><header class="site-header hce-header"><div class="hce-top"><a class="hce-brand" href="/index.html"><img alt="" height="48" src="/static/images/logo.svg" width="48"/><span>Houston Chemical &amp; Energy<small>ENGINEERING · INTELLIGENCE · TECHNOLOGY</small></span></a><a class="hce-contact" href="/contact.html">Discuss your project ↗</a></div><nav aria-label="Main navigation" class="hce-nav"><a href="/index.html">Home</a><details class="hce-menu"><summary>Consulting</summary><div class="hce-mega"><a class="hce-overview" href="/consulting.html">Explore consulting →</a><div><strong>Deliverables</strong><a href="/Flowsheet.html">Flowsheet</a><a href="/cngpfd.html">Process flow diagram tools</a><a href="/pfd-template.html">Process flow diagram viewer</a><a href="/System-design.html">System Design</a></div><div><strong>Project development</strong><a href="/FEED.html">FEED</a><a href="/Project-Control.html">Project Control</a><a href="/Study.html">Study</a><a href="/Training.html">Training</a></div><div><strong>Project Resources</strong><a href="/Vendors.html">Fabricators &amp; vendors</a><a href="/vendor.html">Vendor</a></div><div><strong>Technology &amp; execution</strong><a href="/licensor.html">License</a><a href="/technology.html">Technology</a></div></div></details><details class="hce-menu"><summary>Industries</summary><div class="hce-mega"><a class="hce-overview" href="/industries.html">Explore industries →</a><div><strong>Chemicals</strong><a href="/aromatics.html">Aromatics(C6-C8)</a><a href="/Chemicals.html">Chemicals</a><a href="/chem.html">Chemicals</a><a href="/ener.html">Energy</a></div><div><strong>Energy</strong><a href="/Coal.html">Coal</a><a href="/Midstream.html">H2-LNG-to-C5</a><a href="/Upstream.html">Oil&amp;Gas</a><a href="/Downstream.html">Refined Products</a><a href="/Renewal.html">Renewable energy</a><a href="/us-energy.html">USA Energy</a></div></div></details><details class="hce-menu"><summary>Intelligence</summary><div class="hce-mega"><a class="hce-overview" href="/intelligence.html">Explore intelligence →</a><div><strong>Market data</strong><a href="/economics.html">Economics</a><a href="/eia-demand.html">EIA-demand</a><a href="/eia-prices.html">EIA-prices</a><a href="/eia-supply.html">EIA-supply</a><a href="/market.html">Market</a><a href="/prices.html">Prices</a><a href="/project-risk.html">Project</a></div><div><strong>Products &amp; specifications</strong><a href="/Fuel-quality.html">Fuel Quality</a><a href="/fuel.html">Fuels</a><a href="/quality.html">Quality</a><a href="/quality-map.html">Quality Map</a><a href="/spec.html">Specifications</a><a href="/Transportation.html">Transportation</a></div></div></details><details class="hce-menu"><summary>Engineering tools</summary><div class="hce-mega"><a class="hce-overview" href="/engineering-tools.html">Explore engineering tools →</a><div><strong>Calculations</strong><a href="/Crude-Tower.html">Crude Distillation Tower</a><a href="/gasoline-blender.html">Gasoline blender</a><a href="/property.html">Property</a><a href="/tools.html">Sustainability tools</a><a href="/diesel-blend-optimizer.html">ULSD blender</a><a href="/conversion.html">Unit Conversion</a><a href="/sep-liq-vap.html">Vapor–liquid analysis</a></div><div><strong>Equipment Sizing</strong><a href="/pump-cent.html">Centrifugal Pump Sizing</a><a href="/relief-size.html">Fire Relief Sizing</a><a href="/hex.html">HEX-HTR-CLR</a><a href="/orifice-liq.html">Orifice Plate</a><a href="/pipe.html">Pipe Size</a><a href="/pump-size.html">Pump Sizing</a><a href="/pump-rpt.html">Reciprocating Pump Sizing</a><a href="/rotating.html">Rotating Equipment</a><a href="/sep-size.html">Separator Sizing</a><a href="/relief.html">Size Relief Valve</a><a href="/valve-nkv.html">Valve Cv</a></div><div><strong>Exams Practice</strong><a href="/Quiz.html">EIT/PE quizzes</a><a href="/training1.html">Training &amp; getting started</a></div><div><strong>Hydraulics</strong><a href="/annular-flow.html">Annular Flow</a><a href="/column.html">Column Hydraulic</a><a href="/Comgas.html">Compressible Gas Flow</a><a href="/pipe-flow.html">Flow Hydraulics</a><a href="/hem-tpflow.html">Flow Model</a><a href="/froude-gravity.html">Vortex Gravity Flow</a></div></div></details><details class="hce-menu"><summary>Plants</summary><div class="hce-mega"><a class="hce-overview" href="/databases.html">Explore plants →</a><div><strong>Industrial resources</strong><a href="/gbl-nh3.html">Ammonia plants</a><a href="/gbl-aro.html">Aromatics plants</a><a href="/top-company.html">Company directory</a><a href="/gbl-crack.html">Ethylene crackers</a><a href="/gbl-ref.html">Global refineries</a><a href="/gbl-lng.html">LNG facilities</a></div><div><strong>Plant models</strong><a href="/acetic-acid.html">Acetic Acid (AA)</a><a href="/amine.html">Amine Sweetening (ASW).</a><a href="/river-water-treatment.html">Demineralized Water (DMW)</a><a href="/desalination-plant.html">Desalination Plant (DSAL)</a><a href="/ethane-cracker.html">Ethane-Cracker (EC)</a><a href="/ethylene-glycol.html">Ethylene Glycol (EG)</a><a href="/ethylene-oxide.html">Ethylene Oxide (EO)</a><a href="/gtg-lng-power.html">Gas turbine Power - LNG Plant</a><a href="/glycol-dehydrator.html">Glycol-dehyd.</a><a href="/lldpe-plant.html">LLDPE</a><a href="/lng-plant.html">LNG</a><a href="/mru.html">Mercury Removal (MRU)</a><a href="/molecular-sieve-beds.html">Molecular-Sieve-Dehy</a><a href="/cryogenic-air-separation.html">N2O2</a><a href="/ngl-fractionation.html">NGL-Frac</a><a href="/pet-polyester.html">PET Resin –Polyester Fiber</a><a href="/pp-plant.html">Polypropylene (PP)</a><a href="/pta-plant.html">Purified Terephthalic Acid (PTA)</a><a href="/refinery-plant.html">Refinery (REF)</a></div></div></details><details class="hce-menu"><summary>Contact Us</summary><div class="hce-mega"><div><strong>About &amp; contact</strong><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/product">Products</a><a href="/search.html">Search</a><a href="/subs.html">Subscriptions</a></div></div></details><a class="hce-subscribe" href="/subs.html">Subscribe</a></nav></header></div>
@@ -299,13 +304,13 @@
     // MAIN CONVERSION FUNCTION
     // =========================================
 
-    function legacyConvert() {
+    function legacyConvert(x) {
 
         const unitType =
             document.getElementById("unitType").value;
 
         const inputValue =
-            parseFloat(document.getElementById("inputValue").value);
+            x;
 
         const fromUnit =
             document.getElementById("fromUnit").value;
@@ -876,19 +881,7 @@
         // DISPLAY RESULT
         // =========================================
 
-        resultDiv.innerHTML = `
-
-            <strong>Converted Result:</strong><br><br>
-
-            ${inputValue.toFixed(6)} ${fromUnit}
-
-            =
-
-            <strong>
-                ${convertedValue.toFixed(6)} ${toUnit}
-            </strong>
-
-        `;
+        return convertedValue;
     }
 
     // =========================================
@@ -922,9 +915,9 @@
       const target={temperature:'C',pressure:'bar',mass:'kg',volume:std?'scf':'m3',energy:'kWh',force:'N',flowrate:std?'MMSCFD':'m3_hr',density:'kgm3',moles:'kmol',molflow:'kmol/h'}[t];o.value=target;if(!o.value)o.selectedIndex=0;
       $('result').textContent='Converted value will appear here.';
     }
-    function convertUnits(){
-      const t=$('unitType').value,f=$('fromUnit').value,o=$('toUnit').value,x=$('inputValue').valueAsNumber,std=$('std').checked;
-      let y, factor=1;const fail=m=>{$('result').textContent=m;};
+    function evaluateConversion(x){
+      const t=$('unitType').value,f=$('fromUnit').value,o=$('toUnit').value,std=$('std').checked;
+      let y, factor=1;const fail=m=>{throw new Error(m);};
       if(!Number.isFinite(x))return fail('Enter a valid numeric value.');
       if(std){const T=$('actualT').valueAsNumber+459.67,P=$('actualP').valueAsNumber,Z=$('actualZ').valueAsNumber;if(!(T>0&&P>0&&Z>0))return fail('Actual absolute temperature, pressure and Z must be positive.');factor=P/14.69*519.67/T/Z;}
       if(t==='volume') y=x*volume[f]*factor/(std?{scf:volume.ft3,MMSCF:1e6*volume.ft3,Sm3:1}[o]:volume[o]);
@@ -932,10 +925,47 @@
       else if(t==='density') y=x*dens[f]/dens[o]/factor;
       else if(t==='moles'){const mw=$('mwInput').valueAsNumber;if(!(mw>0))return fail('Enter positive molecular weight.');y=x*(f==='lb'?0.45359237:1)/mw*{kmol:1,lbmol:1/0.45359237,mol:1000}[o];}
       else if(t==='molflow'){const m={...Object.fromEntries(Object.entries(stdFlow).map(([k,v])=>[k,v*volume.ft3/molarVolume])), 'kmol/h':1,'lbmol/h':0.45359237,'mol/s':3.6};y=x*m[f]/m[o];}
-      else return oldConvert();
+      else y=oldConvert(x);
       if(!Number.isFinite(y))return fail('Invalid conversion.');
-      $('result').textContent=`${x.toLocaleString()} ${f} = ${Number(y.toPrecision(9)).toLocaleString('en-US',{maximumSignificantDigits:9})} ${o}${std||t==='molflow'?' | 60°F / 14.69 psia (standard Z = 1)':''}`;
+      return y;
     }
+    let sensitivity=null;
+    const fmt=n=>Number(n.toPrecision(8)).toLocaleString('en-US',{maximumSignificantDigits:8});
+    function convertUnits(){
+      hideChart(); sensitivity=null;
+      const x=$('inputValue').valueAsNumber,r=$('result');
+      try{
+        const y=evaluateConversion(x), f=$('fromUnit').value,o=$('toUnit').value;
+        const lo=Math.min(0,2*x),hi=Math.max(0,2*x);
+        const points=Array.from({length:101},(_,i)=>{const v=lo+(hi-lo)*i/100;return [v,evaluateConversion(v)];});
+        sensitivity={points,f,o,x,y};
+        r.replaceChildren();
+        const span=(text,cls)=>{const e=document.createElement('span');e.className=cls;e.textContent=text;return e;};
+        r.append(span(fmt(x)+' '+f,'conversion-input'),document.createTextNode(' = '));
+        const output=span(fmt(y)+' '+o,'conversion-output');output.tabIndex=0;output.setAttribute('aria-label','Calculated result; focus or hover to show sensitivity chart');r.append(output);
+        if($('std').checked||$('unitType').value==='molflow')r.append(document.createTextNode(' | 60°F / 14.69 psia (standard Z = 1)'));
+        output.addEventListener('mouseenter',showChart);output.addEventListener('focus',showChart);output.addEventListener('click',showChart);output.addEventListener('mouseleave',scheduleHide);output.addEventListener('blur',scheduleHide);
+      }catch(e){r.textContent=e.message;}
+    }
+    const popup=document.createElement('div');popup.id='conversion-chart';popup.hidden=true;document.body.append(popup);
+    let hideTimer;
+    function hideChart(){clearTimeout(hideTimer);popup.hidden=true;}
+    function scheduleHide(){clearTimeout(hideTimer);hideTimer=setTimeout(hideChart,450);}
+    popup.addEventListener('mouseenter',()=>clearTimeout(hideTimer));popup.addEventListener('mouseleave',scheduleHide);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')hideChart();});
+    document.querySelector('.unit-converter').addEventListener('input',()=>{sensitivity=null;hideChart();$('result').textContent='Press Convert to update result.';});
+    function showChart(){
+      if(!sensitivity)return;clearTimeout(hideTimer);
+      const {points,f,o,x,y}=sensitivity, W=580,H=260,L=92,R=20,T=24,B=48;
+      let xmin=points[0][0],xmax=points.at(-1)[0],ymin=Math.min(...points.map(p=>p[1])),ymax=Math.max(...points.map(p=>p[1]));
+      const sx=v=>L+(xmax===xmin?.5:(v-xmin)/(xmax-xmin))*(W-L-R),sy=v=>T+(ymax===ymin?.5:(ymax-v)/(ymax-ymin))*(H-T-B);
+      const esc=v=>String(v).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+      let grid='';for(let i=0;i<=4;i++){let a=xmin+(xmax-xmin)*i/4,b=ymin+(ymax-ymin)*i/4;grid+=`<path d="M${sx(a)} ${T}V${H-B} M${L} ${sy(b)}H${W-R}" stroke="#dce5ed"/><text x="${sx(a)}" y="${H-B+17}" text-anchor="middle" fill="#1749b0">${esc(fmt(a))}</text><text x="${L-7}" y="${sy(b)+4}" text-anchor="end" fill="#b91c1c">${esc(fmt(b))}</text>`;}
+      popup.innerHTML=`<strong>Conversion sensitivity (−100% to +100%)</strong><div class="chart-readout">Input: ${esc(fmt(x))} ${esc(f)} | Output: ${esc(fmt(y))} ${esc(o)}</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Input versus calculated output chart">${grid}<path d="M${L} ${T}V${H-B}H${W-R}" fill="none" stroke="#0b1e39"/><polyline points="${points.map(p=>sx(p[0])+','+sy(p[1])).join(' ')}" fill="none" stroke="#b91c1c" stroke-width="2"/><circle cx="${sx(x)}" cy="${sy(y)}" r="4" fill="#1749b0"/><line class="cursor" y1="${T}" y2="${H-B}" stroke="#1749b0" visibility="hidden"/><circle class="cursor-dot" r="4" fill="#b91c1c" visibility="hidden"/><text x="${(L+W-R)/2}" y="${H-7}" text-anchor="middle" fill="#1749b0">Input (${esc(f)})</text><text transform="translate(14 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" fill="#b91c1c">Output (${esc(o)})</text></svg>`;
+      popup.hidden=false;const rect=$('result').getBoundingClientRect();popup.style.left=Math.max(8,Math.min(rect.left,innerWidth-popup.offsetWidth-8))+'px';popup.style.top=Math.max(8,Math.min(rect.bottom+4,innerHeight-popup.offsetHeight-8))+'px';
+      const svg=popup.querySelector('svg');svg.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width;const i=Math.max(0,Math.min(100,Math.round((px-L)/(W-L-R)*100)));const [a,b]=points[i];popup.querySelector('.chart-readout').textContent=`Input: ${fmt(a)} ${f} | Output: ${fmt(b)} ${o}`;const line=popup.querySelector('.cursor'),dot=popup.querySelector('.cursor-dot');line.setAttribute('x1',sx(a));line.setAttribute('x2',sx(a));dot.setAttribute('cx',sx(a));dot.setAttribute('cy',sy(b));line.setAttribute('visibility','visible');dot.setAttribute('visibility','visible');});
+    }
+
     updateUnits();
 
 </script>
