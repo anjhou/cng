@@ -5,36 +5,49 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Engineering-Grade Stream Property Calculator</title>
-
-<link href="/static/css/global-styles.css?v=20261125p2" rel="stylesheet"/><style>main.app-shell{max-width:1316px;margin:0 auto;padding:12px;box-sizing:border-box;color:#17334e;font:13px Arial,sans-serif} .app-shell *{box-sizing:border-box}.app-shell>.header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;padding:12px;background:#eaf0f7;border-radius:8px}.app-shell h1{font-size:23px;margin:0;color:#0b1e39}.app-shell p{margin:6px 0}.app-shell .badge{color:#17334e;font-weight:bold}.property-grid{display:grid;grid-template-columns:repeat(2,minmax(0,640px));gap:12px}.property-frame,.top-run-panel{border:1px solid #c0c7d1;border-radius:8px;background:white;overflow:auto;min-width:0;scroll-margin-top:90px}.property-frame{height:380px}.top-run-panel{height:190px;width:100%;margin-bottom:12px}.property-frame .panel{padding:0 10px 10px}.app-shell h2{position:sticky;top:0;z-index:3;background:#0b1e39;color:white;font-size:15px;padding:9px 12px;margin:0 -10px 10px}.top-run-panel h2{margin:0}.solver-buttons{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;min-height:145px;padding:12px}.app-shell button{background:#1f3b5c;color:white;border:0;border-radius:5px;padding:9px 12px;font-weight:700;cursor:pointer}.app-shell button:hover,.app-shell button:focus-visible{background:#007f86;color:white}.property-nav{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}.app-shell h3{background:#eaf0f7;color:#0b1e39;font-size:13px;padding:5px;margin:8px 0}.form-grid,.custom-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.component-controls{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:6px}.app-shell label{font-weight:bold;font-size:12px;min-width:0}.app-shell input,.app-shell select{width:100%;min-width:0;color:#1749b0;background:#fff;border:1px solid #b8c7d6;border-radius:4px;padding:5px;margin-top:3px;font:inherit}.unit-row{display:flex;align-items:center;gap:4px}.unit-row span{white-space:nowrap;font-size:11px}.custom-box{margin:8px 0;padding:6px;border:1px solid #c0c7d1}.custom-box summary{cursor:pointer;font-weight:bold}.table-wrap{overflow:auto}.app-shell table{border-collapse:collapse;width:100%;font-size:11px}.app-shell th,.app-shell td{padding:5px 6px;border-bottom:1px solid #d6e0e9;text-align:right}.app-shell th{background:#0b1e39;color:#fff;font-weight:bold}.app-shell th:first-child,.app-shell td:first-child{text-align:left}.app-shell tbody tr:nth-child(even){background:#edf4fa}.app-shell .result-table td:last-child,.app-shell #phaseComposition td:not(:first-child){color:#b91c1c;font-weight:600}.phase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.status{padding:7px;background:#edf4fa;margin-bottom:7px;border:1px solid #c0c7d1}.status.ok{color:#146b40}.status.warn{color:#9a5b00}.small-note{font-size:11px}.composition-input{min-width:70px!important}.app-shell .remove-btn{font-size:11px;padding:4px 6px}@media(max-width:950px){.property-grid{grid-template-columns:minmax(0,1fr)}.app-shell>.header{flex-wrap:wrap}}@media(max-width:520px){.form-grid,.custom-grid,.phase-grid,.component-controls{grid-template-columns:1fr 1fr}.solver-buttons{min-height:0}.solver-buttons button{flex:1 1 42%}}</style></head>
+<link href="/static/css/global-styles.css?v=20261125p2" rel="stylesheet"/><style>main.app-shell{max-width:1316px;margin:0 auto;padding:12px;box-sizing:border-box;color:#17334e;font:13px Arial,sans-serif} .app-shell *{box-sizing:border-box}.app-shell>.property-banner{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;padding:12px;background:#eaf0f7;border-radius:8px}.app-shell h1{font-size:23px;margin:0;color:#0b1e39}.app-shell p{margin:6px 0}.app-shell .badge{color:#17334e;font-weight:bold}.property-grid{display:grid;grid-template-columns:repeat(2,minmax(0,640px));gap:12px}.property-frame,.top-run-panel{border:1px solid #c0c7d1;border-radius:8px;background:white;overflow:auto;min-width:0;scroll-margin-top:90px}.property-frame{height:380px}.top-run-panel{height:380px;width:100%;max-width:1292px;margin-bottom:12px}.property-frame .property-panel{padding:0 10px 10px}.app-shell h2{position:sticky;top:0;z-index:3;background:#0b1e39;color:white;font-size:15px;padding:9px 12px;margin:0 -10px 10px}.top-run-panel h2{margin:0}.solver-buttons{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;min-height:0;padding:12px}.app-shell button{background:#1f3b5c;color:white;border:0;border-radius:5px;padding:9px 12px;font-weight:700;cursor:pointer}.app-shell button:hover,.app-shell button:focus-visible{background:#007f86;color:white}.property-nav{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}.app-shell h3{background:#eaf0f7;color:#0b1e39;font-size:13px;padding:5px;margin:8px 0}.form-grid,.custom-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.component-controls{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:6px}.app-shell label{font-weight:bold;font-size:12px;min-width:0}.app-shell input,.app-shell select{width:100%;min-width:0;color:#1749b0;background:#fff;border:1px solid #b8c7d6;border-radius:4px;padding:5px;margin-top:3px;font:inherit}.unit-row{display:flex;align-items:center;gap:4px}.unit-row span{white-space:nowrap;font-size:11px}.custom-box{margin:8px 0;padding:6px;border:1px solid #c0c7d1}.custom-box summary{cursor:pointer;font-weight:bold}.table-wrap{overflow:auto}.app-shell table{border-collapse:collapse;width:100%;font-size:11px}.app-shell th,.app-shell td{padding:5px 6px;border-bottom:1px solid #d6e0e9;text-align:right}.app-shell th{background:#0b1e39;color:#fff;font-weight:bold}.app-shell th:first-child,.app-shell td:first-child{text-align:left}.app-shell tbody tr:nth-child(even){background:#edf4fa}.app-shell .result-table td:last-child,.app-shell #phaseComposition td:not(:first-child){color:#b91c1c;font-weight:600}.phase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.status{padding:7px;background:#edf4fa;margin-bottom:7px;border:1px solid #c0c7d1}.status.ok{color:#146b40}.status.warn{color:#9a5b00}.small-note{font-size:11px}.composition-input{min-width:70px!important}.app-shell .remove-btn{font-size:11px;padding:4px 6px}@media(max-width:950px){.property-grid{grid-template-columns:minmax(0,1fr)}.app-shell>.property-banner{flex-wrap:wrap}}@media(max-width:520px){.form-grid,.custom-grid,.phase-grid,.component-controls{grid-template-columns:1fr 1fr}.solver-buttons{min-height:0}.solver-buttons button{flex:1 1 42%}}
+/* Local overrides: do not affect shared site navigation. */
+body.hce-page #property-main{width:100%;max-width:1316px;margin:12px auto 24px;padding:0 12px;line-height:1.35;font-family:Arial,Helvetica,sans-serif}
+#property-main .property-banner{background:#0b1e39;color:#fff;border-bottom:3px solid #007f86;padding:14px 16px}
+#property-main .property-banner h1,#property-main .property-banner .badge{color:#fff}#property-main .property-banner p{color:#e4e7eb}
+#property-main .property-grid{width:100%;max-width:1292px;margin:0;padding:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#property-main .property-frame,#property-main .top-run-panel{box-sizing:border-box;height:380px;margin:0;min-height:0;padding:0;background:#fff;border:1px solid #c0c7d1;box-shadow:0 2px 5px #0b1e3910;overflow:auto;color:#17334e}
+#property-main .top-run-panel{width:100%;max-width:1292px;margin-bottom:12px}
+#property-main .solver-buttons{display:flex;min-height:0;padding:20px 16px;justify-content:flex-start;align-items:center;gap:12px}
+#property-main .property-nav{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:8px;background:#eaf0f7;border:1px solid #c0c7d1;border-radius:6px;z-index:1}
+#property-main button{font:700 13px Arial,sans-serif;background:#1f3b5c;color:white;border:1px solid #1f3b5c;padding:8px 12px;line-height:1.25}
+#property-main button:hover,#property-main button:focus-visible,#property-main .property-jump[aria-current=true]{background:#007f86;color:white;border-color:#007f86}
+#property-main #calculateBtn{background:#0b1e39}#property-main #calculateBtn:hover{background:#007f86}
+#property-main h2{background:#0b1e39;color:#fff;font:700 15px Arial,sans-serif;padding:9px 12px}
+#property-main table{margin:6px 0 10px;background:#fff;color:#17334e;line-height:1.3}
+#property-main table th{background:#0b1e39;color:#fff;vertical-align:middle}#property-main table td{border-bottom:1px solid #d6e0e9;vertical-align:middle}#property-main tbody tr:nth-child(even){background:#edf4fa}
+#property-main .result-table th:first-child,#property-main .result-table td:first-child{width:58%;text-align:left;white-space:normal;color:inherit}#property-main .result-table th:first-child{color:white}
+#property-main .result-table td:last-child{color:#b91c1c;font-weight:600}
+@media(max-width:950px){#property-main .property-grid{grid-template-columns:minmax(0,1fr)}#property-main .property-frame{width:100%;max-width:640px;margin:auto}#property-main .property-nav{display:flex}}
+</style></head>
 <body class="hce-page">
 <div id="header"><header class="site-header hce-header"><div class="hce-top"><a class="hce-brand" href="/index.html"><img alt="" height="48" src="/static/images/logo.svg" width="48"/><span>Houston Chemical &amp; Energy<small>ENGINEERING · INTELLIGENCE · TECHNOLOGY</small></span></a><a class="hce-contact" href="/contact.html">Discuss your project ↗</a></div><nav aria-label="Main navigation" class="hce-nav"><a href="/index.html">Home</a><details class="hce-menu"><summary>Consulting</summary><div class="hce-mega"><a class="hce-overview" href="/consulting.html">Explore consulting →</a><div><strong>Deliverables</strong><a href="/Flowsheet.html">Flowsheet</a><a href="/cngpfd.html">Process flow diagram tools</a><a href="/pfd-template.html">Process flow diagram viewer</a><a href="/System-design.html">System Design</a></div><div><strong>Project development</strong><a href="/FEED.html">FEED</a><a href="/Project-Control.html">Project Control</a><a href="/Study.html">Study</a><a href="/Training.html">Training</a></div><div><strong>Project Resources</strong><a href="/Vendors.html">Fabricators &amp; vendors</a><a href="/vendor.html">Vendor</a></div><div><strong>Technology &amp; execution</strong><a href="/licensor.html">License</a><a href="/technology.html">Technology</a></div></div></details><details class="hce-menu"><summary>Industries</summary><div class="hce-mega"><a class="hce-overview" href="/industries.html">Explore industries →</a><div><strong>Chemicals</strong><a href="/aromatics.html">Aromatics(C6-C8)</a><a href="/Chemicals.html">Chemicals</a><a href="/chem.html">Chemicals</a><a href="/ener.html">Energy</a></div><div><strong>Energy</strong><a href="/Coal.html">Coal</a><a href="/Midstream.html">H2-LNG-to-C5</a><a href="/Upstream.html">Oil&amp;Gas</a><a href="/Downstream.html">Refined Products</a><a href="/Renewal.html">Renewable energy</a><a href="/us-energy.html">USA Energy</a></div></div></details><details class="hce-menu"><summary>Intelligence</summary><div class="hce-mega"><a class="hce-overview" href="/intelligence.html">Explore intelligence →</a><div><strong>Market data</strong><a href="/economics.html">Economics</a><a href="/eia-demand.html">EIA-demand</a><a href="/eia-prices.html">EIA-prices</a><a href="/eia-supply.html">EIA-supply</a><a href="/market.html">Market</a><a href="/prices.html">Prices</a><a href="/project-risk.html">Project</a></div><div><strong>Products &amp; specifications</strong><a href="/Fuel-quality.html">Fuel Quality</a><a href="/fuel.html">Fuels</a><a href="/quality.html">Quality</a><a href="/quality-map.html">Quality Map</a><a href="/spec.html">Specifications</a><a href="/Transportation.html">Transportation</a></div></div></details><details class="hce-menu"><summary>Engineering tools</summary><div class="hce-mega"><a class="hce-overview" href="/engineering-tools.html">Explore engineering tools →</a><div><strong>Calculations</strong><a href="/Crude-Tower.html">Crude Distillation Tower</a><a href="/gasoline-blender.html">Gasoline blender</a><a href="/property.html">Property</a><a href="/tools.html">Sustainability tools</a><a href="/diesel-blend-optimizer.html">ULSD blender</a><a href="/conversion.html">Unit Conversion</a><a href="/sep-liq-vap.html">Vapor–liquid analysis</a></div><div><strong>Equipment Sizing</strong><a href="/pump-cent.html">Centrifugal Pump Sizing</a><a href="/relief-size.html">Fire Relief Sizing</a><a href="/hex.html">HEX-HTR-CLR</a><a href="/orifice-liq.html">Orifice Plate</a><a href="/pipe.html">Pipe Size</a><a href="/pump-size.html">Pump Sizing</a><a href="/pump-rpt.html">Reciprocating Pump Sizing</a><a href="/rotating.html">Rotating Equipment</a><a href="/sep-size.html">Separator Sizing</a><a href="/relief.html">Size Relief Valve</a><a href="/valve-nkv.html">Valve Cv</a></div><div><strong>Exams Practice</strong><a href="/Quiz.html">EIT/PE quizzes</a><a href="/training1.html">Training &amp; getting started</a></div><div><strong>Hydraulics</strong><a href="/annular-flow.html">Annular Flow</a><a href="/column.html">Column Hydraulic</a><a href="/Comgas.html">Compressible Gas Flow</a><a href="/pipe-flow.html">Flow Hydraulics</a><a href="/hem-tpflow.html">Flow Model</a><a href="/froude-gravity.html">Vortex Gravity Flow</a></div></div></details><details class="hce-menu"><summary>Plants</summary><div class="hce-mega"><a class="hce-overview" href="/databases.html">Explore plants →</a><div><strong>Industrial resources</strong><a href="/gbl-nh3.html">Ammonia plants</a><a href="/gbl-aro.html">Aromatics plants</a><a href="/top-company.html">Company directory</a><a href="/gbl-crack.html">Ethylene crackers</a><a href="/gbl-ref.html">Global refineries</a><a href="/gbl-lng.html">LNG facilities</a></div><div><strong>Plant models</strong><a href="/acetic-acid.html">Acetic Acid (AA)</a><a href="/amine.html">Amine Sweetening (ASW).</a><a href="/river-water-treatment.html">Demineralized Water (DMW)</a><a href="/desalination-plant.html">Desalination Plant (DSAL)</a><a href="/ethane-cracker.html">Ethane-Cracker (EC)</a><a href="/ethylene-glycol.html">Ethylene Glycol (EG)</a><a href="/ethylene-oxide.html">Ethylene Oxide (EO)</a><a href="/gtg-lng-power.html">Gas turbine Power - LNG Plant</a><a href="/glycol-dehydrator.html">Glycol-dehyd.</a><a href="/lldpe-plant.html">LLDPE</a><a href="/lng-plant.html">LNG</a><a href="/mru.html">Mercury Removal (MRU)</a><a href="/molecular-sieve-beds.html">Molecular-Sieve-Dehy</a><a href="/cryogenic-air-separation.html">N2O2</a><a href="/ngl-fractionation.html">NGL-Frac</a><a href="/pet-polyester.html">PET Resin –Polyester Fiber</a><a href="/pp-plant.html">Polypropylene (PP)</a><a href="/pta-plant.html">Purified Terephthalic Acid (PTA)</a><a href="/refinery-plant.html">Refinery (REF)</a></div></div></details><details class="hce-menu"><summary>Contact Us</summary><div class="hce-mega"><div><strong>About &amp; contact</strong><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/product">Products</a><a href="/search.html">Search</a><a href="/subs.html">Subscriptions</a></div></div></details><a class="hce-subscribe" href="/subs.html">Subscribe</a></nav></header></div>
-
-<main class="app-shell">
-<header class="header">
+<main class="app-shell property-main" id="property-main">
+<div class="property-banner">
 <div>
 <h1>Engineering-Grade Stream Property Calculator</h1>
 <p>EOS flash and stream-property screening tool with editable component slate.</p>
 </div>
 <div class="badge">PR EOS / Lee-Kesler / NRTL</div>
-</header>
-<section aria-label="Run toolbar" class="top-run-panel panel"><h2>Run Solver</h2>
-
-
-
-
+</div>
+<section aria-label="Run toolbar" class="top-run-panel property-panel"><h2>Run Solver</h2>
 <div class="solver-buttons"><button class="toolbar-btn run-btn" id="calculateBtn" type="button">Run Flash &amp; Properties</button><button class="toolbar-btn reset-btn" id="resetBtn" type="button">Reset Example</button><button class="toolbar-btn normalize-btn" id="normalizeBtn" type="button">Normalize Composition</button><button class="toolbar-btn clear-btn" id="clearBtn" type="button">Clear Stream</button></div></section>
 <div class="property-workspace">
 <nav aria-label="Property calculator tabs" class="property-nav">
-<button class="property-jump" onclick="document.getElementById('streamTab').scrollIntoView({block:'start',behavior:'smooth'})" type="button">Stream Input</button>
-<button class="property-jump" onclick="document.getElementById('flashTab').scrollIntoView({block:'start',behavior:'smooth'})" type="button">Flash Summary</button>
-<button class="property-jump" onclick="document.getElementById('flowTab').scrollIntoView({block:'start',behavior:'smooth'})" type="button">Flow Conversions</button>
-<button class="property-jump" onclick="document.getElementById('phaseTab').scrollIntoView({block:'start',behavior:'smooth'})" type="button">Phase Properties</button>
-<button class="property-jump" onclick="document.getElementById('compositionTab').scrollIntoView({block:'start',behavior:'smooth'})" type="button">Phase Composition</button>
+<button class="property-jump" onclick="this.closest('nav').querySelectorAll('button').forEach(b=&gt;b.removeAttribute('aria-current'));this.setAttribute('aria-current','true');document.getElementById('streamTab').scrollIntoView({block:'start',behavior:'smooth'})" type="button">Stream Input</button>
+<button class="property-jump" onclick="this.closest('nav').querySelectorAll('button').forEach(b=&gt;b.removeAttribute('aria-current'));this.setAttribute('aria-current','true');document.getElementById('flashTab').scrollIntoView({block:'start',behavior:'smooth'})" type="button">Flash Summary</button>
+<button class="property-jump" onclick="this.closest('nav').querySelectorAll('button').forEach(b=&gt;b.removeAttribute('aria-current'));this.setAttribute('aria-current','true');document.getElementById('flowTab').scrollIntoView({block:'start',behavior:'smooth'})" type="button">Flow Conversions</button>
+<button class="property-jump" onclick="this.closest('nav').querySelectorAll('button').forEach(b=&gt;b.removeAttribute('aria-current'));this.setAttribute('aria-current','true');document.getElementById('phaseTab').scrollIntoView({block:'start',behavior:'smooth'})" type="button">Phase Properties</button>
+<button class="property-jump" onclick="this.closest('nav').querySelectorAll('button').forEach(b=&gt;b.removeAttribute('aria-current'));this.setAttribute('aria-current','true');document.getElementById('compositionTab').scrollIntoView({block:'start',behavior:'smooth'})" type="button">Phase Composition</button>
 </nav>
 <section class="property-grid">
 <section class="property-frame" id="streamTab">
-<div class="panel">
+<div class="property-panel">
 <h2>Stream Input</h2>
 <div class="form-grid">
 <label>Property Package
@@ -108,20 +121,20 @@
 </div>
 </section>
 <section class="property-frame" id="flashTab">
-<div class="panel">
+<div class="property-panel">
 <h2>Flash Summary</h2>
 <div class="status" id="status">Ready.</div>
 <table class="result-table"><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody id="flashResults"></tbody></table>
 </div>
 </section>
 <section class="property-frame" id="flowTab">
-<div class="panel">
+<div class="property-panel">
 <h2>Flow Conversion</h2>
 <table class="result-table"><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody id="flowResults"></tbody></table>
 </div>
-</section><section class="property-frame" id="flashMirror"><div class="panel"><h2>Flash Summary</h2><div class="status" id="mirrorStatus">Ready.</div><table class="result-table"><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody id="mirrorResults"></tbody></table></div></section>
+</section><section class="property-frame" id="flashMirror"><div class="property-panel"><h2>Flash Summary</h2><div class="status" id="mirrorStatus">Ready.</div><table class="result-table"><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody id="mirrorResults"></tbody></table></div></section>
 <section class="property-frame" id="phaseTab">
-<div class="panel">
+<div class="property-panel">
 <h2>Phase Properties</h2>
 <div class="phase-grid">
 <div><h3>Vapor</h3><table class="result-table"><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody id="vaporResults"></tbody></table></div>
@@ -130,7 +143,7 @@
 </div>
 </section>
 <section class="property-frame" id="compositionTab">
-<div class="panel">
+<div class="property-panel">
 <h2>Phase Composition</h2>
 <div class="table-wrap">
 <table>
@@ -145,6 +158,5 @@
 </main>
 <script defer="" src="js/property.js"></script>
 <div id="footer"></div>
-
 <script>document.addEventListener('DOMContentLoaded',()=>{const a=document.getElementById('flashResults'),b=document.getElementById('status');function sync(){document.getElementById('mirrorResults').innerHTML=a.innerHTML;const m=document.getElementById('mirrorStatus');m.textContent=b.textContent;m.className=b.className;}const o=new MutationObserver(sync);o.observe(a,{childList:true,subtree:true,characterData:true});o.observe(b,{childList:true,subtree:true,characterData:true,attributes:true});sync();});</script><script defer="True" src="/static/js/global.js?v=20261128exams"></script></body>
 </html>
