@@ -4,175 +4,22 @@
 <head>
 <meta charset="utf-8"/>
 <title>Diesel Blend Optimization Calculator</title>
-
-<link href="/static/css/global-styles.css?v=20261125p2" rel="stylesheet"/><script defer="" src="/static/js/global.js?v=20261127header1"></script><meta content="width=device-width, initial-scale=1" name="viewport"/><style>#main{
-      font-family: Arial, sans-serif;
-      margin: 20px;
-      max-width: 900px;
-    }
-#main h1{
-      margin-bottom: 0.2rem;
-    }
-#main .subtitle{
-      color: #555;
-      margin-bottom: 1rem;
-      font-size: 0.9rem;
-    }
-#main table{
-      border-collapse: collapse;
-      width: 100%;
-      margin-bottom: 1rem;
-    }
-#main th,#main td{
-      border: 1px solid #ccc;
-      padding: 6px 8px;
-      text-align: center;
-      font-size: 0.9rem;
-    }
-#main th{
-      background: #f2f2f2;
-    }
-#main input[type="number"],#main input[type="text"]{
-      width: 90px;
-    }
-#main .btn{
-      padding: 8px 14px;
-      background: #004b8d;
-      color: #fff;
-      border: none;
-      cursor: pointer;
-      border-radius: 3px;
-      font-size: 0.9rem;
-    }
-#main .btn:disabled{
-      background: #999;
-      cursor: not-allowed;
-    }
-#main .results{
-      margin-top: 1rem;
-      padding: 10px;
-      border-radius: 4px;
-      border: 1px solid #ccc;
-      background: #fafafa;
-      font-size: 0.9rem;
-    }
-#main .ok{
-      border-color: #2e7d32;
-    }
-#main .fail{
-      border-color: #c62828;
-    }
-#main .label{
-      font-weight: bold;
-    }
-#main .row-header{
-      text-align: left;
-      font-weight: bold;
-      background: #f9f9f9;
-    }
-#main #components table{min-width:850px}#main #specifications table{max-width:1000px}#main #blendstocks{overflow-x:auto}
-body.hce-page{margin:0;max-width:none;background:#f4f7fa;color:#17334e;font-family:Arial,Helvetica,sans-serif}#main.hce-workspace{box-sizing:border-box;width:100%;max-width:1320px!important;margin:0 auto!important;padding:22px 20px!important;color:#17334e;min-width:0}#main .work-hero{background:linear-gradient(120deg,#0b1e39,#1f3b5c);color:white;padding:24px;border-radius:8px;margin:0 0 18px}#main .work-hero h1{color:white!important;font-size:clamp(1.6rem,3vw,2.4rem);margin:5px 0 8px;text-align:left!important}#main .work-hero p,#main .work-hero .subtitle{color:#e2edf5!important;margin:8px 0;line-height:1.5}#main .work-kicker{color:#b9e7e5;font-size:12px;letter-spacing:1px;font-weight:700}#main h2{color:#0b1e39;font-size:1.25rem;margin:0 0 12px}#main .work-panel{background:white;border:1px solid #d5dfe8;border-radius:8px;padding:16px;margin:14px 0;min-width:0}#main input,#main select{box-sizing:border-box;background:white;color:#17334e;border:1px solid #aab8c7;border-radius:5px;padding:8px;font:inherit;max-width:100%}#main button{background:#007078;color:white;border:1px solid transparent;border-radius:5px;padding:10px 15px;font-weight:600;cursor:pointer}#main button:hover{background:#005b63;color:white}#main button:disabled{opacity:.55;cursor:not-allowed}#main :focus-visible{outline:3px solid #007078;outline-offset:2px}#main .table-scroll{overflow-x:auto;max-width:100%}#main table{width:100%;border-collapse:collapse;font-size:13px}#main th,#main td{border:1px solid #d5dfe8;padding:8px;text-align:center}#main th{background:#1f3b5c!important;color:white!important}#main tbody tr:nth-child(even){background:#eaf0f5}#main td.row-header{background:#edf3f7;color:#17334e;text-align:left}#main table input{width:100%;min-width:70px}#main table input[type=text]{min-width:135px}#main .results{background:#f4f7fa;border:1px solid #aab8c7;padding:16px;border-radius:6px;margin:14px 0}#main .results.ok{border-color:#15803d}#main .results.fail{border-color:#b91c1c}#main .work-nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}#main .work-nav a,#main #sectionNav button{background:#eaf0f5;color:#17334e;border:1px solid #cbd5e1;border-radius:5px;padding:10px 14px;text-decoration:none;font-weight:600}#main #sectionNav button.active{background:#007078;color:white}#main #sectionNav button:hover{background:#d5e4ec;color:#17334e}#main #sectionNav button.active:hover{background:#005b63;color:white}#main .work-nav a:hover{background:#d5e4ec}#main .work-panel table{margin:0}#main .work-panel h2{margin-top:0}#main [hidden]{display:none!important}@media(max-width:620px){#main.hce-workspace{padding:12px!important}#main .work-hero{padding:16px}#main .work-panel{padding:12px}#main table{display:table!important}#main thead{display:table-header-group!important}#main tbody{display:table-row-group!important}#main tr{display:table-row!important}#main td,#main th{display:table-cell!important}#main td:before{display:none!important}}</style></head>
-<body class="hce-page"><div id="header"></div><main class="hce-main hce-workspace" id="main"><div class="work-hero"><div class="work-kicker">HCE ENGINEERING / OPTIMIZATION &amp; TRAINING</div><h1>Diesel Blend Optimization Calculator</h1><div class="subtitle">
+<link href="/static/css/global-styles.css?v=20261125p2" rel="stylesheet"/><script defer="" src="/static/js/global.js?v=20261128exams"></script><meta content="width=device-width, initial-scale=1" name="viewport"/><style>
+body.hce-page{margin:0;background:#f4f7fa;color:#17334e;font-family:Arial,sans-serif}
+#main.diesel-main{box-sizing:border-box;width:100%;max-width:1324px!important;padding:12px 16px!important;margin:0 auto!important;display:grid;grid-template-columns:repeat(2,minmax(0,640px));gap:12px;align-items:start;min-width:0}
+#main.diesel-main .work-hero,#main.diesel-main .work-nav{grid-column:1/-1;margin:0}#main.diesel-main .work-hero{background:linear-gradient(120deg,#0b1e39,#1f3b5c);color:white;border-radius:8px;padding:16px}#main.diesel-main .work-hero h1{color:white!important;font-size:24px;margin:4px 0;text-align:left}#main.diesel-main .work-kicker{font-size:11px;color:#b9e7e5;font-weight:bold}#main.diesel-main .subtitle{font-size:13px;color:#e2edf5}
+#main.diesel-main .work-nav{display:flex;flex-wrap:wrap;gap:8px}#main.diesel-main .work-nav a,#main.diesel-main button{background:#1f3b5c!important;color:white!important;border:0;border-radius:5px;padding:8px 14px;font:600 13px Arial;text-decoration:none;cursor:pointer}#main.diesel-main .work-nav a:hover,#main.diesel-main button:hover{background:#007f86!important}#main.diesel-main :focus-visible{outline:2px solid #007f86;outline-offset:2px}
+#main.diesel-main .diesel-frame{box-sizing:border-box;width:640px;max-width:100%;height:380px;min-height:0;min-width:0;overflow:auto;margin:0!important;padding:0 10px 10px;background:white;border:1px solid #c0c7d1;border-radius:8px;box-shadow:0 2px 8px #0b1e3912;font:13px/1.3 Arial;color:#17334e;scroll-margin-top:12px}
+#main.diesel-main .diesel-frame>h2{position:sticky;top:0;z-index:2;background:#0b1e39!important;color:white!important;font-size:16px!important;margin:0 -10px 8px!important;padding:9px 10px;line-height:20px;text-align:left}
+#main.diesel-main table{display:table!important;width:100%;border-collapse:collapse;table-layout:auto;margin:0!important;font:12px/1.2 Arial}#main.diesel-main thead{display:table-header-group!important}#main.diesel-main tbody{display:table-row-group!important}#main.diesel-main tr{display:table-row!important}#main.diesel-main th,#main.diesel-main td{display:table-cell!important;border:1px solid #d5dfe8;padding:3px 5px!important;text-align:left;vertical-align:middle}#main.diesel-main td::before{display:none!important}#main.diesel-main thead th{background:#0b1e39!important;color:white!important;font-weight:700}#main.diesel-main tbody th,#main.diesel-main .row-header{font-weight:600;color:#17334e!important;background:#edf3f7}#main.diesel-main tbody tr:nth-child(even) td{background:#f0f5fa}#main.diesel-main tbody tr:nth-child(odd) td{background:white}#main.diesel-main input{box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:24px;padding:2px 5px;margin:0!important;border:1px solid #aab8c7;border-radius:3px;background:white;color:#1749b0!important;font:600 12px Arial}#main.diesel-main #components table{table-layout:fixed}#main.diesel-main #components th:first-child{width:27%}#main.diesel-main #components th,#main.diesel-main #components td{padding:2px 4px!important}#main.diesel-main #specifications td:last-child{width:40%}#main.diesel-main #specifications td{padding:5px!important}#main.diesel-main #blendstocks table{min-width:590px}#main.diesel-main .table-scroll,#main.diesel-main #blendstock-table-container{overflow-x:auto;max-width:100%}#main.diesel-main #blend-results .results{margin:8px 0;padding:9px;border:1px solid #c0c7d1;border-radius:5px;background:#f4f7fa;color:#b91c1c;font:600 13px/1.3 Arial}#main.diesel-main #blend-results .ok{border-color:#15803d}#main.diesel-main #blend-results .ok b{color:#15803d}#main.diesel-main #blend-results .fail{border-color:#b91c1c}#main.diesel-main .gas-hint{font-size:12px;color:#40536b;margin:8px 0}#main.diesel-main #blend-results button{display:block} @media(max-width:900px){#main.diesel-main{grid-template-columns:minmax(0,640px);justify-content:center;padding:10px!important}}
+#main.diesel-main #specifications table th:first-child{width:65%} #main.diesel-main #results{color:#b91c1c} #main.diesel-main #results .label{color:#17334e} #main.diesel-main #blendstocks table{min-width:590px} #main.diesel-main #optimizeBtn{margin-bottom:8px}
+</style></head>
+<body class="hce-page"><div id="header"><header class="site-header hce-header"><div class="hce-top"><a class="hce-brand" href="/index.html"><img alt="" height="48" src="/static/images/logo.svg" width="48"/><span>Houston Chemical &amp; Energy<small>ENGINEERING · INTELLIGENCE · TECHNOLOGY</small></span></a><a class="hce-contact" href="/contact.html">Discuss your project ↗</a></div><nav aria-label="Main navigation" class="hce-nav"><a href="/index.html">Home</a><details class="hce-menu"><summary>Consulting</summary><div class="hce-mega"><a class="hce-overview" href="/consulting.html">Explore consulting →</a><div><strong>Deliverables</strong><a href="/Flowsheet.html">Flowsheet</a><a href="/cngpfd.html">Process flow diagram tools</a><a href="/pfd-template.html">Process flow diagram viewer</a><a href="/System-design.html">System Design</a></div><div><strong>Project development</strong><a href="/FEED.html">FEED</a><a href="/Project-Control.html">Project Control</a><a href="/Study.html">Study</a><a href="/Training.html">Training</a></div><div><strong>Project Resources</strong><a href="/Vendors.html">Fabricators &amp; vendors</a><a href="/vendor.html">Vendor</a></div><div><strong>Technology &amp; execution</strong><a href="/licensor.html">License</a><a href="/technology.html">Technology</a></div></div></details><details class="hce-menu"><summary>Industries</summary><div class="hce-mega"><a class="hce-overview" href="/industries.html">Explore industries →</a><div><strong>Chemicals</strong><a href="/aromatics.html">Aromatics(C6-C8)</a><a href="/Chemicals.html">Chemicals</a><a href="/chem.html">Chemicals</a><a href="/ener.html">Energy</a></div><div><strong>Energy</strong><a href="/Coal.html">Coal</a><a href="/Midstream.html">H2-LNG-to-C5</a><a href="/Upstream.html">Oil&amp;Gas</a><a href="/Downstream.html">Refined Products</a><a href="/Renewal.html">Renewable energy</a><a href="/us-energy.html">USA Energy</a></div></div></details><details class="hce-menu"><summary>Intelligence</summary><div class="hce-mega"><a class="hce-overview" href="/intelligence.html">Explore intelligence →</a><div><strong>Market data</strong><a href="/economics.html">Economics</a><a href="/eia-demand.html">EIA-demand</a><a href="/eia-prices.html">EIA-prices</a><a href="/eia-supply.html">EIA-supply</a><a href="/market.html">Market</a><a href="/prices.html">Prices</a><a href="/project-risk.html">Project</a></div><div><strong>Products &amp; specifications</strong><a href="/Fuel-quality.html">Fuel Quality</a><a href="/fuel.html">Fuels</a><a href="/quality.html">Quality</a><a href="/quality-map.html">Quality Map</a><a href="/spec.html">Specifications</a><a href="/Transportation.html">Transportation</a></div></div></details><details class="hce-menu"><summary>Engineering tools</summary><div class="hce-mega"><a class="hce-overview" href="/engineering-tools.html">Explore engineering tools →</a><div><strong>Calculations</strong><a href="/Crude-Tower.html">Crude Distillation Tower</a><a href="/gasoline-blender.html">Gasoline blender</a><a href="/property.html">Property</a><a href="/tools.html">Sustainability tools</a><a href="/diesel-blend-optimizer.html">ULSD blender</a><a href="/conversion.html">Unit Conversion</a><a href="/sep-liq-vap.html">Vapor–liquid analysis</a></div><div><strong>Equipment Sizing</strong><a href="/pump-cent.html">Centrifugal Pump Sizing</a><a href="/relief-size.html">Fire Relief Sizing</a><a href="/hex.html">HEX-HTR-CLR</a><a href="/orifice-liq.html">Orifice Plate</a><a href="/pipe.html">Pipe Size</a><a href="/pump-size.html">Pump Sizing</a><a href="/pump-rpt.html">Reciprocating Pump Sizing</a><a href="/rotating.html">Rotating Equipment</a><a href="/sep-size.html">Separator Sizing</a><a href="/relief.html">Size Relief Valve</a><a href="/valve-nkv.html">Valve Cv</a></div><div><strong>Exams Practice</strong><a href="/Quiz.html">EIT/PE quizzes</a><a href="/training1.html">Training &amp; getting started</a></div><div><strong>Hydraulics</strong><a href="/annular-flow.html">Annular Flow</a><a href="/column.html">Column Hydraulic</a><a href="/Comgas.html">Compressible Gas Flow</a><a href="/pipe-flow.html">Flow Hydraulics</a><a href="/hem-tpflow.html">Flow Model</a><a href="/froude-gravity.html">Vortex Gravity Flow</a></div></div></details><details class="hce-menu"><summary>Plants</summary><div class="hce-mega"><a class="hce-overview" href="/databases.html">Explore plants →</a><div><strong>Industrial resources</strong><a href="/gbl-nh3.html">Ammonia plants</a><a href="/gbl-aro.html">Aromatics plants</a><a href="/top-company.html">Company directory</a><a href="/gbl-crack.html">Ethylene crackers</a><a href="/gbl-ref.html">Global refineries</a><a href="/gbl-lng.html">LNG facilities</a></div><div><strong>Plant models</strong><a href="/acetic-acid.html">Acetic Acid (AA)</a><a href="/amine.html">Amine Sweetening (ASW).</a><a href="/river-water-treatment.html">Demineralized Water (DMW)</a><a href="/desalination-plant.html">Desalination Plant (DSAL)</a><a href="/ethane-cracker.html">Ethane-Cracker (EC)</a><a href="/ethylene-glycol.html">Ethylene Glycol (EG)</a><a href="/ethylene-oxide.html">Ethylene Oxide (EO)</a><a href="/gtg-lng-power.html">Gas turbine Power - LNG Plant</a><a href="/glycol-dehydrator.html">Glycol-dehyd.</a><a href="/lldpe-plant.html">LLDPE</a><a href="/lng-plant.html">LNG</a><a href="/mru.html">Mercury Removal (MRU)</a><a href="/molecular-sieve-beds.html">Molecular-Sieve-Dehy</a><a href="/cryogenic-air-separation.html">N2O2</a><a href="/ngl-fractionation.html">NGL-Frac</a><a href="/pet-polyester.html">PET Resin –Polyester Fiber</a><a href="/pp-plant.html">Polypropylene (PP)</a><a href="/pta-plant.html">Purified Terephthalic Acid (PTA)</a><a href="/refinery-plant.html">Refinery (REF)</a></div></div></details><details class="hce-menu"><summary>Contact Us</summary><div class="hce-mega"><div><strong>About &amp; contact</strong><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/product">Products</a><a href="/search.html">Search</a><a href="/subs.html">Subscriptions</a></div></div></details><a class="hce-subscribe" href="/subs.html">Subscribe</a></nav></header></div><main class="hce-main diesel-main" data-layout-revision="20261130-diesel-v1" id="main"><div class="work-hero"><div class="work-kicker">HCE ENGINEERING / OPTIMIZATION &amp; TRAINING</div><h1>Diesel Blend Optimization Calculator</h1><div class="subtitle">
     3‑component diesel blend, minimizing cost while meeting cetane, sulfur, and density specs.
     Fractions are optimized for a total blend of 100%.
-  </div></div><nav aria-label="Calculator sections" class="work-nav"><a href="#components">Component data</a><a href="#specifications">Specifications &amp; results</a><a href="#blendstocks">Blendstock properties</a></nav><section class="work-panel" id="components"><h2>Component data</h2><div class="table-scroll"><table>
-<thead>
-<tr>
-<th>Component</th>
-<th>Label</th>
-<th>Cetane<br/>(CN)</th>
-<th>Sulfur<br/>(ppm)</th>
-<th>Density<br/>(kg/m³)</th>
-<th>Price<br/>($/L)</th>
-<th>Min Vol %</th>
-<th>Max Vol %</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="row-header">Comp 1</td>
-<td><input id="c1_label" type="text" value="ULSD base"/></td>
-<td><input id="c1_cn" step="0.1" type="number" value="45"/></td>
-<td><input id="c1_s" step="1" type="number" value="10"/></td>
-<td><input id="c1_rho" step="1" type="number" value="830"/></td>
-<td><input id="c1_price" step="0.001" type="number" value="0.80"/></td>
-<td><input id="c1_min" step="1" type="number" value="0"/></td>
-<td><input id="c1_max" step="1" type="number" value="100"/></td>
-</tr>
-<tr>
-<td class="row-header">Comp 2</td>
-<td><input id="c2_label" type="text" value="High CN stream"/></td>
-<td><input id="c2_cn" step="0.1" type="number" value="60"/></td>
-<td><input id="c2_s" step="1" type="number" value="5"/></td>
-<td><input id="c2_rho" step="1" type="number" value="820"/></td>
-<td><input id="c2_price" step="0.001" type="number" value="0.95"/></td>
-<td><input id="c2_min" step="1" type="number" value="0"/></td>
-<td><input id="c2_max" step="1" type="number" value="100"/></td>
-</tr>
-<tr>
-<td class="row-header">Comp 3</td>
-<td><input id="c3_label" type="text" value="Low sulfur stream"/></td>
-<td><input id="c3_cn" step="0.1" type="number" value="50"/></td>
-<td><input id="c3_s" step="1" type="number" value="2"/></td>
-<td><input id="c3_rho" step="1" type="number" value="840"/></td>
-<td><input id="c3_price" step="0.001" type="number" value="0.90"/></td>
-<td><input id="c3_min" step="1" type="number" value="0"/></td>
-<td><input id="c3_max" step="1" type="number" value="100"/></td>
-</tr>
-</tbody>
-</table></div></section><section class="work-panel" id="specifications"><h2>Blend specifications</h2><div class="table-scroll"><table>
-<tbody>
-<tr>
-<td class="row-header">Cetane number</td>
-<td class="label">Min CN</td>
-<td><input id="spec_cn_min" step="0.1" type="number" value="51"/></td>
-<td></td>
-</tr>
-<tr>
-<td class="row-header">Sulfur</td>
-<td class="label">Max sulfur (ppm)</td>
-<td><input id="spec_s_max" step="1" type="number" value="10"/></td>
-<td></td>
-</tr>
-<tr>
-<td class="row-header">Density</td>
-<td class="label">Min density (kg/m³)</td>
-<td><input id="spec_rho_min" step="1" type="number" value="820"/></td>
-<td class="label">Max density (kg/m³)</td>
-<td><input id="spec_rho_max" step="1" type="number" value="845"/></td>
-</tr>
-<tr>
-<td class="row-header">Cost</td>
-<td class="label">Max cost ($/L, optional)</td>
-<td><input id="spec_cost_max" step="0.001" type="number"/></td>
-<td></td>
-</tr>
-<tr>
-<td class="row-header">Search resolution</td>
-<td class="label">Step size (% per component)</td>
-<td><input id="step_pct" step="1" type="number" value="2"/></td>
-<td colspan="2" style="text-align:left;font-size:0.8rem;color:#555;">
-          Smaller step = finer search but slower (e.g. 1–2%). Total volume is fixed at 100%.
-        </td>
-</tr>
-</tbody>
-</table></div><button class="btn" id="optimizeBtn">Optimize blend</button><div class="results" id="results" style="display:none;"></div></section><section class="work-panel" id="blendstocks"><h2>Diesel Blendstock Properties</h2><section>
+  </div></div><nav aria-label="Calculator sections" class="work-nav"><a href="#components">Blending Streams</a><a href="#specifications">ULSD Specification</a><a href="#blendstocks">Blends Properties</a><a href="#blend-results">Blend Results</a></nav><section class="diesel-frame" id="components"><h2>Blending Streams</h2><div class="table-scroll"><table><thead><tr><th scope="col">Property</th><th scope="col">Comp 1</th><th scope="col">Comp 2</th><th scope="col">Comp 3</th></tr></thead><tbody><tr><th scope="row">Label</th><td><input id="c1_label" type="text" value="ULSD base"/></td><td><input id="c2_label" type="text" value="High CN stream"/></td><td><input id="c3_label" type="text" value="Low sulfur stream"/></td></tr><tr><th scope="row">Cetane (CN)</th><td><input id="c1_cn" step="0.1" type="number" value="45"/></td><td><input id="c2_cn" step="0.1" type="number" value="60"/></td><td><input id="c3_cn" step="0.1" type="number" value="50"/></td></tr><tr><th scope="row">Sulfur (ppm)</th><td><input id="c1_s" step="1" type="number" value="10"/></td><td><input id="c2_s" step="1" type="number" value="5"/></td><td><input id="c3_s" step="1" type="number" value="2"/></td></tr><tr><th scope="row">Density (kg/m³)</th><td><input id="c1_rho" step="1" type="number" value="830"/></td><td><input id="c2_rho" step="1" type="number" value="820"/></td><td><input id="c3_rho" step="1" type="number" value="840"/></td></tr><tr><th scope="row">Price ($/L)</th><td><input id="c1_price" step="0.001" type="number" value="0.80"/></td><td><input id="c2_price" step="0.001" type="number" value="0.95"/></td><td><input id="c3_price" step="0.001" type="number" value="0.90"/></td></tr><tr><th scope="row">Min Vol %</th><td><input id="c1_min" step="1" type="number" value="0"/></td><td><input id="c2_min" step="1" type="number" value="0"/></td><td><input id="c3_min" step="1" type="number" value="0"/></td></tr><tr><th scope="row">Max Vol %</th><td><input id="c1_max" step="1" type="number" value="100"/></td><td><input id="c2_max" step="1" type="number" value="100"/></td><td><input id="c3_max" step="1" type="number" value="100"/></td></tr></tbody></table></div></section><section class="diesel-frame" id="specifications"><h2>ULSD Specification</h2><div class="table-scroll"><table><thead><tr><th scope="col">Parameter</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Minimum cetane number</th><td><input id="spec_cn_min" step="0.1" type="number" value="51"/></td></tr><tr><th scope="row">Maximum sulfur (ppm)</th><td><input id="spec_s_max" step="1" type="number" value="10"/></td></tr><tr><th scope="row">Minimum density (kg/m³)</th><td><input id="spec_rho_min" step="1" type="number" value="820"/></td></tr><tr><th scope="row">Maximum density (kg/m³)</th><td><input id="spec_rho_max" step="1" type="number" value="845"/></td></tr><tr><th scope="row">Maximum cost ($/L, optional)</th><td><input id="spec_cost_max" step="0.001" type="number"/></td></tr><tr><th scope="row">Search step (% per component)</th><td><input id="step_pct" step="1" type="number" value="2"/></td></tr></tbody></table><p>Smaller search steps give finer resolution but take longer. Total blend volume is fixed at 100%.</p></div></section><section class="diesel-frame" id="blendstocks"><h2>Blends Properties</h2><section>
 <div id="diesel-blendstock-table-container"></div>
-</section></section></main><div id="footer"></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+</section></section><section class="diesel-frame" id="blend-results"><h2>Blend Results</h2><button class="btn" id="optimizeBtn">Optimize Blend</button><div class="results" id="results" style="display:none;"></div></section></main><div id="footer"></div>
 <script>
     function readComponent(i) {
       return {
