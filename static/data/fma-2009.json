@@ -32,9 +32,9 @@
       "figure": "static/quiz/q2.svg",
       "figureAlt": "Original exam diagram for question 2",
       "passage": "Three blocks of identical mass are placed on a frictionless table as shown. The center block is at rest, whereas the other two blocks are moving directly towards it at identical speeds v. The center block is initially closer to the left block than the right one. All motion takes place along a single horizontal line.",
-      "answer": "E",
+      "answer": "D",
       "topic": "Momentum",
-      "solution": "Equal masses exchange velocities on elastic collision. The center block eventually stops to the right of its starting point."
+      "solution": "For equal masses, elastic collisions exchange velocities. The middle block first moves right, then moves left after the returning collision sequence, stopping at its original position."
     },
     {
       "id": 3,
@@ -408,5 +408,6 @@
       "topic": "Rotation",
       "solution": "Friction impulse J gives Iω = Jr for each disc. Since I ∝ r⁴, equality requires ω₁r₁³ = ω₂r₂³."
     }
-  ]
+  ],
+  "answerSource": "2009_F-maSolutions.pdf — AAPT marked answer key"
 }
