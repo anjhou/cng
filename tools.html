@@ -5,167 +5,9 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Decarbonization Tools</title>
-
-<link href="/static/css/global-styles.css?v=20261125p2" rel="stylesheet"/><script defer="" src="/static/js/global.js?v=20261127header1"></script><style>#main{
-      --primary: #0f766e;
-      --secondary: #164e63;
-      --accent: #22c55e;
-      --bg: #f4f8f7;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #64748b;
-      --border: #d9e2e1;
-    }
-#main *{
-      box-sizing: border-box;
-    }
-#main{
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-#main .work-hero{
-      background: linear-gradient(135deg, var(--secondary), var(--primary));
-      color: white;
-      padding: 28px 20px;
-      text-align: center;
-    }
-#main .work-hero h1{
-      margin: 0;
-      font-size: 2rem;
-    }
-#main .work-hero p{
-      margin: 10px auto 0;
-      max-width: 900px;
-      color: #e0f2f1;
-    }
-#main{
-      width: min(1200px, 94%);
-      margin: 24px auto;
-    }
-#main .toolbar{
-      display: grid;
-      grid-template-columns: 1fr 240px;
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-#main input,#main select{
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 1rem;
-      background: white;
-    }
-#main .grid{
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-    }
-#main .card{
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 6px 16px rgba(15, 76, 92, 0.08);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-#main .card:hover{
-      transform: translateY(-3px);
-      box-shadow: 0 10px 22px rgba(15, 76, 92, 0.14);
-    }
-#main .card h2{
-      margin-top: 0;
-      color: var(--secondary);
-      font-size: 1.25rem;
-      border-bottom: 2px solid #d1fae5;
-      padding-bottom: 8px;
-    }
-#main .tag{
-      display: inline-block;
-      background: #dcfce7;
-      color: #166534;
-      padding: 4px 9px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      margin-bottom: 10px;
-      font-weight: bold;
-    }
-#main .tool-list{
-      list-style: none;
-      padding: 0;
-      margin: 12px 0 0;
-    }
-#main .tool-list li{
-      padding: 9px 0;
-      border-bottom: 1px dashed var(--border);
-    }
-#main .tool-list li:last-child{
-      border-bottom: none;
-    }
-#main .tool-list a{
-      color: var(--primary);
-      font-weight: bold;
-      text-decoration: none;
-    }
-#main .tool-list a:hover{
-      text-decoration: underline;
-    }
-#main .desc{
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-top: 4px;
-      line-height: 1.4;
-    }
-#main .calculator{
-      margin-top: 30px;
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 6px 16px rgba(15, 76, 92, 0.08);
-    }
-#main .calculator h2{
-      margin-top: 0;
-      color: var(--secondary);
-    }
-#main .calc-grid{
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-#main button{
-      background: var(--primary);
-      color: white;
-      border: none;
-      padding: 12px 18px;
-      border-radius: 10px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-#main button:hover{
-      background: #115e59;
-    }
-#main .result{
-      margin-top: 16px;
-      padding: 14px;
-      background: #ecfdf5;
-      border: 1px solid #bbf7d0;
-      border-radius: 10px;
-      font-weight: bold;
-      color: #14532d;
-    }
-@media  (max-width: 700px) {#main .toolbar{
-        grid-template-columns: 1fr;
-      }}
-#main .card,#main .calculator{border-radius:8px;box-shadow:none;border-color:#d5dfe8}#main .card h2{border-color:#d5dfe8}#main .tag{background:#eaf0f5;color:#17334e}#main .tool-list a{color:#007078}#main .grid{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
-body.hce-page{margin:0;max-width:none;background:#f4f7fa;color:#17334e;font-family:Arial,Helvetica,sans-serif}#main.hce-workspace{box-sizing:border-box;width:100%;max-width:1320px!important;margin:0 auto!important;padding:22px 20px!important;color:#17334e;min-width:0}#main .work-hero{background:linear-gradient(120deg,#0b1e39,#1f3b5c);color:white;padding:24px;border-radius:8px;margin:0 0 18px}#main .work-hero h1{color:white!important;font-size:clamp(1.6rem,3vw,2.4rem);margin:5px 0 8px;text-align:left!important}#main .work-hero p,#main .work-hero .subtitle{color:#e2edf5!important;margin:8px 0;line-height:1.5}#main .work-kicker{color:#b9e7e5;font-size:12px;letter-spacing:1px;font-weight:700}#main h2{color:#0b1e39;font-size:1.25rem;margin:0 0 12px}#main .work-panel{background:white;border:1px solid #d5dfe8;border-radius:8px;padding:16px;margin:14px 0;min-width:0}#main input,#main select{box-sizing:border-box;background:white;color:#17334e;border:1px solid #aab8c7;border-radius:5px;padding:8px;font:inherit;max-width:100%}#main button{background:#007078;color:white;border:1px solid transparent;border-radius:5px;padding:10px 15px;font-weight:600;cursor:pointer}#main button:hover{background:#005b63;color:white}#main button:disabled{opacity:.55;cursor:not-allowed}#main :focus-visible{outline:3px solid #007078;outline-offset:2px}#main .table-scroll{overflow-x:auto;max-width:100%}#main table{width:100%;border-collapse:collapse;font-size:13px}#main th,#main td{border:1px solid #d5dfe8;padding:8px;text-align:center}#main th{background:#1f3b5c!important;color:white!important}#main tbody tr:nth-child(even){background:#eaf0f5}#main td.row-header{background:#edf3f7;color:#17334e;text-align:left}#main table input{width:100%;min-width:70px}#main table input[type=text]{min-width:135px}#main .results{background:#f4f7fa;border:1px solid #aab8c7;padding:16px;border-radius:6px;margin:14px 0}#main .results.ok{border-color:#15803d}#main .results.fail{border-color:#b91c1c}#main .work-nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}#main .work-nav a,#main #sectionNav button{background:#eaf0f5;color:#17334e;border:1px solid #cbd5e1;border-radius:5px;padding:10px 14px;text-decoration:none;font-weight:600}#main #sectionNav button.active{background:#007078;color:white}#main #sectionNav button:hover{background:#d5e4ec;color:#17334e}#main #sectionNav button.active:hover{background:#005b63;color:white}#main .work-nav a:hover{background:#d5e4ec}#main .work-panel table{margin:0}#main .work-panel h2{margin-top:0}#main [hidden]{display:none!important}@media(max-width:620px){#main.hce-workspace{padding:12px!important}#main .work-hero{padding:16px}#main .work-panel{padding:12px}#main table{display:table!important}#main thead{display:table-header-group!important}#main tbody{display:table-row-group!important}#main tr{display:table-row!important}#main td,#main th{display:table-cell!important}#main td:before{display:none!important}}</style></head>
+<link href="/static/css/global-styles.css?v=20261125p2" rel="stylesheet"/><script defer="" src="/static/js/global.js?v=20261128exams"></script><style>body.hce-page{margin:0;background:#f4f7fa;color:#17334e;font-family:Arial,sans-serif}#main.hce-workspace{width:100%;max-width:1316px!important;margin:0 auto!important;padding:12px!important;box-sizing:border-box}#main *{box-sizing:border-box}#main .work-hero{background:linear-gradient(120deg,#0b1e39,#1f3b5c);padding:18px;border-radius:6px;color:white;margin-bottom:12px}#main .work-hero h1{color:white!important;font-size:24px;margin:6px 0}#main .work-hero p{color:#e2edf5;margin:8px 0}#main .work-kicker{font-size:12px;color:#b9e7e5}#main .toolbar{display:grid;grid-template-columns:1fr 240px;gap:12px;margin-bottom:12px}#main #toolsGrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,640px));gap:12px;align-items:start}#main #toolsGrid>.card,#main #toolsGrid>.calculator{width:100%!important;height:380px!important;min-height:0!important;max-width:640px!important;margin:0!important;padding:0 10px 10px!important;overflow:auto;background:white;border:1px solid #c0c7d1;border-radius:6px;box-shadow:none;transform:none}#main #toolsGrid h2{position:sticky;top:0;z-index:2;margin:0 -10px 10px!important;padding:10px;background:#0b1e39!important;color:white!important;font-size:16px!important;border:0!important}#main .tools-table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}#main .tools-table th,#main .tools-table td{padding:9px;border:1px solid #d5dfe8;text-align:left;vertical-align:top;overflow-wrap:anywhere}#main .tools-table th{background:#0b1e39!important;color:white!important}#main .tools-table th:first-child{width:43%}#main .tools-table tbody tr:nth-child(even){background:#eaf0f5}#main .tools-table a{color:#1749b0;font-weight:bold}#main .tools-table a:hover{color:#007f86}#main .pending{display:block;color:#64748b;font-size:11px;margin-top:4px}#main input,#main select{width:100%;padding:8px;border:1px solid #aab8c7;border-radius:4px;color:#1749b0;background:white;font-size:13px}#main button{background:#1f3b5c!important;color:white!important;padding:9px 14px;border:0;border-radius:4px;cursor:pointer;font-weight:bold}#main button:hover{background:#007f86!important}#main .calc-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:10px}#main label{display:block;font-weight:bold;font-size:12px;margin-bottom:3px}#main .result{margin-top:10px;background:#f4f7fa;padding:9px;color:#b91c1c;font-size:13px;border:1px solid #d5dfe8}#main .vessel-embed{grid-column:auto;width:100%;height:380px;min-width:0;max-width:640px}#main .vessel-embed iframe{display:block;width:100%;height:100%;border:0} @media(max-width:950px){#main #toolsGrid{grid-template-columns:minmax(0,640px);justify-content:center}#main .vessel-embed{height:380px}#main .toolbar{grid-template-columns:1fr}}</style></head>
 <body class="hce-page">
-
-<div id="header"></div><main class="hce-main hce-workspace" id="main"><div class="work-hero"><div class="work-kicker">HCE ENGINEERING / OPTIMIZATION &amp; TRAINING</div>
-
+<div id="header"><header class="site-header hce-header"><div class="hce-top"><a class="hce-brand" href="/index.html"><img alt="" height="48" src="/static/images/logo.svg" width="48"/><span>Houston Chemical &amp; Energy<small>ENGINEERING · INTELLIGENCE · TECHNOLOGY</small></span></a><a class="hce-contact" href="/contact.html">Discuss your project ↗</a></div><nav aria-label="Main navigation" class="hce-nav"><a href="/index.html">Home</a><details class="hce-menu"><summary>Consulting</summary><div class="hce-mega"><a class="hce-overview" href="/consulting.html">Explore consulting →</a><div><strong>Deliverables</strong><a href="/Flowsheet.html">Flowsheet</a><a href="/cngpfd.html">Process flow diagram tools</a><a href="/pfd-template.html">Process flow diagram viewer</a><a href="/System-design.html">System Design</a></div><div><strong>Project development</strong><a href="/FEED.html">FEED</a><a href="/Project-Control.html">Project Control</a><a href="/Study.html">Study</a><a href="/Training.html">Training</a></div><div><strong>Project Resources</strong><a href="/Vendors.html">Fabricators &amp; vendors</a><a href="/vendor.html">Vendor</a></div><div><strong>Technology &amp; execution</strong><a href="/licensor.html">License</a><a href="/technology.html">Technology</a></div></div></details><details class="hce-menu"><summary>Industries</summary><div class="hce-mega"><a class="hce-overview" href="/industries.html">Explore industries →</a><div><strong>Chemicals</strong><a href="/aromatics.html">Aromatics(C6-C8)</a><a href="/Chemicals.html">Chemicals</a><a href="/chem.html">Chemicals</a><a href="/ener.html">Energy</a></div><div><strong>Energy</strong><a href="/Coal.html">Coal</a><a href="/Midstream.html">H2-LNG-to-C5</a><a href="/Upstream.html">Oil&amp;Gas</a><a href="/Downstream.html">Refined Products</a><a href="/Renewal.html">Renewable energy</a><a href="/us-energy.html">USA Energy</a></div></div></details><details class="hce-menu"><summary>Intelligence</summary><div class="hce-mega"><a class="hce-overview" href="/intelligence.html">Explore intelligence →</a><div><strong>Market data</strong><a href="/economics.html">Economics</a><a href="/eia-demand.html">EIA-demand</a><a href="/eia-prices.html">EIA-prices</a><a href="/eia-supply.html">EIA-supply</a><a href="/market.html">Market</a><a href="/prices.html">Prices</a><a href="/project-risk.html">Project</a></div><div><strong>Products &amp; specifications</strong><a href="/Fuel-quality.html">Fuel Quality</a><a href="/fuel.html">Fuels</a><a href="/quality.html">Quality</a><a href="/quality-map.html">Quality Map</a><a href="/spec.html">Specifications</a><a href="/Transportation.html">Transportation</a></div></div></details><details class="hce-menu"><summary>Engineering tools</summary><div class="hce-mega"><a class="hce-overview" href="/engineering-tools.html">Explore engineering tools →</a><div><strong>Calculations</strong><a href="/Crude-Tower.html">Crude Distillation Tower</a><a href="/gasoline-blender.html">Gasoline blender</a><a href="/property.html">Property</a><a href="/tools.html">Sustainability tools</a><a href="/diesel-blend-optimizer.html">ULSD blender</a><a href="/conversion.html">Unit Conversion</a><a href="/sep-liq-vap.html">Vapor–liquid analysis</a></div><div><strong>Equipment Sizing</strong><a href="/pump-cent.html">Centrifugal Pump Sizing</a><a href="/relief-size.html">Fire Relief Sizing</a><a href="/hex.html">HEX-HTR-CLR</a><a href="/orifice-liq.html">Orifice Plate</a><a href="/pipe.html">Pipe Size</a><a href="/pump-size.html">Pump Sizing</a><a href="/pump-rpt.html">Reciprocating Pump Sizing</a><a href="/rotating.html">Rotating Equipment</a><a href="/sep-size.html">Separator Sizing</a><a href="/relief.html">Size Relief Valve</a><a href="/valve-nkv.html">Valve Cv</a></div><div><strong>Exams Practice</strong><a href="/Quiz.html">EIT/PE quizzes</a><a href="/training1.html">Training &amp; getting started</a></div><div><strong>Hydraulics</strong><a href="/annular-flow.html">Annular Flow</a><a href="/column.html">Column Hydraulic</a><a href="/Comgas.html">Compressible Gas Flow</a><a href="/pipe-flow.html">Flow Hydraulics</a><a href="/hem-tpflow.html">Flow Model</a><a href="/froude-gravity.html">Vortex Gravity Flow</a></div></div></details><details class="hce-menu"><summary>Plants</summary><div class="hce-mega"><a class="hce-overview" href="/databases.html">Explore plants →</a><div><strong>Industrial resources</strong><a href="/gbl-nh3.html">Ammonia plants</a><a href="/gbl-aro.html">Aromatics plants</a><a href="/top-company.html">Company directory</a><a href="/gbl-crack.html">Ethylene crackers</a><a href="/gbl-ref.html">Global refineries</a><a href="/gbl-lng.html">LNG facilities</a></div><div><strong>Plant models</strong><a href="/acetic-acid.html">Acetic Acid (AA)</a><a href="/amine.html">Amine Sweetening (ASW).</a><a href="/river-water-treatment.html">Demineralized Water (DMW)</a><a href="/desalination-plant.html">Desalination Plant (DSAL)</a><a href="/ethane-cracker.html">Ethane-Cracker (EC)</a><a href="/ethylene-glycol.html">Ethylene Glycol (EG)</a><a href="/ethylene-oxide.html">Ethylene Oxide (EO)</a><a href="/gtg-lng-power.html">Gas turbine Power - LNG Plant</a><a href="/glycol-dehydrator.html">Glycol-dehyd.</a><a href="/lldpe-plant.html">LLDPE</a><a href="/lng-plant.html">LNG</a><a href="/mru.html">Mercury Removal (MRU)</a><a href="/molecular-sieve-beds.html">Molecular-Sieve-Dehy</a><a href="/cryogenic-air-separation.html">N2O2</a><a href="/ngl-fractionation.html">NGL-Frac</a><a href="/pet-polyester.html">PET Resin –Polyester Fiber</a><a href="/pp-plant.html">Polypropylene (PP)</a><a href="/pta-plant.html">Purified Terephthalic Acid (PTA)</a><a href="/refinery-plant.html">Refinery (REF)</a></div></div></details><details class="hce-menu"><summary>Contact Us</summary><div class="hce-mega"><div><strong>About &amp; contact</strong><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/product">Products</a><a href="/search.html">Search</a><a href="/subs.html">Subscriptions</a></div></div></details><a class="hce-subscribe" href="/subs.html">Subscribe</a></nav></header></div><main class="hce-main hce-workspace" id="main"><div class="work-hero"><div class="work-kicker">HCE ENGINEERING / OPTIMIZATION &amp; TRAINING</div>
 <h1>Hydrogen, CCUS &amp; Decarbonization Tools</h1>
 <p>
       Engineering tools and references for hydrogen systems, carbon capture,
@@ -185,140 +27,37 @@ body.hce-page{margin:0;max-width:none;background:#f4f7fa;color:#17334e;font-fami
 </section>
 <section class="grid" id="toolsGrid">
 <div class="card" data-category="hydrogen">
-<span class="tag">Hydrogen</span>
+
 <h2>Hydrogen Tools</h2>
-<ul class="tool-list">
-<li>
-<a href="hydrogen.html">Hydrogen Production Calculator</a>
-<div class="desc">Estimate H2 production by SMR, ATR, electrolysis, or biomass routes.</div>
-</li>
-<li>
-<a href="electrolyzer-power.html">Electrolyzer Power Demand</a>
-<div class="desc">Calculate kWh/kg H2, water demand, and power requirement.</div>
-</li>
-<li>
-<a href="H2-storage-screening.html">Hydrogen Storage Screening</a>
-<div class="desc">Compare compressed gas, liquid H2, ammonia, and LOHC storage.</div>
-</li>
-<li>
-<a href="H2-pipe-sizing.html">Hydrogen Pipeline Sizing</a>
-<div class="desc">Estimate pressure drop, velocity, and compressor duty for H2 pipelines.</div>
-</li>
-</ul>
+<table class="tools-table"><thead><tr><th>Tool</th><th>Application</th></tr></thead><tbody><tr><td><a href="hydrogen.html">Hydrogen Production Calculator</a></td><td>Estimate H2 production by SMR, ATR, electrolysis, or biomass routes.</td></tr><tr><td><a href="electrolyzer-power.html">Electrolyzer Power Demand</a></td><td>Calculate kWh/kg H2, water demand, and power requirement.</td></tr><tr><td><a href="H2-storage-screening.html">Hydrogen Storage Screening</a></td><td>Compare compressed gas, liquid H2, ammonia, and LOHC storage.</td></tr><tr><td><a href="H2-pipe-sizing.html">Hydrogen Pipeline Sizing</a></td><td>Estimate pressure drop, velocity, and compressor duty for H2 pipelines.</td></tr></tbody></table>
 </div>
 <div class="card" data-category="ccus">
-<span class="tag">CCUS</span>
+
 <h2>CCUS Tools</h2>
-<ul class="tool-list">
-<li>
-<a href="CO2.HTML">CO2 Capture Rate Calculator</a>
-<div class="desc">Estimate CO2 captured, emitted, and avoided from flue gas or process gas.</div>
-</li>
-<li>
-<a href="amine-cir.html">Amine Solvent Circulation</a>
-<div class="desc">Calculate solvent rate, reboiler duty, and capture efficiency.</div>
-</li>
-<li>
-<a href="co2-compression-power.html">CO2 Compression Power</a>
-<div class="desc">Estimate multistage compression duty for transport or sequestration.</div>
-</li>
-<li>
-<a href="co2-storage-capacity.html">CO2 Storage Capacity</a>
-<div class="desc">Screen saline aquifer, depleted reservoir, or EOR storage potential.</div>
-</li>
-</ul>
+<table class="tools-table"><thead><tr><th>Tool</th><th>Application</th></tr></thead><tbody><tr><td><a href="CO2.HTML">CO2 Capture Rate Calculator</a></td><td>Estimate CO2 captured, emitted, and avoided from flue gas or process gas.</td></tr><tr><td><a href="amine-cir.html">Amine Solvent Circulation</a></td><td>Calculate solvent rate, reboiler duty, and capture efficiency.</td></tr><tr><td><a href="co2-compression-power.html">CO2 Compression Power</a></td><td>Estimate multistage compression duty for transport or sequestration.</td></tr><tr><td><a href="co2-storage-capacity.html">CO2 Storage Capacity</a></td><td>Screen saline aquifer, depleted reservoir, or EOR storage potential.</td></tr></tbody></table>
 </div>
 <div class="card" data-category="emissions">
-<span class="tag">Emissions Reduction</span>
+
 <h2>Emissions Reduction Tools</h2>
-<ul class="tool-list">
-<li>
-<a href="emissions.html">Scope 1 Emissions Calculator</a>
-<div class="desc">Calculate direct emissions from combustion, process vents, and flaring.</div>
-</li>
-<li>
-<a href="#">Scope 2 Power Emissions</a>
-<div class="desc">Estimate indirect CO2 emissions from purchased electricity.</div>
-</li>
-<li>
-<a href="#">Flare Reduction Estimator</a>
-<div class="desc">Quantify CO2e reduction from flare gas recovery or minimization.</div>
-</li>
-<li>
-<a href="#">Methane Leak Reduction</a>
-<div class="desc">Estimate methane emissions and CO2e reduction from LDAR programs.</div>
-</li>
-</ul>
+<table class="tools-table"><thead><tr><th>Tool</th><th>Application</th></tr></thead><tbody><tr><td><a href="emissions.html">Scope 1 Emissions Calculator</a></td><td>Calculate direct emissions from combustion, process vents, and flaring.</td></tr><tr><td><span>Scope 2 Power Emissions</span><small class="pending">Not linked</small></td><td>Estimate indirect CO2 emissions from purchased electricity.</td></tr><tr><td><span>Flare Reduction Estimator</span><small class="pending">Not linked</small></td><td>Quantify CO2e reduction from flare gas recovery or minimization.</td></tr><tr><td><span>Methane Leak Reduction</span><small class="pending">Not linked</small></td><td>Estimate methane emissions and CO2e reduction from LDAR programs.</td></tr></tbody></table>
 </div>
 <div class="card" data-category="efficiency">
-<span class="tag">Energy Efficiency</span>
+
 <h2>Energy Efficiency Tools</h2>
-<ul class="tool-list">
-<li>
-<a href="furnace.html">Furnace Efficiency Calculator</a>
-<div class="desc">Calculate fired heater efficiency, stack loss, and fuel savings.</div>
-</li>
-<li>
-<a href="cdu_heat_integration.html">Heat Integration Screening</a>
-<div class="desc">Estimate energy savings from process heat recovery and pinch concepts.</div>
-</li>
-<li>
-<a href="steam.html">Steam System Optimization</a>
-<div class="desc">Evaluate steam trap loss, condensate recovery, and letdown savings.</div>
-</li>
-<li>
-<a href="motor-eff.html">Motor &amp; Pump Efficiency</a>
-<div class="desc">Estimate power savings from VFDs, impeller trim, and efficiency upgrades.</div>
-</li>
-</ul>
+<table class="tools-table"><thead><tr><th>Tool</th><th>Application</th></tr></thead><tbody><tr><td><a href="furnace.html">Furnace Efficiency Calculator</a></td><td>Calculate fired heater efficiency, stack loss, and fuel savings.</td></tr><tr><td><a href="cdu_heat_integration.html">Heat Integration Screening</a></td><td>Estimate energy savings from process heat recovery and pinch concepts.</td></tr><tr><td><a href="steam.html">Steam System Optimization</a></td><td>Evaluate steam trap loss, condensate recovery, and letdown savings.</td></tr><tr><td><a href="motor-eff.html">Motor &amp; Pump Efficiency</a></td><td>Estimate power savings from VFDs, impeller trim, and efficiency upgrades.</td></tr></tbody></table>
 </div>
 <div class="card" data-category="decarbonization">
-<span class="tag">Decarbonization</span>
+
 <h2>Decarbonization Tools</h2>
-<ul class="tool-list">
-<li>
-<a href="#">Marginal Abatement Cost Curve</a>
-<div class="desc">Rank projects by $/ton CO2e avoided and annual reduction potential.</div>
-</li>
-<li>
-<a href="#">Net-Zero Roadmap Builder</a>
-<div class="desc">Build phased decarbonization pathways for industrial assets.</div>
-</li>
-<li>
-<a href="#">Renewable Power Offset</a>
-<div class="desc">Estimate CO2 reduction from solar, wind, PPA, or grid power replacement.</div>
-</li>
-<li>
-<a href="#">Carbon Intensity Calculator</a>
-<div class="desc">Calculate kg CO2e per barrel, ton, MMBtu, kg H2, or MWh.</div>
-</li>
-</ul>
+<table class="tools-table"><thead><tr><th>Tool</th><th>Application</th></tr></thead><tbody><tr><td><span>Marginal Abatement Cost Curve</span><small class="pending">Not linked</small></td><td>Rank projects by $/ton CO2e avoided and annual reduction potential.</td></tr><tr><td><span>Net-Zero Roadmap Builder</span><small class="pending">Not linked</small></td><td>Build phased decarbonization pathways for industrial assets.</td></tr><tr><td><span>Renewable Power Offset</span><small class="pending">Not linked</small></td><td>Estimate CO2 reduction from solar, wind, PPA, or grid power replacement.</td></tr><tr><td><span>Carbon Intensity Calculator</span><small class="pending">Not linked</small></td><td>Calculate kg CO2e per barrel, ton, MMBtu, kg H2, or MWh.</td></tr></tbody></table>
 </div>
 <div class="card" data-category="decarbonization">
-<span class="tag">Project Screening</span>
+
 <h2>Project Prioritization</h2>
-<ul class="tool-list">
-<li>
-<a href="#">CAPEX vs CO2 Reduction</a>
-<div class="desc">Compare project capital intensity and annual carbon reduction.</div>
-</li>
-<li>
-<a href="#">Payback Period Calculator</a>
-<div class="desc">Estimate simple payback using fuel savings, carbon credits, and incentives.</div>
-</li>
-<li>
-<a href="#">Carbon Price Sensitivity</a>
-<div class="desc">Evaluate project economics under different carbon prices.</div>
-</li>
-<li>
-<a href="#">Technology Readiness Ranking</a>
-<div class="desc">Screen options by maturity, deployment risk, and operating complexity.</div>
-</li>
-</ul>
+<table class="tools-table"><thead><tr><th>Tool</th><th>Application</th></tr></thead><tbody><tr><td><span>CAPEX vs CO2 Reduction</span><small class="pending">Not linked</small></td><td>Compare project capital intensity and annual carbon reduction.</td></tr><tr><td><span>Payback Period Calculator</span><small class="pending">Not linked</small></td><td>Estimate simple payback using fuel savings, carbon credits, and incentives.</td></tr><tr><td><span>Carbon Price Sensitivity</span><small class="pending">Not linked</small></td><td>Evaluate project economics under different carbon prices.</td></tr><tr><td><span>Technology Readiness Ranking</span><small class="pending">Not linked</small></td><td>Screen options by maturity, deployment risk, and operating complexity.</td></tr></tbody></table>
 </div>
-</section>
-<section class="calculator">
-<h2>Simple CO2 Emissions Calculator</h2>
+<section aria-label="Calculated outputs with property icons" class="vessel-embed"><iframe loading="lazy" src="/tools-vessel-view.html?v=20261130v2" title="Calculated outputs with property icons"></iframe></section><section class="calculator">
+<h2>Simple CO₂ Emissions Calculator</h2>
 <div class="calc-grid">
 <div>
 <label for="fuelAmount">Fuel Consumed</label>
@@ -337,14 +76,14 @@ body.hce-page{margin:0;max-width:none;background:#f4f7fa;color:#17334e;font-fami
 <div class="result" id="resultBox">
         Enter values to calculate gross emissions, captured CO2, and remaining emissions.
       </div>
-</section>
-</main><div id="footer"></div>
+</section></section>
 
+</main><div id="footer"></div>
 <script>
     function filterTools() {
       const searchValue = document.getElementById("searchInput").value.toLowerCase();
       const selectedCategory = document.getElementById("categoryFilter").value;
-      const cards = document.querySelectorAll(".card");
+      const cards = document.querySelectorAll("#toolsGrid > .card");
 
       cards.forEach(card => {
         const text = card.innerText.toLowerCase();
@@ -386,9 +125,5 @@ body.hce-page{margin:0;max-width:none;background:#f4f7fa;color:#17334e;font-fami
       `;
     }
   </script>
-
-
-
-
 </body>
 </html>
