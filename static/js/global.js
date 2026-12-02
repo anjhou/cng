@@ -26,5 +26,5 @@
       if (menu.open) { menu.open = false; menu.querySelector('summary')?.focus(); }
     });
   });
-  void Promise.all([loadFragment('header','/header.html?v=20261201-header-sync','header',true),loadFragment('footer','/footer.html','footer')]);
+  void Promise.all([loadFragment('header','/header.html?v=20261202-flowsheet-link','header',true),loadFragment('footer','/footer.html','footer')]);
 })();
