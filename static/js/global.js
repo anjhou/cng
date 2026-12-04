@@ -26,5 +26,19 @@
       if (menu.open) { menu.open = false; menu.querySelector('summary')?.focus(); }
     });
   });
-  void Promise.all([loadFragment('header','/header.html?v=20261202-flowsheet-link','header',true),loadFragment('footer','/footer.html','footer')]);
+  function syncExamLinks() {
+    for (const heading of document.querySelectorAll('.hce-menu strong, .hce-menu b')) {
+      if (heading.textContent.trim() !== 'Exam Practice') continue;
+      const group = heading.parentElement;
+      let anchor = Array.from(group.querySelectorAll('a')).find(a => a.textContent.trim() === 'EIT/PE quizzes') || heading;
+      for (const [slug, label] of [['analytics','Analytics'],['library','Library'],['player','Player']]) {
+        const href = '/exam-' + slug + '.html';
+        let link = group.querySelector('a[href="' + href + '"]');
+        if (!link) { link = document.createElement('a'); link.href = href; link.textContent = 'Exam ' + label; anchor.after(link); }
+        anchor = link;
+      }
+    }
+  }
+  syncExamLinks();
+  void Promise.all([loadFragment('header','/header.html?v=20261203-exams','header',true),loadFragment('footer','/footer.html','footer')]).then(syncExamLinks);
 })();
