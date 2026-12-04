@@ -1,0 +1,98 @@
+[
+  {
+    "id": "fe-basic",
+    "title": "FE Chemical – Basic",
+    "type": "FE/EIT",
+    "minutes": 1.5,
+    "count": 352,
+    "passRate": 80,
+    "url": "exam-player.html?exam=fe-basic",
+    "topics": [
+      "Mathematics",
+      "Probability and Statistics",
+      "Engineering Sciences",
+      "Materials Science",
+      "Chemistry and Biology",
+      "Fluid Mechanics/Dynamics",
+      "Thermodynamics",
+      "Material/Energy Balances",
+      "Heat Transfer",
+      "Mass Transfer and Separation",
+      "Solids Handling",
+      "Chemical Reaction Engineering",
+      "Economics",
+      "Process Design",
+      "Process Control",
+      "Safety, Health, and Environment",
+      "Ethics and Professional Practice"
+    ],
+    "bank": "fe-basic.json"
+  },
+  {
+    "id": "fe-intermediate",
+    "title": "FE Chemical – Intermediate",
+    "type": "FE/EIT",
+    "minutes": 3,
+    "count": 176,
+    "passRate": 80,
+    "url": "exam-player.html?exam=fe-intermediate",
+    "topics": [
+      "Mathematics",
+      "Probability and Statistics",
+      "Engineering Sciences",
+      "Materials Science",
+      "Chemistry and Biology",
+      "Fluid Mechanics/Dynamics",
+      "Thermodynamics",
+      "Material/Energy Balances",
+      "Heat Transfer",
+      "Mass Transfer and Separation",
+      "Solids Handling",
+      "Chemical Reaction Engineering",
+      "Economics",
+      "Process Design",
+      "Process Control",
+      "Safety, Health, and Environment",
+      "Ethics and Professional Practice"
+    ],
+    "bank": "fe-intermediate.json"
+  },
+  {
+    "id": "pe-fundamentals",
+    "title": "PE Chemical – Fundamentals",
+    "type": "PE",
+    "minutes": 4,
+    "count": 82,
+    "passRate": 80,
+    "url": "exam-player.html?exam=pe-fundamentals",
+    "topics": [
+      "Mass/Energy Balances",
+      "Thermodynamics",
+      "Heat Transfer",
+      "Chemical Reaction Engineering",
+      "Fluids",
+      "Mass Transfer",
+      "Plant Design and Operation"
+    ],
+    "bank": "pe-fundamentals.json"
+  },
+  {
+    "id": "pe-advanced",
+    "title": "PE Chemical – Advanced",
+    "type": "PE",
+    "minutes": 6,
+    "count": 164,
+    "passRate": 80,
+    "url": "exam-player.html?exam=pe-advanced",
+    "topics": [
+      "Mass/Energy Balances",
+      "Thermodynamics",
+      "Heat Transfer",
+      "Chemical Reaction Engineering",
+      "Fluids",
+      "Mass Transfer",
+      "Plant Design and Operation"
+    ],
+    "bank": "pe-advanced.json"
+  }
+]
