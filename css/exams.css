@@ -11,3 +11,11 @@ body[data-page="exam-library"] .exam-filter-panel :is(input,select):focus-visibl
 @media(max-width:480px){body[data-page="exam-library"] main .exam-filter-panel{padding:12px}body[data-page="exam-library"] .exam-filter-panel .grid{grid-template-columns:minmax(0,1fr);gap:10px}}
 
 body[data-page="exam-library"] .exam-filter-panel .grid>.topic-filter{grid-column:1/-1}
+
+/* Shared frame alignment, matching Flowsheet panel conventions. */
+body[data-page="exam-library"] main#app{display:block;width:100%;max-width:1320px;margin:0 auto;padding:24px 20px 40px;box-sizing:border-box;color:#0b1e39}
+body[data-page="exam-library"] main#app>section{display:block;float:none;clear:both;width:100%;max-width:none;min-width:0;margin:0 0 12px;padding:18px;background:#fff;border:1px solid #ccd7e3;border-radius:10px;box-shadow:0 2px 8px #0b1e390b;box-sizing:border-box}
+body[data-page="exam-library"] main#app>section h2{margin:0 0 12px;color:#1f3b5c}
+body[data-page="exam-library"] main#app>section .scroll{width:100%;max-width:100%;min-width:0;overflow-x:auto}
+body[data-page="exam-library"] main#app>section table{width:100%;margin:0}
+@media(max-width:600px){body[data-page="exam-library"] main#app{padding:16px 10px}body[data-page="exam-library"] main#app>section{padding:12px}}
