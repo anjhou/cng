@@ -39,6 +39,20 @@
       }
     }
   }
+  function syncReferenceLink() {
+    for (const heading of document.querySelectorAll('.hce-menu strong, .hce-menu b')) {
+      if (heading.textContent.trim() !== 'Calculations') continue;
+      const menu = heading.closest('.hce-menu');
+      if (menu.querySelector('summary')?.textContent.trim().toLowerCase() !== 'engineering tools') continue;
+      const group = heading.parentElement;
+      if (group.querySelector('a[href="/reference.html"], a[href="reference.html"]')) continue;
+      const link = document.createElement('a');
+      link.href = '/reference.html'; link.textContent = 'Reference';
+      const next = Array.from(group.querySelectorAll('a')).find(a => a.textContent.trim().localeCompare('Reference') > 0);
+      if (next) next.before(link); else group.append(link);
+    }
+  }
   syncExamLinks();
-  void Promise.all([loadFragment('header','/header.html?v=20261203-exams','header',true),loadFragment('footer','/footer.html','footer')]).then(syncExamLinks);
+  syncReferenceLink();
+  void Promise.all([loadFragment('header','/header.html?v=20261203-reference','header',true),loadFragment('footer','/footer.html','footer')]).then(() => { syncExamLinks(); syncReferenceLink(); });
 })();
