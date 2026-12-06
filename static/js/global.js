@@ -69,15 +69,24 @@
       for (const h of groups.filter(h => h.textContent.trim() === 'Services')) {
         h.parentElement.remove();
       }
-      const removed = new Set(['process flow diagram tools','process flow diagram viewer','consultancy','studies','subscriptions']);
+      const removed = new Set(['process flow diagram tools','process flow diagram viewer','flowsheet']);
       for (const link of group.querySelectorAll('a')) {
         if (removed.has(link.textContent.trim().toLowerCase())) link.remove();
       }
-      for (const [label, href] of [['Flowsheet','/flowsheet.html'],['System Design','/System-design.html']]) {
+      for (const [label, href] of [['Consultancy','/prod-library.html'],['Studies','/prod-library.html'],['Subscriptions','/prod-library.html'],['System Design','/System-design.html']]) {
         const matches = Array.from(group.querySelectorAll('a')).filter(a => a.textContent.trim().toLowerCase() === label.toLowerCase());
         const link = matches.shift() || document.createElement('a');
         matches.forEach(a => a.remove());
         link.textContent = label; link.setAttribute('href', href); group.append(link);
+      }
+      const development = groups.find(h => h.textContent.trim().toLowerCase() === 'project development')?.parentElement;
+      if (development) {
+        const matches = Array.from(development.querySelectorAll('a')).filter(a => a.textContent.trim().toLowerCase() === 'flowsheet');
+        const link = matches.shift() || document.createElement('a');
+        matches.forEach(a => a.remove());
+        link.textContent = 'Flowsheet'; link.setAttribute('href', '/flowsheet.html');
+        const next = Array.from(development.querySelectorAll('a')).find(a => a !== link && a.textContent.trim().localeCompare('Flowsheet') > 0);
+        if (next) next.before(link); else development.append(link);
       }
       Array.from(group.querySelectorAll('a')).sort((a,b) => a.textContent.trim().localeCompare(b.textContent.trim())).forEach(a => group.append(a));
     }
@@ -85,5 +94,5 @@
   syncExamLinks();
   syncReferenceLink();
   syncDeliverablesLinks();
-  void Promise.all([loadFragment('header','/header.html?v=20261206-no-services','header',true),loadFragment('footer','/footer.html','footer')]).then(() => { syncExamLinks(); syncReferenceLink(); syncDeliverablesLinks(); });
+  void Promise.all([loadFragment('header','/header.html?v=20261206-deliverables-products','header',true),loadFragment('footer','/footer.html','footer')]).then(() => { syncExamLinks(); syncReferenceLink(); syncDeliverablesLinks(); });
 })();
