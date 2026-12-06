@@ -67,14 +67,13 @@
         if (overview) overview.after(group); else mega.prepend(group);
       }
       for (const h of groups.filter(h => h.textContent.trim() === 'Services')) {
-        for (const link of Array.from(h.parentElement.querySelectorAll('a'))) group.append(link);
         h.parentElement.remove();
       }
-      const removed = new Set(['process flow diagram tools','process flow diagram viewer']);
+      const removed = new Set(['process flow diagram tools','process flow diagram viewer','consultancy','studies','subscriptions']);
       for (const link of group.querySelectorAll('a')) {
         if (removed.has(link.textContent.trim().toLowerCase())) link.remove();
       }
-      for (const [label, href] of [['Consultancy','/prod-library.html'],['Flowsheet','/flowsheet.html'],['Studies','/prod-library.html'],['Subscriptions','/prod-library.html'],['System Design','/System-design.html']]) {
+      for (const [label, href] of [['Flowsheet','/flowsheet.html'],['System Design','/System-design.html']]) {
         const matches = Array.from(group.querySelectorAll('a')).filter(a => a.textContent.trim().toLowerCase() === label.toLowerCase());
         const link = matches.shift() || document.createElement('a');
         matches.forEach(a => a.remove());
@@ -86,5 +85,5 @@
   syncExamLinks();
   syncReferenceLink();
   syncDeliverablesLinks();
-  void Promise.all([loadFragment('header','/header.html?v=20261206-deliverables','header',true),loadFragment('footer','/footer.html','footer')]).then(() => { syncExamLinks(); syncReferenceLink(); syncDeliverablesLinks(); });
+  void Promise.all([loadFragment('header','/header.html?v=20261206-no-services','header',true),loadFragment('footer','/footer.html','footer')]).then(() => { syncExamLinks(); syncReferenceLink(); syncDeliverablesLinks(); });
 })();
