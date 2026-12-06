@@ -91,8 +91,33 @@
       Array.from(group.querySelectorAll('a')).sort((a,b) => a.textContent.trim().localeCompare(b.textContent.trim())).forEach(a => group.append(a));
     }
   }
+  function syncMarketsLinks() {
+    for (const menu of document.querySelectorAll('.hce-menu')) {
+      const summary = menu.querySelector('summary');
+      if (!['industries','markets'].includes(summary?.textContent.trim().toLowerCase())) continue;
+      summary.textContent = 'Markets';
+      const mega = menu.querySelector('.hce-mega');
+      if (!mega) continue;
+      const overview = mega.querySelector('.hce-overview');
+      if (overview) overview.textContent = 'Explore markets →';
+      const headings = Array.from(mega.querySelectorAll('strong,b'));
+      const energy = headings.find(h => h.textContent.trim().toLowerCase() === 'energy')?.parentElement;
+      if (energy) for (const a of energy.querySelectorAll('a')) {
+        if (['h2-lng-to-c5','oil&gas','oil & gas','refined products'].includes(a.textContent.trim().toLowerCase())) a.remove();
+      }
+      const groups = headings.filter(h => h.textContent.trim().toLowerCase() === 'oil & gas');
+      const group = groups.shift()?.parentElement || document.createElement('div');
+      groups.forEach(h => h.parentElement.remove());
+      const heading = document.createElement('strong'); heading.textContent = 'Oil & Gas'; group.replaceChildren(heading);
+      for (const [label,href] of [["H2", "/Midstream.html"], ["LNG", "/Midstream.html"], ["NGLs", "/Midstream.html"], ["Condensate", "/Upstream.html"], ["Refined Products", "/Downstream.html"]]) {
+        const a = document.createElement('a'); a.textContent = label; a.setAttribute('href',href); group.append(a);
+      }
+      mega.append(group);
+    }
+  }
+  syncMarketsLinks();
   syncExamLinks();
   syncReferenceLink();
   syncDeliverablesLinks();
-  void Promise.all([loadFragment('header','/header.html?v=20261206-deliverables-products','header',true),loadFragment('footer','/footer.html','footer')]).then(() => { syncExamLinks(); syncReferenceLink(); syncDeliverablesLinks(); });
+  void Promise.all([loadFragment('header','/header.html?v=20261206-markets','header',true),loadFragment('footer','/footer.html','footer')]).then(() => { syncExamLinks(); syncReferenceLink(); syncDeliverablesLinks(); syncMarketsLinks(); });
 })();
