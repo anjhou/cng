@@ -52,7 +52,26 @@
       if (next) next.before(link); else group.append(link);
     }
   }
+  function syncServicesLinks() {
+    for (const menu of document.querySelectorAll('.hce-menu')) {
+      if (menu.querySelector('summary')?.textContent.trim().toLowerCase() !== 'consulting') continue;
+      const mega = menu.querySelector('.hce-mega');
+      if (!mega) continue;
+      let group = Array.from(mega.querySelectorAll('strong, b')).find(h => h.textContent.trim() === 'Services')?.parentElement;
+      if (!group) {
+        group = document.createElement('div');
+        const heading = document.createElement('strong');
+        heading.textContent = 'Services'; group.append(heading); mega.append(group);
+      }
+      for (const label of ['Studies', 'Subscriptions', 'Consultancy']) {
+        let link = Array.from(group.querySelectorAll('a')).find(a => a.textContent.trim() === label);
+        if (!link) { link = document.createElement('a'); link.textContent = label; group.append(link); }
+        link.setAttribute('href', '/prod-library.html');
+      }
+    }
+  }
   syncExamLinks();
   syncReferenceLink();
-  void Promise.all([loadFragment('header','/header.html?v=20261203-reference','header',true),loadFragment('footer','/footer.html','footer')]).then(() => { syncExamLinks(); syncReferenceLink(); });
+  syncServicesLinks();
+  void Promise.all([loadFragment('header','/header.html?v=20261206-services','header',true),loadFragment('footer','/footer.html','footer')]).then(() => { syncExamLinks(); syncReferenceLink(); syncServicesLinks(); });
 })();
