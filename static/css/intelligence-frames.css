@@ -14,3 +14,27 @@ main.hce-intelligence table{border-collapse:separate!important;border-spacing:0!
 main.hce-intelligence .chart-container,main.hce-intelligence .chart-box,main.hce-intelligence .plot,main.hce-intelligence .chart{position:relative!important;height:260px!important;min-height:0!important;max-height:260px!important;width:100%!important;min-width:0!important}main.hce-intelligence canvas{max-width:100%!important;max-height:260px!important}main#economics-page.hce-intelligence canvas{height:230px!important;width:100%!important}main#risk.hce-intelligence .inputs{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}main#risk.hce-intelligence .inputs > label{grid-template-rows:auto 36px!important}main#risk.hce-intelligence .inputs > label > input,main#risk.hce-intelligence .inputs > label > select{height:36px!important}main#hce-market.hce-intelligence .editorial{columns:1!important}main#hce-market.hce-intelligence .cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}main#hce-market.hce-intelligence #reports{display:contents!important}main#hce-market.hce-intelligence #reports > section{grid-column:auto}main#hce-market.hce-intelligence .mast h1{color:white!important}
 @media(max-width:850px){main.hce-intelligence,main.hce-intelligence #price-sections,main.hce-intelligence #weeklyTab.active,main.hce-intelligence #monthlyTab.active{grid-template-columns:minmax(0,640px)!important;justify-content:center}main.hce-intelligence{padding:0 10px 30px!important}}
 }
+@media screen {
+main.hce-intelligence .hce-expandable{position:relative!important;padding-top:42px!important}
+main.hce-intelligence .hce-expand-control{position:absolute!important;top:6px;right:8px;z-index:5;min-height:28px!important;width:34px;height:28px;padding:0!important;margin:0!important;font-size:19px!important;line-height:1!important}
+main.hce-intelligence .hce-expandable.hce-expanded{position:fixed!important;inset:8px!important;z-index:2147483000!important;width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;min-height:0!important;margin:0!important;padding:44px 18px 18px!important;overflow:auto!important;box-shadow:0 0 0 100vmax #0b1e39aa!important}
+main.hce-intelligence .hce-expanded .chart-container,main.hce-intelligence .hce-expanded .chart-box,main.hce-intelligence .hce-expanded .plot,main.hce-intelligence .hce-expanded .chart{height:clamp(280px,70vh,900px)!important;max-height:none!important}
+main.hce-intelligence .hce-expanded canvas{max-height:none!important}
+main#economics-page.hce-intelligence .hce-expanded canvas{height:65vh!important}
+main.hce-intelligence .hce-expanded :is(.scroll,.table-wrap,.demand-table,.wrap){max-height:none!important}
+}
+@media print{.hce-expand-control{display:none!important}}
+/* Dedicated popup: retain DOM and scripts, display only the selected frame. */
+@media screen {
+body.hce-popup-loading:not(.hce-popup-view) > :not(#hce-popup-wait){visibility:hidden!important}
+#hce-popup-wait{position:fixed;inset:0;display:grid;place-items:center;background:#f5f7fa;color:#1f3b5c}
+body.hce-popup-view{margin:0!important;padding:0!important;overflow:auto!important}
+.hce-popup-view .hce-popup-path > :not(.hce-popup-path):not(.hce-popup-frame){display:none!important}
+.hce-popup-view main.hce-intelligence,.hce-popup-view main.hce-intelligence .hce-popup-path{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;height:auto!important;max-height:none!important;overflow:visible!important}
+.hce-popup-view main.hce-intelligence .hce-popup-frame{display:block!important;position:relative!important;width:100%!important;max-width:none!important;height:auto!important;min-height:100vh!important;max-height:none!important;margin:0!important;padding:16px!important;overflow:auto!important;border-radius:0!important}
+.hce-popup-view .hce-popup-frame .hce-expand-control{display:none!important}
+.hce-popup-view main.hce-intelligence .hce-popup-frame :is(.chart-container,.chart-box,.plot,.chart){height:clamp(220px,72vh,1600px)!important;max-height:none!important}
+.hce-popup-view main.hce-intelligence .hce-popup-frame canvas{max-height:none!important}
+.hce-popup-view main#economics-page.hce-intelligence .hce-popup-frame canvas{height:65vh!important}
+.hce-popup-view main.hce-intelligence .hce-popup-frame :is(.scroll,.table-wrap,.demand-table,.wrap){max-height:none!important}
+}
