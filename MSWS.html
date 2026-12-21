@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Material Safety Worksheet (MSWS) | Houston Chemical &amp; Energy</title>
+<link rel="stylesheet" href="/static/css/global-styles.css">
+<script defer src="/static/js/global.js"></script>
+<style>
+body.hce-page{margin:0;background:#f3f6fa;color:#0b1e39;font-family:Arial,sans-serif}
+#header .msws-fallback{background:#0b1e39;color:#fff;padding:12px 24px}
+#header .msws-fallback a{color:#fff;text-decoration:none;margin-right:18px}
+#msws{box-sizing:border-box;width:100%;max-width:1324px;margin:auto;padding:20px 16px 32px;color:#0b1e39;font:14px/1.4 Arial,sans-serif}
+#msws *,#msws *::before,#msws *::after{box-sizing:border-box}
+#msws h1{font-size:26px;margin:0 0 5px;line-height:1.25}
+#msws h2{font-size:16px;margin:0}
+#msws p{margin:5px 0 10px}
+#msws .intro,#msws .reference{background:white;border:1px solid #d6e0eb;border-radius:12px;padding:16px;margin-bottom:12px}
+#msws .subtitle{color:#52677b;font-size:13px}
+#msws .project-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px 12px;margin-top:13px}
+#msws label{display:block;font-size:12px;font-weight:600;color:#17304b}
+#msws label input,#msws label select{margin-top:3px}
+#msws input,#msws select,#msws textarea{display:block;min-width:0;width:100%;font:12px/1.3 Arial,sans-serif;color:#17304b;background:#fff;border:1px solid #9caec1;border-radius:5px;padding:5px 6px;min-height:28px}
+#msws textarea{min-height:48px;resize:vertical}
+#msws input:focus,#msws select:focus,#msws textarea:focus,#msws button:focus-visible{outline:2px solid #3675a0;outline-offset:1px}
+#msws button{font:600 12px/1.2 Arial,sans-serif;border:1px solid #0b1e39;border-radius:6px;background:#0b1e39;color:white;padding:7px 9px;cursor:pointer;white-space:nowrap}
+#msws button:hover{background:#28577e}
+#msws button.secondary{color:#0b1e39;background:#fff;border-color:#9caec1}
+#msws button.secondary:hover{background:#edf3f8}
+#msws button.danger{background:#fff;color:#992d27;border-color:#c9a09c}
+#msws button.danger:hover{background:#fff1ef}
+#msws button:disabled{opacity:.55;cursor:not-allowed}
+#msws .grid{display:grid;grid-template-columns:repeat(2,minmax(0,640px));gap:12px;justify-content:start;align-items:start}
+#msws .panel{width:100%;max-width:640px;height:380px;min-width:0;overflow:hidden;background:#fff;border:1px solid #d6e0eb;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:7px}
+#msws .frame-heading{display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px solid #d6e0eb;padding-bottom:7px;flex:none}
+#msws .frame-heading h2{font-size:16px;line-height:1.15}
+#msws .frame-heading small{display:block;margin-top:3px;color:#52677b;font-size:11px;font-weight:400}
+#msws .frame-heading button{flex:none}
+#msws .toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:none}
+#msws .toolbar .section-box{flex:1 1 125px;min-width:110px}
+#msws .toolbar .jump-box{flex:1 1 100px;min-width:95px}
+#msws .toolbar select{max-width:100%;text-overflow:ellipsis;font-weight:600}
+#msws .scroll{flex:1 1 0;min-height:80px;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;border:1px solid #d6e0eb;border-radius:6px;background:#fff}
+#msws table{width:max-content;min-width:100%;border-spacing:0;table-layout:fixed;border-collapse:separate;font-size:12px}
+#msws table th,#msws table td{padding:4px 6px;border-bottom:1px solid #d6e0eb;border-right:1px solid #d6e0eb;vertical-align:middle;min-width:156px;width:156px;max-width:156px}
+#msws table th:last-child,#msws table td:last-child{border-right:none}
+#msws thead th{background:#0b1e39;color:white;position:sticky;top:0;z-index:3;text-align:left;height:52px}
+#msws thead th.param{z-index:5}
+#msws .param{width:164px;min-width:164px;max-width:164px;position:sticky;left:0;z-index:2;text-align:left;overflow-wrap:anywhere;box-shadow:1px 0 2px #0b1e3912}
+#msws tbody tr:nth-child(odd)>*{background:#fff}
+#msws tbody tr:nth-child(even)>*{background:#f0f4f8}
+#msws tbody th.param{font-weight:600;color:#17304b}
+#msws tbody tr.section th,#msws tbody tr.section td{background:#e1ebf5;color:#17395c;font-weight:700;padding-top:5px;padding-bottom:5px}
+#msws .unit{font-size:10px;color:#52677b;font-weight:400;display:block}
+#msws .required{color:#9b3926}
+#msws .stream-head{display:flex;align-items:flex-start;gap:4px;justify-content:space-between}
+#msws .stream-title{font-weight:700;overflow-wrap:anywhere;font-size:12px}
+#msws .stream-sub{display:block;font-size:10px;font-weight:400;color:#cfdfec}
+#msws .stream-head .remove{color:#fff;border:1px solid #a9bacb;background:transparent;padding:2px 5px;line-height:1.1}
+#msws .stream-head .remove:hover{background:#9b3926}
+#msws .alert-button{display:block;width:100%;text-align:left;padding:5px 6px;white-space:normal;background:#fff;color:#926119;border-color:#cbb080;font-size:11px}
+#msws .alert-button.blocked{color:#a0352b;border-color:#d2a09a;background:#fff5f2}
+#msws .alert-button.clear{color:#275e43;border-color:#91b59d;background:#f0f8f3}
+#msws .alert-button:hover{background:#f7e9d2}
+#msws .multi-button{width:100%;text-align:left;white-space:normal;background:#fff;color:#17304b;border-color:#9caec1;min-height:28px;font-weight:400}
+#msws .multi-button:hover{background:#edf3f8}
+#msws .doc-entry{display:flex;gap:3px;align-items:center}#msws .doc-entry input{flex:1 1 0}#msws .doc-entry button{padding:4px 6px}#msws .read-only{font-size:12px;color:#52677b}
+#msws .panel-footer{display:flex;align-items:center;justify-content:space-between;gap:7px;flex:none;color:#52677b;font-size:11px}
+#msws .panel-footer span{min-width:0}
+#msws .panel-footer .count{white-space:nowrap;font-weight:600;color:#17395c}
+#msws .note{line-height:1.5;font-size:12px;color:#52677b}
+#msws .reference{margin-top:12px;margin-bottom:0;padding:12px 15px}
+#msws .reference a{color:#0033cc}
+#msws .reference summary{cursor:pointer;font-weight:700;color:#17304b}
+#msws .reference p{margin:7px 0 0}
+#msws dialog{border:1px solid #d6e0eb;border-radius:12px;background:#fff;color:#0b1e39;padding:16px;max-width:94vw;max-height:90dvh;width:480px;overflow:auto;box-shadow:0 16px 55px #0005}
+#msws dialog::backdrop{background:#0b1e39a6}
+#msws dialog h2{font-size:18px;margin:0 0 10px}
+#msws dialog .dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+#msws dialog label{margin:8px 0}
+#msws dialog .option-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px}
+#msws dialog .option-grid label{display:flex;align-items:flex-start;gap:6px;padding:4px 0;margin:0;font-weight:400}
+#msws dialog input[type=checkbox]{width:16px;height:16px;min-height:16px;margin:0;flex:none}
+#msws dialog .alert-list{margin:8px 0 12px;padding-left:20px}
+#msws dialog .alert-list li{margin:5px 0}
+#msws dialog .alert-group{padding:8px 10px;border:1px solid #d6e0eb;border-radius:6px;margin:8px 0}
+#msws dialog .alert-group h3{font-size:13px;margin:0}
+#msws dialog .alert-group.warning{background:#fff9ed;border-color:#ddc28b}
+#msws dialog .alert-group.error{background:#fff5f2;border-color:#d2a09a}
+#msws dialog .alert-group.info{background:#edf3f8}
+#msws #msws-expanded{width:min(1320px,96vw);max-width:96vw;height:min(810px,92dvh);padding:0;overflow:hidden}
+#msws #msws-expanded .panel{max-width:none;width:100%;height:100%;border:none;border-radius:12px;padding:14px}
+#msws #msws-expanded table th:not(.param),#msws #msws-expanded table td:not(.param){width:170px;min-width:170px;max-width:170px}
+#msws #msws-expanded .param{width:208px;min-width:208px;max-width:208px}
+#msws .save-line{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:11px;color:#52677b}
+#msws .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:800px){#msws{padding:12px 8px 24px}#msws .grid{grid-template-columns:minmax(0,640px);justify-content:center}#msws .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#msws .panel{max-width:640px;height:380px}#msws h1{font-size:23px}}
+@media(max-width:420px){#msws .panel{padding:7px;height:400px}#msws .param{width:122px;min-width:122px;max-width:122px}#msws .frame-heading h2{font-size:14px}#msws .toolbar button{padding:6px}#msws .project-grid{gap:7px}#msws .panel-footer{font-size:10px}#msws dialog .option-grid{grid-template-columns:1fr}#msws #msws-expanded .param{width:125px;min-width:125px;max-width:125px}}
+</style>
+</head>
+<body class="hce-page">
+<div id="header"><header class="site-header hce-header msws-fallback"><div class="hce-top"><a class="hce-brand" href="/index.html">Houston Chemical &amp; Energy</a></div><nav class="hce-nav"><a href="/index.html">Home</a> <a href="/tools.html">Tools</a> <a href="/PHA.html">PHA</a></nav></header></div>
+<main id="msws">
+<section class="intro">
+<h1>Material Safety Worksheet (MSWS)</h1>
+<p class="subtitle">Refinery piping — system conditions, fluid hazards, material selection and engineering review.</p>
+<div class="project-grid" id="project-fields"></div>
+<div class="save-line"><span id="storage-status" role="status">Worksheet stored locally in this browser.</span><span>US customary units · blank = not entered</span></div>
+</section>
+<div class="grid" id="worksheets">
+<section class="panel" id="process-panel" data-kind="process">
+<div class="frame-heading"><h2 title="Select the refinery process stream. Verify fluid composition, hazardous components, operating conditions, corrosion potential, and piping material compatibility.">Frame #Process <small>Process stream material safety worksheet</small></h2><button type="button" class="secondary maximize" data-action="maximize" aria-label="Maximize process worksheet">⤢ Maximize</button></div>
+<div class="toolbar"><button type="button" data-action="add">＋ Add column</button><button type="button" class="secondary" data-action="csv">↓ CSV</button><label class="section-box"><span class="sr-only">Process parameter section</span><select class="section-select" aria-label="Process parameter section"></select></label><label class="jump-box"><span class="sr-only">Jump to process stream</span><select class="jump-select" aria-label="Jump to process stream"></select></label></div>
+<div class="scroll" tabindex="0" aria-label="Process stream spreadsheet"><table aria-label="Process stream material safety worksheet"></table></div>
+<div class="panel-footer"><span>Scroll across streams and down parameters. Hover labels for guidance.</span><span class="count" aria-live="polite"></span></div>
+</section>
+<section class="panel" id="utility-panel" data-kind="utility">
+<div class="frame-heading"><h2 title="Select the refinery utility stream. Verify utility quality, operating conditions, piping specification, corrosion potential, insulation, and safety requirements.">Frame #Utility <small>Utility stream material safety worksheet</small></h2><button type="button" class="secondary maximize" data-action="maximize" aria-label="Maximize utility worksheet">⤢ Maximize</button></div>
+<div class="toolbar"><button type="button" data-action="add">＋ Add column</button><button type="button" class="secondary" data-action="csv">↓ CSV</button><label class="section-box"><span class="sr-only">Utility parameter section</span><select class="section-select" aria-label="Utility parameter section"></select></label><label class="jump-box"><span class="sr-only">Jump to utility stream</span><select class="jump-select" aria-label="Jump to utility stream"></select></label></div>
+<div class="scroll" tabindex="0" aria-label="Utility stream spreadsheet"><table aria-label="Utility stream material safety worksheet"></table></div>
+<div class="panel-footer"><span>Scroll across streams and down parameters. Hover labels for guidance.</span><span class="count" aria-live="polite"></span></div>
+</section>
+</div>
+<details class="reference" open>
+<summary>Engineering review and reference basis</summary>
+<p class="note">This worksheet is a documentation and preliminary screening aid, not a Safety Data Sheet, material-selection calculator, code-compliance determination, or authorized sign-off system. Enter project-approved data from the PFD, P&amp;ID, heat and material balance, line list, SDS and piping class. Pressure/temperature screening uses only manually entered, documented class limits. Verify the complete operating envelope, pressure-temperature ratings, component suitability and damage mechanisms with qualified disciplines.</p>
+<p class="note">References: <a href="https://www.asme.org/codes-standards/find-codes-standards/b31-3-process-piping" target="_blank" rel="noopener noreferrer">ASME B31.3 Process Piping</a> · <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.119" target="_blank" rel="noopener noreferrer">OSHA 29 CFR 1910.119 (where applicable)</a> · Site-approved materials/corrosion practices and applicable edition of NACE MR0103 / ISO 17945 for refinery sour service, as determined by the corrosion engineer.</p>
+</details>
+<dialog id="msws-modal" aria-labelledby="modal-title"></dialog>
+<dialog id="msws-expanded" aria-label="Expanded worksheet"></dialog>
+<div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
+</main>
+<script>
+'use strict';
+(() => {
+const $=(s,p=document)=>p.querySelector(s);
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
+const processGroups={
+ 'Hydrocarbon streams':['Crude oil','Desalted crude','Atmospheric residue','Vacuum residue','Naphtha','Reformate','Gasoline','Kerosene / Jet fuel','Diesel','Gas oil','Light gas oil (LGO)','Heavy gas oil (HGO)','Vacuum gas oil (VGO)','Light cycle oil (LCO)','Heavy cycle oil (HCO)','LPG','Propane','Butane','Fuel gas','Refinery off-gas'],
+ 'Hydrogen and gas streams':['Hydrogen-rich gas','Makeup hydrogen','Recycle hydrogen','Hydrotreater reactor effluent','Hydrocracker reactor effluent','Sour gas','Acid gas','Wet gas','Flare gas','Tail gas'],
+ 'Sulfur and treating streams':['Sour water','Stripped sour water','Rich amine','Lean amine','Liquid sulfur','Caustic solution','Spent caustic'],
+ 'Chemical and specialty streams':['Benzene-containing hydrocarbons','Butadiene-containing streams','Aromatics','Solvents','Polymerization inhibitor','Catalyst slurry','Chemical injection','Acid solution']
+};
+const utilityGroups={
+ 'Water systems':['Cooling Water','Cooling water supply','Cooling water return','Raw water','Potable water','DM Water','Demineralized water','Boiler feedwater','Condensate','Firewater','Service water','Wash water','Wastewater','Oily water'],
+ 'Steam and condensate':['Steam 50#','Steam 200#','Steam 650#','Steam 1200#','Condensate 50#','Condensate 200#','Condensate 650#','Low-pressure steam','Medium-pressure steam','High-pressure steam','Superheated steam','Steam condensate','Steam tracing','Steam-out service'],
+ 'Air and gas utilities':['N₂','Nitrogen','Nitrogen purge','Fuel Gas','Utility fuel gas','Instrument Air','Plant Air','Utility hydrogen','Carbon dioxide','Inert gas'],
+ 'Heating and cooling utilities':['Hot oil supply','Hot oil return','Thermal fluid','Chilled water supply','Chilled water return','Refrigerant supply','Refrigerant return','Glycol solution'],
+ 'Chemical utilities':['Boiler treatment chemicals','Cooling water treatment chemicals','Corrosion inhibitor','Antifreeze solution','Chemical cleaning solution','Neutralizing chemicals']
+};
+const groups={process:processGroups,utility:utilityGroups};
+const streamTip={process:'Select the refinery process stream. Verify fluid composition, hazardous components, operating conditions, corrosion potential, and piping material compatibility. Use the PFD, P&ID, H&MB and stream data.',utility:'Select the refinery utility stream. Verify utility quality, operating conditions, piping specification, corrosion potential, insulation, and safety requirements.'};
+const hazards=['Toxic','Flammable','Highly flammable','Corrosive','Carcinogenic','Reactive','Polymerization potential','Pyrophoric','Oxygen-deficient atmosphere hazard','High-temperature hydrogen service','Wet-H₂S service','High-pressure service','Cryogenic service','Erosion service','Two-phase flow','Thermal cycling','Environmental release concern','None identified (reviewed)'];
+const chemicals=['Hydrogen sulfide (H₂S)','Hydrogen (H₂)','Benzene','1,3-Butadiene','Carbon dioxide (CO₂)','Chlorides','Hydrochloric acid (HCl)','Sulfuric acid (H₂SO₄)','Hydrofluoric acid (HF)','Ammonia (NH₃)','Caustic (NaOH)','Naphthenic acids','Oxygen (O₂)','Mercaptans','Light hydrocarbons','Other','None identified (reviewed)'];
+const mechanisms=['General corrosion','Localized corrosion','Pitting corrosion','Crevice corrosion','Chloride stress corrosion cracking','Sulfide stress cracking (SSC)','Hydrogen-induced cracking (HIC)','Stress-oriented hydrogen-induced cracking (SOHIC)','High-temperature hydrogen attack (HTHA)','High-temperature sulfidation','Naphthenic acid corrosion','Caustic stress corrosion cracking','Amine stress corrosion cracking','Erosion-corrosion','Corrosion under insulation (CUI)','Thermal fatigue','Mechanical fatigue','Brittle fracture','Other','None identified (reviewed)'];
+const reviewStatuses=['Pending Review','Revision Required','Rejected','Approved with Comments','Approved'];
+const YN=['Yes','No','Not applicable'];
+const sections=['Project / Scope','Stream Information','Line Identification','Operating Conditions','Design Conditions','Hazardous Materials','Material Selection','Piping Components','Insulation / Painting','Corrosion / Damage Mechanisms','Testing / Inspection','Engineering Review / Approval'];
+const displaySections=[sections[1],sections[0],...sections.slice(2)];
+const fields=[];
+function f(section,id,label,type='text',tip='',opts={}){fields.push({section:sections[section],id,label,type,tip:tip||('Enter the documented '+label.toLowerCase()+'.'),...opts});}
+const req={required:true};
+const opt=(options,extra={})=>({options,...extra});
+const unit=(u,extra={})=>({unit:u,...extra});
+const proc={only:'process'}, util={only:'utility'};
+f(0,'system','Process / utility system','text','Identify the system or subsystem within the project.');
+f(0,'scope','Service / scope description','area','Describe the service boundary and operating intent.');
+f(0,'pfd','PFD reference','text','Enter PFD number, revision and applicable stream identification.');
+f(0,'pid','P&ID reference','text','Enter P&ID number, revision and drawing location.');
+f(0,'hmb','Heat & material balance reference','text','Enter H&MB document ID, revision and stream number.');
+f(0,'linelist','Line list reference','text','Enter the line list document and revision.');
+f(0,'sds','SDS / fluid quality reference','text','Enter applicable SDS, quality specification or technical data references.');
+f(1,'category','Stream category','static','Process and utility worksheets remain separate.');
+f(1,'type','Stream type','stream','Select the service or Custom stream.',req);
+f(1,'custom','Custom stream name','text','Required when selecting Custom stream; otherwise optional display name.');
+f(1,'streamId','Stream ID','text','Unique identification from the PFD, H&MB or stream list.',req);
+f(1,'description','Stream description','area','Describe fluid composition, source, destination and service.');
+f(1,'phase','Fluid phase','select','Select the phase at the governing operating condition.',opt(['Liquid','Vapor','Gas','Two-phase','Slurry','Supercritical','Variable / review'],req));
+f(1,'composition','Fluid composition','area','Enter composition including basis, ranges and source. Enter explicitly verified non-applicability if relevant.',req);
+f(1,'mode','Operating mode','select','Record the operating mode used for these data.',opt(['Normal','Startup','Shutdown','Regeneration','Emergency','Multiple / envelope']));
+f(1,'supplyReturn','Supply / return designation','select','Indicate delivery or return service.',opt(['Supply','Return','Both','Not applicable'],util));
+f(1,'quality','Utility quality specification','area','Enter utility purity or water chemistry specification and reference.',{...util,...req});
+f(2,'lineId','Line ID / number','text','Enter unique piping identification and line list reference.',req);
+f(2,'from','Equipment from','text','Enter upstream equipment tag or header.');
+f(2,'to','Equipment to','text','Enter downstream equipment tag or header.');
+f(2,'nps','Nominal pipe size','text','Enter NPS, including fractions where required.',unit('in'));
+f(2,'schedule','Pipe schedule','text','Record approved wall schedule; this worksheet does not calculate required thickness.');
+f(2,'wall','Nominal wall thickness','number','Enter nominal wall thickness.',unit('in',{min:0}));
+f(2,'minwall','Minimum required thickness','number','Enter independently calculated minimum required wall thickness.',unit('in',{min:0}));
+f(2,'rating','Flange rating','select','Choose nominal ASME class, not allowable pressure.',opt(['Class 150','Class 300','Class 400','Class 600','Class 900','Class 1500','Class 2500','Other / non-ASME']));
+f(2,'connections','End connections / joints','select','Document joint and end connection basis.',opt(['Butt weld','Socket weld','Flanged','Threaded','Mixed / see specification','Other']));
+f(2,'code','Piping code / edition','text','Enter applicable piping code and edition.');
+f(3,'pNormal','Normal operating pressure','number','Typical operating gauge pressure.',unit('psig'));
+f(3,'pMax','Maximum operating pressure','number','Highest anticipated operating gauge pressure.',unit('psig',req));
+f(3,'pMin','Minimum operating pressure','number','Lowest anticipated gauge pressure; include vacuum as applicable.',unit('psig'));
+f(3,'tNormal','Normal operating temperature','number','Typical operating temperature.',unit('°F'));
+f(3,'tMax','Maximum operating temperature','number','Highest anticipated operating temperature.',unit('°F',req));
+f(3,'tMin','Minimum operating temperature','number','Lowest anticipated operating temperature.',unit('°F',req));
+f(3,'flow','Normal flow rate','number','Normal flow using the selected flow basis.',{min:0});
+f(3,'flowMax','Maximum flow rate','number','Maximum flow using the same selected basis.',{min:0});
+f(3,'flowUnit','Flow rate unit','select','Select unit for both normal and maximum flow.',opt(['lb/hr','gpm','scfh','MMSCFD','bbl/day','ft³/hr','Other (describe)']));
+f(3,'density','Fluid density','number','Density at documented conditions.',unit('lb/ft³',{min:0}));
+f(3,'viscosity','Fluid viscosity','number','Dynamic viscosity at documented conditions.',unit('cP',{min:0}));
+f(3,'velocity','Fluid velocity','number','Calculated velocity; document erosion basis separately.',unit('ft/s',{min:0}));
+f(3,'vaporPressure','Vapor pressure','number','Absolute vapor pressure at stated temperature.',unit('psia',{min:0}));
+f(4,'pDesign','Design pressure','number','Piping design gauge pressure, not a flange class number.',unit('psig',req));
+f(4,'tDesignMax','Design temperature maximum','number','Highest design temperature.',unit('°F',req));
+f(4,'tDesignMin','Design temperature minimum','number','Lowest design temperature.',unit('°F',req));
+f(4,'mdmt','Minimum design metal temperature','number','Document MDMT from applicable design basis.',unit('°F'));
+f(4,'transients','Other design / transient cases','area','Document startup, shutdown, steam-out, regeneration, surges, vacuum, depressurization, cycling and low-temperature excursions as applicable.');
+f(5,'components','Hazardous components','multi','Select all identified chemicals; no entry means not assessed.',opt(chemicals,req));
+f(5,'hazards','Hazard identification','multi','Select identified hazards. These selections trigger review, not automatic acceptance.',opt(hazards,req));
+f(5,'chemicalDetails','Concentration ranges / CAS / basis','area','Record CAS numbers, concentration ranges and units, SDS references, other hazardous/corrosive components and uncertainty.');
+f(5,'h2s','H₂S concentration','number','Enter concentration using the separate H₂S basis field. Enter zero only if verified.',{min:0});
+f(5,'h2sUnit','H₂S concentration basis','select','Select concentration unit.',opt(['ppmv','ppmw','wt%','mol%']));
+f(5,'hydrogen','Hydrogen partial pressure','number','Absolute hydrogen partial pressure; review HTHA using project-approved method when relevant.',unit('psia',{min:0}));
+f(5,'benzene','Benzene concentration','number','Enter concentration using the separate benzene basis field.',{min:0});
+f(5,'benzeneUnit','Benzene concentration basis','select','Select concentration unit.',opt(['ppmv','ppmw','wt%','mol%']));
+f(5,'butadiene','Butadiene concentration','number','Enter concentration using the separate butadiene basis field.',{min:0});
+f(5,'butadieneUnit','Butadiene concentration basis','select','Select concentration unit.',opt(['ppmv','ppmw','wt%','mol%']));
+f(5,'water','Water content','number','Enter concentration using separate water basis field.',{min:0});
+f(5,'waterUnit','Water content basis','select','Select water concentration unit.',opt(['ppmw','ppmv','wt%','mol%']));
+f(5,'freewater','Free water / aqueous phase','select','Record confirmed presence of an aqueous phase, including potential during upset.',opt(['Yes','No','Unknown','Not applicable']));
+f(5,'chloride','Chloride concentration','number','Concentration in applicable aqueous phase; provide sample basis and source.',unit('ppm',{min:0}));
+f(5,'ph','pH (aqueous phase)','number','Document applicable aqueous-phase pH and test conditions.',unit('pH'));
+f(5,'solids','Solids content / basis','text','Enter concentration, particle size and units where relevant.');
+f(5,'co2','CO₂ partial pressure','number','Absolute partial pressure; evaluate with water phase.',unit('psia',{min:0}));
+f(5,'waterChem','Water chemistry / corrosive components','area','Record water chemistry, treatment, contaminants and specification.',util);
+f(6,'pipeClass','Piping specification / class','classcombo','Select a class already entered in this worksheet or type a site-approved class ID. Suggestions are not an approved class register.',req);
+f(6,'pipeMaterial','Pipe material','combo','Select or type documented metallurgy; not chosen automatically by stream name.',opt(['Carbon steel','Low alloy steel','Stainless steel','Duplex stainless steel','Nickel alloy','Lined pipe','Nonmetallic','Other'],req));
+f(6,'grade','ASTM / ASME grade','text','Enter actual specification and grade.',req);
+f(6,'basis','Material selection basis','area','Document the corrosion and engineering basis for the selected material.',req);
+f(6,'ca','Corrosion allowance','number','Enter project-approved corrosion allowance; zero requires a documented basis.',unit('in',{...req,min:0}));
+f(6,'corRate','Expected corrosion rate','number','Enter assessed corrosion rate using documented basis.',unit('mpy',{min:0}));
+f(6,'life','Design life','number','Enter intended service life.',unit('years',{min:0}));
+f(6,'internalCoating','Internal coating / lining / cladding','area','Enter material, thickness, compatibility and specification.');
+f(6,'compatibility','Material compatibility','select','Record discipline-reviewed compatibility; no automatic material decision.',opt(['Review Required','Acceptable','Not Acceptable'],req));
+f(6,'classRef','Verified class rating reference','text','Enter approved class rating table, revision, applicable material/component group and verification reference.',req);
+f(6,'classP','Minimum allowable pressure over design temperature interval','number','Enter the lowest independently verified allowable gauge pressure over the entered temperature interval, including governing components. Do not enter flange class as pressure.',unit('psig',req));
+f(6,'classTMin','Verified minimum class temperature','number','Enter approved lower temperature bound, including applicable material restrictions.',unit('°F',req));
+f(6,'classTMax','Verified maximum class temperature','number','Enter approved upper temperature bound.',unit('°F',req));
+f(6,'classScreen','Piping class screening','computed','Compares entered design limits against manually verified class envelope only. Does not establish code compliance.');
+f(7,'fittings','Fittings / branches','area','Record elbows, tees, reducers and branch fitting material and specification.');
+f(7,'valves','Valve / trim / seal specification','area','Enter valve rating, materials, trim and sealing/packing requirements.');
+f(7,'gaskets','Gasket material','text','Enter gasket type/material and reviewed chemical/temperature compatibility.');
+f(7,'bolting','Bolting material','text','Enter stud/nut specifications.');
+f(7,'specialComponents','Other components / special requirements','area','Enter flanges, strainers, blinds, expansion joints, instrument connections, drains, vents and special requirements.');
+f(8,'insulation','Insulation required','select','Select insulation requirement.',opt(YN));
+f(8,'insulationType','Insulation type / service','combo','Record hot/cold/personnel protection insulation.',opt(['Hot service','Cold service','Personnel protection','Acoustic','Other']));
+f(8,'insulationThickness','Insulation thickness','number','Enter approved insulation thickness.',unit('in',{min:0}));
+f(8,'weather','Weatherproofing / vapor barrier','text','Document weatherproofing, vapor barrier and inspection access.');
+f(8,'tracing','Heat tracing required','select','Record tracing selection.',opt(['None','Electric','Steam','Other','Review Required']));
+f(8,'insulationRef','Insulation / tracing specification','text','Enter applicable insulation and tracing requirements.');
+f(8,'paint','Painting / coating requirements','area','Enter painting, surface preparation, primer/finish, coating system and service-temperature limits.');
+f(8,'marking','Identification / color coding','text','Document markings, flow direction, hazard identification and color coding.');
+f(9,'damage','Corrosion assessment','multi','Select reviewed damage mechanisms; a selection is not a severity or acceptability decision.',opt(mechanisms,req));
+f(9,'damageSeverity','Damage mechanism severity','select','Record reviewer-assessed severity.',opt(['Low','Moderate','High','Severe','Not assessed','Not applicable']));
+f(9,'damageBasis','Corrosion assessment / susceptible materials','area','Describe susceptibility, evidence, required mitigation or upgrade.',req);
+f(9,'cui','CUI assessment','select','Document corrosion under insulation review.',opt(['Review Required','Reviewed — see basis','Not applicable']));
+f(9,'monitoring','Corrosion monitoring / inspection basis','area','Document inspection method/frequency basis and corrosion monitoring.');
+f(10,'testing','Testing / inspection requirements','multi','Select required testing and inspection requirements; use approved specification.',opt(['PMI','MTR','Hardness testing','Impact testing','PWHT','NDE','Hydrostatic testing','Pneumatic testing','Weld qualification','Special cleaning','Material traceability','Sour-service compliance review','Leak-tightness','Fugitive emissions','Other','None identified (reviewed)']));
+f(10,'testBasis','Inspection / test specification','area','Enter inspection requirements, acceptance criteria references, and procedure basis.');
+f(10,'specialOps','Special operating requirements','area','Document special operation, maintenance, and cleaning requirements.');
+f(11,'processReviewer','Process engineer / date','text','Record responsible process engineer and review date.',req);
+f(11,'pipingReviewer','Piping engineer / date','text','Record piping discipline review name and date.',req);
+f(11,'corrosionReviewer','Materials / corrosion engineer / date','text','Record materials/corrosion discipline review name and date.',req);
+f(11,'otherReviewers','Other discipline reviewers','area','Document Mechanical, Process Safety, Inspection, and Operations reviewers as applicable.');
+f(11,'disposition','Screening review disposition','area','Record assessment of each screening alert and remaining discipline actions; reference supporting documentation.',req);
+f(11,'actions','Action items / owner / due date','area','Document any remaining actions with responsible person and target date.');
+f(11,'closure','Closure evidence','area','Document action completion and remaining conditions, as applicable.');
+f(11,'reviewDate','Final review date','date','Enter date of documented engineering review.',req);
+f(11,'status','Review status','status','Record an external engineering approval only after required data, compatibility, rating screening and review documentation are complete.',opt(reviewStatuses));
+f(11,'comments','Review comments','area','Record review notes, approval conditions and limitations.');
+const projectFields=[['project','Project name'],['facility','Refinery / facility'],['unit','Unit / area'],['rev','Revision'],['engineer','Responsible engineer'],['scope','Project scope'],['date','Worksheet date','date'],['document','MSWS document number']];
+const initial={process:['Reformate','Heavy gas oil (HGO)','Vacuum gas oil (VGO)'],utility:['Cooling Water','Steam 50#','Steam 200#','Steam 650#','Steam 1200#','N₂','Fuel Gas','Plant Air','Instrument Air','DM Water','Condensate 50#','Condensate 200#','Condensate 650#']};
+const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+function fresh(type='',custom=''){return {id:uid(),v:{type,custom,status:'Pending Review'}};}
+const storageKey='hce-msws-v1';
+let state={project:{},process:initial.process.map(t=>fresh(t)),utility:initial.utility.map(t=>fresh(t))};
+try{const saved=JSON.parse(localStorage.getItem(storageKey)||'null');if(saved&&saved.project&&Array.isArray(saved.process)&&Array.isArray(saved.utility)&&saved.process.every(s=>s&&s.v&&s.id)&&saved.utility.every(s=>s&&s.v&&s.id)&&saved.process.length&&saved.utility.length)state=saved;}catch(e){$('#storage-status').textContent='Local storage unavailable; export CSV to keep data.';}
+const view={process:'all',utility:'all'};
+const panel=k=>$('#'+k+'-panel');
+const get=(s,id)=>s.v[id]??'';
+const val=(s,id)=>String(get(s,id)).trim();
+const num=(s,id)=>{const x=val(s,id);return x!==''&&Number.isFinite(Number(x))?Number(x):null};
+const list=(s,id)=>Array.isArray(get(s,id))?get(s,id):[];
+const has=(s,id)=>Array.isArray(get(s,id))?get(s,id).length>0:val(s,id)!=='';
+const name=s=>val(s,'custom')||(val(s,'type')==='__custom__'?'Custom stream':val(s,'type'))||'Untitled stream';
+const inScope=(k,f)=>!f.only||f.only===k;
+const isApproved=s=>['Approved','Approved with Comments'].includes(get(s,'status'));
+let saveTimer;
+function persist(){clearTimeout(saveTimer);try{localStorage.setItem(storageKey,JSON.stringify(state));$('#storage-status').textContent='Saved locally in this browser · export CSV for permanent records.';}catch(e){$('#storage-status').textContent='Local storage unavailable or full · export CSV to keep edits.';}}
+function saveSoon(){clearTimeout(saveTimer);saveTimer=setTimeout(persist,250);}
+window.addEventListener('pagehide',persist);
+function announce(t){$('#announcer').textContent=t;}
+function ratingCheck(s){
+ const p=num(s,'pDesign'),lo=num(s,'tDesignMin'),hi=num(s,'tDesignMax'),maxp=num(s,'classP'),minT=num(s,'classTMin'),maxT=num(s,'classTMax');
+ if(!has(s,'classRef')||[p,lo,hi,maxp,minT,maxT].some(x=>x===null))return {state:'missing',text:'Incomplete — enter design and verified class limits.'};
+ if(lo>hi||minT>maxT)return {state:'error',text:'Inconsistent design or class temperature limits.'};
+ const issues=[];
+ if(p>maxp)issues.push('Design pressure exceeds entered class limit');
+ if(lo<minT)issues.push('Design minimum temperature below entered class limit');
+ if(hi>maxT)issues.push('Design maximum temperature above entered class limit');
+ if(issues.length)return {state:'error',text:issues.join('; ')+'.'};
+ return {state:'ok',text:'Within entered limits only — engineering verification required.'};
+}
+function validate(k,s){
+ const missing=[],errors=[],warnings=[];
+ const add=(a,t)=>{if(!a.includes(t))a.push(t)};
+ for(const f of fields.filter(f=>inScope(k,f)&&f.required)){if(!has(s,f.id))missing.push(f.label);}
+ if(get(s,'type')==='__custom__'&&!has(s,'custom'))missing.push('Custom stream name');
+ const chemical=list(s,'components'),haz=list(s,'hazards'),damage=list(s,'damage');
+ const chem=x=>chemical.includes(x), hz=x=>haz.includes(x), pos=x=>num(s,x)!==null&&num(s,x)>0;
+ const n=(val(s,'type')+' '+name(s)).toLowerCase(),m=val(s,'pipeMaterial').toLowerCase();
+ for(const [a,b] of [['pMin','pNormal'],['pNormal','pMax'],['pMin','pMax'],['tMin','tNormal'],['tNormal','tMax'],['tMin','tMax'],['tDesignMin','tDesignMax'],['classTMin','classTMax'],['flow','flowMax']]){
+  if(num(s,a)!==null&&num(s,b)!==null&&num(s,a)>num(s,b))add(errors,fields.find(f=>f.id===a).label+' exceeds '+fields.find(f=>f.id===b).label.toLowerCase()+'.');
+ }
+ for(const [a,b] of [['pMax','pDesign'],['pNormal','pDesign'],['tMax','tDesignMax'],['tNormal','tDesignMax'],['tDesignMin','tMin'],['tDesignMin','tNormal']]){
+  if(num(s,a)!==null&&num(s,b)!==null&&num(s,a)>num(s,b))add(errors,fields.find(f=>f.id===a).label+' exceeds '+fields.find(f=>f.id===b).label.toLowerCase()+'.');
+ }
+ if(num(s,'mdmt')!==null&&num(s,'tDesignMin')!==null&&num(s,'tDesignMin')<num(s,'mdmt'))add(errors,'Design minimum temperature is below the entered MDMT; verify material low-temperature suitability.');
+ if(num(s,'wall')!==null&&num(s,'minwall')!==null&&num(s,'wall')<num(s,'minwall'))add(errors,'Nominal wall thickness below entered minimum required thickness.');
+ if((num(s,'flow')!==null||num(s,'flowMax')!==null)&&!has(s,'flowUnit'))missing.push('Flow rate unit');
+ for(const key of ['h2s','benzene','butadiene','water']){
+  if(has(s,key)&&!has(s,key+'Unit'))missing.push(fields.find(f=>f.id===key+'Unit').label);
+  if(num(s,key)!==null&&['wt%','mol%'].includes(get(s,key+'Unit'))&&num(s,key)>100)add(errors,fields.find(f=>f.id===key).label+' exceeds 100% on the selected basis.');
+ }
+ for(const f of fields.filter(f=>inScope(k,f)&&f.type==='number'&&f.min!==undefined)){if(num(s,f.id)!==null&&num(s,f.id)<f.min)add(errors,f.label+' cannot be below '+f.min+'.');}
+ const rate=ratingCheck(s);if(rate.state==='error')add(errors,rate.text);
+ if(get(s,'compatibility')==='Not Acceptable')add(errors,'Material compatibility recorded as Not Acceptable.');
+ if(has(s,'streamId')&&state[k].some(o=>o.id!==s.id&&val(o,'streamId').toLowerCase()===val(s,'streamId').toLowerCase()))add(errors,'Duplicate Stream ID in this worksheet.');
+ if(has(s,'lineId')&&state[k].some(o=>o.id!==s.id&&val(o,'lineId').toLowerCase()===val(s,'lineId').toLowerCase()))add(warnings,'Duplicate Line ID — confirm intentional multi-case documentation.');
+ if(pos('h2s')||chem('Hydrogen sulfide (H₂S)')||hz('Wet-H₂S service')||/sour|acid gas/.test(n))add(warnings,'H₂S / possible sour service — review water presence, wet-H₂S cracking and applicable sour-service material requirements.');
+ if(pos('h2s')&&!has(s,'freewater'))missing.push('Free water / aqueous phase');
+ if(pos('benzene')||chem('Benzene')||/benzene/.test(n))add(warnings,'Benzene — review toxic exposure, containment and emissions.');
+ if(pos('butadiene')||chem('1,3-Butadiene')||/butadiene/.test(n))add(warnings,'Butadiene — review flammability, polymerization/inhibition and compatibility.');
+ if(pos('chloride')||chem('Chlorides'))add(warnings,'Chlorides — evaluate localized corrosion and stress corrosion cracking'+(m.includes('stainless')?' of susceptible stainless steel':'')+'.');
+ if(pos('hydrogen')||chem('Hydrogen (H₂)')||hz('High-temperature hydrogen service')||/hydrogen|hydrotreater reactor|hydrocracker reactor/.test(n))add(warnings,'Hydrogen service — review hydrogen partial pressure and full temperature envelope for HTHA and applicable hydrogen damage mechanisms.');
+ if((pos('co2')||chem('Carbon dioxide (CO₂)'))&&get(s,'freewater')!=='No')add(warnings,'CO₂ and potential aqueous phase — review corrosion basis.');
+ if(/caustic/.test(n)||chem('Caustic (NaOH)'))add(warnings,'Caustic service — evaluate concentration, temperature, compatibility and cracking susceptibility.');
+ if(hz('Corrosive')||chemical.some(c=>/acid|caustic|chloride/i.test(c)))add(warnings,'Corrosive fluid — confirm compatibility, corrosion allowance and component materials.');
+ if(haz.some(h=>h!=='None identified (reviewed)')&&(!has(s,'gaskets')||!has(s,'valves')))add(warnings,'Hazardous service — verify gasket and valve specifications.');
+ if(get(s,'insulation')==='Yes')add(warnings,'Insulated piping — review corrosion under insulation and external protection.');
+ if(hz('Cryogenic service')||hz('Thermal cycling'))add(warnings,'Review low-temperature material suitability and cyclic operating conditions.');
+ if(hz('Erosion service')||get(s,'phase')==='Slurry'||has(s,'solids'))add(warnings,'Potential solids / erosion service — review velocity and erosion-corrosion basis.');
+ if(damage.some(x=>x!=='None identified (reviewed)'))add(warnings,'Selected damage mechanisms require documented mitigation and inspection basis.');
+ if(k==='utility'){
+  if(/steam|condensate/.test(n))add(warnings,'Steam / condensate — verify pressure-temperature rating, thermal expansion and condensate management.');
+  if(/cooling water/.test(n))add(warnings,'Cooling water — review corrosion, scaling, fouling and microbiological concerns.');
+  if(/dm water|demineralized/.test(n))add(warnings,'Demineralized water — evaluate material compatibility and water chemistry.');
+  if(/nitrogen|n₂|inert gas/.test(n))add(warnings,'Nitrogen / inert gas — assess oxygen-deficiency hazards.');
+  if(/instrument air/.test(n))add(warnings,'Instrument air — verify air quality, moisture and reliability requirements.');
+  if(/hot oil|thermal fluid/.test(n))add(warnings,'Hot oil / thermal fluid — review thermal stability, leakage and fire hazards.');
+  if(/chilled water|refrigerant/.test(n))add(warnings,'Chilled / refrigerated utility — review condensation, insulation and external corrosion.');
+  if(utilityGroups['Chemical utilities'].some(x=>n.includes(x.toLowerCase()))||/chemical|inhibitor|antifreeze/.test(n))add(warnings,'Chemical utility — verify chemical compatibility and applicable safety precautions.');
+  if(/fuel gas|hydrogen/.test(n))add(warnings,'Fuel / hydrogen utility — evaluate flammability, containment and documented composition.');
+ }
+ return {missing:[...new Set(missing)],errors,warnings,rate};
+}
+function canApprove(k,s,target){
+ const r=validate(k,s),issues=[...r.missing.map(x=>'Missing: '+x),...r.errors];
+ if(get(s,'compatibility')!=='Acceptable')issues.push('Material compatibility must be recorded as Acceptable by the responsible discipline.');
+ if(r.rate.state!=='ok')issues.push('Enter consistent, documented piping class limits and design conditions.');
+ if(target==='Approved with Comments'&&!has(s,'comments'))issues.push('Document approval conditions in Review comments.');
+ if(target==='Approved'&&has(s,'actions')&&!has(s,'closure'))issues.push('Provide closure evidence for listed action items.');
+ return [...new Set(issues)];
+}
+function groupOptions(sel,k,current=''){
+ sel.add(new Option('Select stream',''));
+ for(const [label,items] of Object.entries(groups[k])){const o=el('optgroup');o.label=label;for(const item of items)o.append(new Option(item,item));sel.append(o);}
+ sel.add(new Option('Custom stream…','__custom__'));
+ if(current&&!Array.from(sel.options).some(o=>o.value===current))sel.add(new Option(current+' (saved)',current));
+ sel.value=current;
+}
+function updateClassOptions(){
+ const dl=document.getElementById('msws-class-options');if(!dl)return;const classes=[...new Set(['process','utility'].flatMap(k=>state[k].map(s=>val(s,'pipeClass')).filter(Boolean)))].sort();
+ dl.replaceChildren(...classes.map(x=>new Option(x,x)));
+}
+function setValue(k,s,key,value){
+ if(key!=='status'&&isApproved(s)){s.v.status='Pending Review';announce('Approval reset to Pending Review after data edit.');}
+ s.v[key]=value;if(key==='pipeClass')updateClassOptions();saveSoon();
+ updateDynamic(k);
+}
+const selectOpts=(node,choices,value)=>{node.add(new Option('Select…',''));for(const x of choices)node.add(new Option(x,x));if(value&&!choices.includes(value))node.add(new Option(value,value));node.value=value;};
+function fieldInput(k,s,f){
+ let n;const value=get(s,f.id), label=f.label+' — '+name(s);
+ if(f.type==='static')return el('span','read-only',k==='process'?'Process':'Utility');
+ if(f.type==='computed'){n=el('span','read-only');n.dataset.computed=s.id;return n;}
+ if(f.type==='multi'){n=el('button','multi-button',list(s,f.id).length?list(s,f.id).join(', '):'Select…');n.type='button';n.title=f.tip;n.setAttribute('aria-label',label);n.onclick=()=>multiModal(k,s,f);return n;}
+ if(f.type==='stream'){n=el('select');groupOptions(n,k,value);}
+ else if(f.type==='select'||f.type==='status'){n=el('select');selectOpts(n,f.options,value);}
+ else if(f.type==='area'){n=el('textarea');n.value=value;n.rows=2;}
+ else {n=el('input');n.type=f.type==='number'?'number':f.type==='date'?'date':'text';if(f.type==='number'){n.step='any';if(f.min!==undefined)n.min=f.min;}n.value=value;
+  if(f.type==='classcombo'){let d=document.getElementById('msws-class-options');if(!d){d=el('datalist');d.id='msws-class-options';$('#msws').append(d);}n.setAttribute('list','msws-class-options');updateClassOptions();}
+  if(f.type==='combo'){const dlId='msws-options-'+f.id;let d=document.getElementById(dlId);if(!d){d=el('datalist');d.id=dlId;for(const x of f.options)d.append(new Option(x,x));$('#msws').append(d);}n.setAttribute('list',dlId);}
+ }
+ n.dataset.field=f.id;n.dataset.stream=s.id;
+ n.title=f.tip;n.setAttribute('aria-label',label);if(f.required)n.setAttribute('aria-required','true');
+ if(f.id==='status'){
+  n.onchange=()=>{const target=n.value||'Pending Review';if(['Approved','Approved with Comments'].includes(target)){
+   const reasons=canApprove(k,s,target);
+   if(reasons.length){n.value=get(s,'status')||'Pending Review';showMessages('Approval not recorded',name(s),[{heading:'Complete the following before recording approval',type:'error',items:reasons}]);return;}
+  }
+  s.v.status=target;persist();updateDynamic(k);};
+ }else{
+  const handler=()=>{setValue(k,s,f.id,n.value);if(f.id==='type'&&n.value!=='__custom__'&&has(s,'custom')){s.v.custom='';persist();const custom=panel(k).querySelector('[data-field="custom"][data-stream="'+s.id+'"]');if(custom)custom.value='';updateDynamic(k);}if(f.id==='type'||f.id==='custom'||f.id==='streamId')updateHead(k);};
+  n.addEventListener(n.tagName==='SELECT'?'change':'input',handler);
+  if(n.tagName!=='SELECT')n.addEventListener('change',persist);
+ }
+ if(['pfd','pid','hmb','linelist','sds'].includes(f.id)){
+  const wrapper=el('div','doc-entry'),b=el('button','secondary','↗');b.type='button';b.title='Open entered document URL';b.setAttribute('aria-label','Open '+f.label+' for '+name(s));
+  const url=()=>{try{const u=new URL(n.value);return ['https:','http:'].includes(u.protocol)?u.href:null;}catch{return null;}};
+  const refresh=()=>{b.hidden=!url();};n.addEventListener('input',refresh);b.onclick=()=>{const u=url();if(u)window.open(u,'_blank','noopener,noreferrer');};refresh();wrapper.append(n,b);return wrapper;
+ }
+ return n;
+}
+function render(k){
+ const p=panel(k),scroll=$('.scroll',p),left=scroll.scrollLeft,top=scroll.scrollTop,t=$('table',p);t.replaceChildren();
+ const thd=el('thead'),tr=el('tr'),phead=el('th','param','Parameter');phead.scope='col';phead.append(el('span','stream-sub','Units / reference'));tr.append(phead);
+ for(const s of state[k]){
+  const th=el('th');th.scope='col';th.dataset.col=s.id;
+  const head=el('div','stream-head'),txt=el('div');const tt=el('div','stream-title',name(s));tt.dataset.title=s.id;const sub=el('span','stream-sub',val(s,'streamId')||'Stream ID not entered');sub.dataset.subtitle=s.id;txt.append(tt,sub);
+  const rm=el('button','remove','×');rm.type='button';rm.title='Remove column: '+name(s);rm.setAttribute('aria-label',rm.title);rm.onclick=()=>removeModal(k,s);head.append(txt,rm);th.append(head);tr.append(th);
+ }
+ thd.append(tr);t.append(thd);const body=el('tbody');
+ const reviewRow=el('tr'),reviewLabel=el('th','param','Screening / review alerts');reviewLabel.scope='row';reviewLabel.title='Click each stream alert to see missing information, inconsistencies and hazard screening prompts.';reviewRow.append(reviewLabel);
+ for(const s of state[k]){const td=el('td');const b=el('button','alert-button');b.type='button';b.dataset.alert=s.id;b.onclick=()=>reviewModal(k,s);td.append(b);reviewRow.append(td);}body.append(reviewRow);
+ for(const sect of displaySections){if(view[k]!=='all'&&view[k]!==sect)continue;const ff=fields.filter(f=>f.section===sect&&inScope(k,f));if(!ff.length)continue;
+  const sr=el('tr','section'),st=el('th','param',sect);st.scope='row';sr.append(st);for(let i=0;i<state[k].length;i++)sr.append(el('td'));body.append(sr);
+  for(const f of ff){const r=el('tr'),h=el('th','param');h.scope='row';h.title=f.tip;h.append(document.createTextNode(f.label));if(f.required)h.append(el('span','required',' *'));if(f.unit)h.append(el('span','unit',f.unit));r.append(h);
+   for(const s of state[k]){const td=el('td');td.append(fieldInput(k,s,f));r.append(td);}body.append(r);
+  }
+ }
+ t.append(body);scroll.scrollLeft=left;scroll.scrollTop=top;updateHead(k);updateDynamic(k);
+}
+function updateHead(k){
+ const p=panel(k),jump=$('.jump-select',p),current=jump.value;jump.replaceChildren(new Option('Jump to stream…',''));
+ state[k].forEach((s,i)=>{const t=p.querySelector('[data-title="'+s.id+'"]'),sub=p.querySelector('[data-subtitle="'+s.id+'"]');if(t)t.textContent=name(s);if(sub)sub.textContent=val(s,'streamId')||'Stream ID not entered';jump.add(new Option((i+1)+'. '+name(s),s.id));});
+ if([...jump.options].some(o=>o.value===current))jump.value=current;
+ $('.count',p).textContent=state[k].length+' stream'+(state[k].length===1?'':'s');
+}
+function updateDynamic(k){
+ const p=panel(k);
+ for(const s of state[k]){
+  const r=validate(k,s),b=p.querySelector('[data-alert="'+s.id+'"]');
+  if(b){b.className='alert-button '+(r.errors.length?'blocked':r.missing.length||r.warnings.length?'':'clear');b.textContent=(r.errors.length?r.errors.length+' conflict'+(r.errors.length===1?'':'s')+' · ':'')+(r.missing.length?r.missing.length+' missing · ':'')+(r.warnings.length?r.warnings.length+' review prompt'+(r.warnings.length===1?'':'s'):'View review');b.title='Open screening summary for '+name(s);}
+  const c=p.querySelector('[data-computed="'+s.id+'"]');if(c)c.textContent=r.rate.text;
+  const status=p.querySelector('[data-field="status"][data-stream="'+s.id+'"]');
+  if(isApproved(s)&&canApprove(k,s,get(s,'status')).length){s.v.status='Pending Review';saveSoon();}
+  if(status)status.value=get(s,'status')||'Pending Review';
+ }
+}
+const modal=$('#msws-modal'),expanded=$('#msws-expanded');
+function openModal(title,sub){modal.replaceChildren();const h=el('h2','',title);h.id='modal-title';modal.append(h);if(sub)modal.append(el('p','note',sub));if(!modal.open)modal.showModal();return modal;}
+function actions(root,buttons){const a=el('div','dialog-actions');for(const [label,cb,cls] of buttons){const b=el('button',cls||'',label);b.type='button';b.onclick=cb;a.append(b);}root.append(a);}
+function showMessages(title,sub,blocks){const d=openModal(title,sub);for(const block of blocks){const sec=el('section','alert-group '+block.type);sec.append(el('h3','',block.heading));const ul=el('ul','alert-list');for(const item of block.items)ul.append(el('li','',item));sec.append(ul);d.append(sec);}actions(d,[['Close',()=>d.close()]]);}
+function reviewModal(k,s){const r=validate(k,s),blocks=[];if(r.errors.length)blocks.push({heading:'Conflicts — resolve before approval',type:'error',items:r.errors});if(r.missing.length)blocks.push({heading:'Missing required worksheet data',type:'warning',items:r.missing});if(r.warnings.length)blocks.push({heading:'Engineering review prompts',type:'warning',items:r.warnings});blocks.push({heading:'Piping class screening / review status',type:'info',items:[r.rate.text,'Recorded status: '+(get(s,'status')||'Pending Review'),'Prompts are not exhaustive; absence of a prompt does not establish safety or compliance.']});showMessages('Stream screening — '+name(s),val(s,'streamId')||'Stream ID not entered',blocks);}
+function multiModal(k,s,f){
+ const d=openModal(f.label,name(s)+' · '+f.tip),grid=el('div','option-grid'),selected=new Set(list(s,f.id));
+ for(const opt of f.options){const l=el('label'),c=el('input');c.type='checkbox';c.value=opt;c.checked=selected.has(opt);c.onchange=()=>{if(c.checked&&opt==='None identified (reviewed)'){grid.querySelectorAll('input').forEach(x=>{if(x!==c)x.checked=false;});}else if(c.checked){grid.querySelectorAll('input').forEach(x=>{if(x.value==='None identified (reviewed)')x.checked=false;});}};l.append(c,el('span','',opt));grid.append(l);}d.append(grid);
+ actions(d,[['Cancel',()=>d.close(),'secondary'],['Apply',()=>{const selected=[...grid.querySelectorAll('input:checked')].map(x=>x.value);setValue(k,s,f.id,selected);persist();d.close();render(k);} ]]);
+}
+function addModal(k){
+ const d=openModal('Add '+(k==='process'?'process':'utility')+' column',streamTip[k]);
+ const l=el('label','','Stream type'),sel=el('select');groupOptions(sel,k);l.append(sel);d.append(l);
+ const lc=el('label','','Custom stream name (if selected)'),c=el('input');c.placeholder='Enter custom service';lc.append(c);d.append(lc);
+ const li=el('label','','Stream ID (optional)'),id=el('input');li.append(id);d.append(li);
+ const feedback=el('p','note');feedback.setAttribute('role','alert');d.append(feedback);
+ c.disabled=true;sel.onchange=()=>{c.disabled=sel.value!=='__custom__';if(c.disabled)c.value='';};
+ actions(d,[['Cancel',()=>d.close(),'secondary'],['Add column',()=>{if(!sel.value||(sel.value==='__custom__'&&!c.value.trim())){feedback.textContent='Select a stream or enter a custom stream name.';return;}const s=fresh(sel.value,c.value.trim());s.v.streamId=id.value.trim();state[k].push(s);persist();d.close();render(k);jumpTo(k,s.id);announce('Added '+name(s)+' column.');}]]);
+}
+function removeModal(k,s){
+ const d=openModal('Remove stream column?',name(s)+' · All values in this column will be deleted from the worksheet. Export CSV before deleting if a record is required.');
+ actions(d,[['Cancel',()=>d.close(),'secondary'],['Remove column',()=>{state[k]=state[k].filter(x=>x.id!==s.id);if(!state[k].length)state[k].push(fresh());persist();d.close();render(k);announce('Stream removed.');},'danger']]);
+}
+function jumpTo(k,id){const p=panel(k),scroll=$('.scroll',p),th=p.querySelector('[data-col="'+id+'"]'),param=$('thead .param',p);if(th){scroll.scrollLeft=Math.max(0,th.getBoundingClientRect().left-scroll.getBoundingClientRect().left+scroll.scrollLeft-param.offsetWidth);$('.jump-select',p).value=id;}}
+let moved=null,anchor=null;
+function toggleExpanded(k){
+ const p=panel(k);
+ if(expanded.open){expanded.close();return;}
+ anchor=document.createComment('frame position');p.before(anchor);moved=p;expanded.append(p);
+ const b=$('.maximize',p);b.textContent='⤡ Restore';b.setAttribute('aria-label','Restore '+k+' worksheet');expanded.showModal();
+}
+expanded.addEventListener('close',()=>{if(!moved||!anchor)return;anchor.replaceWith(moved);const b=$('.maximize',moved);b.textContent='⤢ Maximize';b.setAttribute('aria-label','Maximize '+moved.dataset.kind+' worksheet');b.focus();moved=null;anchor=null;});
+function csvCell(value){let text=Array.isArray(value)?value.join('; '):String(value??'');if(/^[\s]*[=+@-]/.test(text)&&!/^[-+]?\d+(\.\d+)?([eE][-+]?\d+)?$/.test(text.trim()))text="'"+text;return '"'+text.replaceAll('"','""')+'"';}
+function exportCSV(k){
+ const streams=state[k],rows=[['Parameter','Unit',...streams.map(name)],['Worksheet category','',...streams.map(()=>k==='process'?'Process':'Utility')]];
+ for(const [id,label] of projectFields)rows.push([label,'',...streams.map(()=>state.project[id]||'')]);
+ for(const section of sections){rows.push([section,'',...streams.map(()=> '')]);for(const f of fields.filter(f=>f.section===section&&inScope(k,f))){rows.push([f.label,f.unit||'',...streams.map(s=>f.type==='static'?(k==='process'?'Process':'Utility'):f.type==='computed'?ratingCheck(s).text:f.type==='stream'&&get(s,f.id)==='__custom__'?'Custom stream':get(s,f.id))]);}}
+ rows.push(['Missing required data','',...streams.map(s=>validate(k,s).missing.join('; '))],['Data conflicts','',...streams.map(s=>validate(k,s).errors.join('; '))],['Engineering review prompts','',...streams.map(s=>validate(k,s).warnings.join('; '))],['Screening limitation','',...streams.map(()=> 'Preliminary documentation only; not code compliance, material recommendation, or authorized engineering approval.')]);
+ const blob=new Blob(['\uFEFF'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=el('a');
+ a.href=url;a.download='MSWS-'+(k==='process'?'Process':'Utility')+'-'+new Date().toISOString().slice(0,10)+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);announce('CSV downloaded for '+k+' streams.');
+}
+for(const [id,label,type] of projectFields){const l=el('label','',label),n=el('input');n.type=type||'text';n.value=state.project[id]||'';n.oninput=()=>{state.project[id]=n.value;for(const k of ['process','utility'])for(const s of state[k])if(isApproved(s))s.v.status='Pending Review';for(const k of ['process','utility'])updateDynamic(k);saveSoon();};l.append(n);$('#project-fields').append(l);}
+for(const k of ['process','utility']){
+ const p=panel(k),section=$('.section-select',p);section.add(new Option('All parameters','all'));for(const s of displaySections)section.add(new Option(s,s));
+ section.onchange=()=>{view[k]=section.value;$('.scroll',p).scrollTop=0;render(k);};
+ $('.jump-select',p).onchange=e=>{if(e.target.value)jumpTo(k,e.target.value);};
+ $('[data-action=add]',p).onclick=()=>addModal(k);
+ $('[data-action=csv]',p).onclick=()=>exportCSV(k);
+ $('[data-action=maximize]',p).onclick=()=>toggleExpanded(k);
+ render(k);
+}
+persist();
+})();
+</script>
+</body>
+</html>
