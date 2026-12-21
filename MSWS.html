@@ -55,6 +55,15 @@ body.hce-page{margin:0;background:#f3f6fa;color:#0b1e39;font-family:Arial,sans-s
 #msws .required{color:#9b3926}
 #msws .stream-head{display:flex;align-items:flex-start;gap:4px;justify-content:space-between}
 #msws .stream-title{font-weight:700;overflow-wrap:anywhere;font-size:12px}
+#msws .stream-head>div{flex:1 1 0;min-width:0}
+#msws .stream-head input.stream-title{min-width:0;width:100%;min-height:26px;padding:4px 5px;background:#fff;color:#0b1e39;border-color:#a8bdd0;font-weight:700;font-size:12px}
+#msws .stream-head input.stream-title::placeholder{font-weight:400;color:#52677b}
+#msws .stream-sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#msws .editable-component-list{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+#msws .editable-component{display:flex;gap:6px;align-items:center}
+#msws .editable-component input{flex:1 1 0}
+#msws .hydraulic-output{font-variant-numeric:tabular-nums;font-weight:600;color:#17395c;display:block}
+#msws .hydraulic-output:empty::before{content:"—";font-weight:400;color:#52677b}
 #msws .stream-sub{display:block;font-size:10px;font-weight:400;color:#cfdfec}
 #msws .stream-head .remove{color:#fff;border:1px solid #a9bacb;background:transparent;padding:2px 5px;line-height:1.1}
 #msws .stream-head .remove:hover{background:#9b3926}
@@ -105,26 +114,27 @@ body.hce-page{margin:0;background:#f3f6fa;color:#0b1e39;font-family:Arial,sans-s
 <h1>Material Safety Worksheet (MSWS)</h1>
 <p class="subtitle">Refinery piping — system conditions, fluid hazards, material selection and engineering review.</p>
 <div class="project-grid" id="project-fields"></div>
-<div class="save-line"><span id="storage-status" role="status">Worksheet stored locally in this browser.</span><span>US customary units · blank = not entered</span></div>
+<div class="save-line"><span id="storage-status" role="status">Worksheet stored locally in this browser.</span><span>Hydraulics: SI + US customary · blank = not entered</span></div>
 </section>
 <div class="grid" id="worksheets">
 <section class="panel" id="process-panel" data-kind="process">
 <div class="frame-heading"><h2 title="Select the refinery process stream. Verify fluid composition, hazardous components, operating conditions, corrosion potential, and piping material compatibility.">Frame #Process <small>Process stream material safety worksheet</small></h2><button type="button" class="secondary maximize" data-action="maximize" aria-label="Maximize process worksheet">⤢ Maximize</button></div>
 <div class="toolbar"><button type="button" data-action="add">＋ Add column</button><button type="button" class="secondary" data-action="csv">↓ CSV</button><label class="section-box"><span class="sr-only">Process parameter section</span><select class="section-select" aria-label="Process parameter section"></select></label><label class="jump-box"><span class="sr-only">Jump to process stream</span><select class="jump-select" aria-label="Jump to process stream"></select></label></div>
 <div class="scroll" tabindex="0" aria-label="Process stream spreadsheet"><table aria-label="Process stream material safety worksheet"></table></div>
-<div class="panel-footer"><span>Scroll across streams and down parameters. Hover labels for guidance.</span><span class="count" aria-live="polite"></span></div>
+<div class="panel-footer"><span>Scroll across streams and down parameters. Edit stream names; hover labels for guidance.</span><span class="count" aria-live="polite"></span></div>
 </section>
 <section class="panel" id="utility-panel" data-kind="utility">
 <div class="frame-heading"><h2 title="Select the refinery utility stream. Verify utility quality, operating conditions, piping specification, corrosion potential, insulation, and safety requirements.">Frame #Utility <small>Utility stream material safety worksheet</small></h2><button type="button" class="secondary maximize" data-action="maximize" aria-label="Maximize utility worksheet">⤢ Maximize</button></div>
 <div class="toolbar"><button type="button" data-action="add">＋ Add column</button><button type="button" class="secondary" data-action="csv">↓ CSV</button><label class="section-box"><span class="sr-only">Utility parameter section</span><select class="section-select" aria-label="Utility parameter section"></select></label><label class="jump-box"><span class="sr-only">Jump to utility stream</span><select class="jump-select" aria-label="Jump to utility stream"></select></label></div>
 <div class="scroll" tabindex="0" aria-label="Utility stream spreadsheet"><table aria-label="Utility stream material safety worksheet"></table></div>
-<div class="panel-footer"><span>Scroll across streams and down parameters. Hover labels for guidance.</span><span class="count" aria-live="polite"></span></div>
+<div class="panel-footer"><span>Scroll across streams and down parameters. Edit stream names; hover labels for guidance.</span><span class="count" aria-live="polite"></span></div>
 </section>
 </div>
 <details class="reference" open>
 <summary>Engineering review and reference basis</summary>
 <p class="note">This worksheet is a documentation and preliminary screening aid, not a Safety Data Sheet, material-selection calculator, code-compliance determination, or authorized sign-off system. Enter project-approved data from the PFD, P&amp;ID, heat and material balance, line list, SDS and piping class. Pressure/temperature screening uses only manually entered, documented class limits. Verify the complete operating envelope, pressure-temperature ratings, component suitability and damage mechanisms with qualified disciplines.</p>
-<p class="note">References: <a href="https://www.asme.org/codes-standards/find-codes-standards/b31-3-process-piping" target="_blank" rel="noopener noreferrer">ASME B31.3 Process Piping</a> · <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.119" target="_blank" rel="noopener noreferrer">OSHA 29 CFR 1910.119 (where applicable)</a> · Site-approved materials/corrosion practices and applicable edition of NACE MR0103 / ISO 17945 for refinery sour service, as determined by the corrosion engineer.</p>
+<p class="note"><strong>Hydraulic calculation basis:</strong> Density, mean velocity and actual internal pipe diameter can be entered in either unit system; paired fields are synchronized. ρV² = density × velocity² (no ½ factor), expressed as Pa, lbm/(ft·s²) and lbf/ft². Pipe-diameter-based Froude number Fr = V / √(gD), with standard gravity 9.80665 m/s² (32.17405 ft/s²). Fr is dimensionless and is identical for equivalent inputs in both systems. Results use the entered fluid/velocity basis; for multiphase or partially full flow, verify the appropriate phase velocity, density, characteristic length and correlation. These calculations are not pipe sizing, erosion limits or flow-regime acceptance criteria.</p>
+<p class="note">References: <a href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8" target="_blank" rel="noopener noreferrer">NIST SI conversion factors</a> ·  <a href="https://www.asme.org/codes-standards/find-codes-standards/b31-3-process-piping" target="_blank" rel="noopener noreferrer">ASME B31.3 Process Piping</a> · <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.119" target="_blank" rel="noopener noreferrer">OSHA 29 CFR 1910.119 (where applicable)</a> · Site-approved materials/corrosion practices and applicable edition of NACE MR0103 / ISO 17945 for refinery sour service, as determined by the corrosion engineer.</p>
 </details>
 <dialog id="msws-modal" aria-labelledby="modal-title"></dialog>
 <dialog id="msws-expanded" aria-label="Expanded worksheet"></dialog>
@@ -153,10 +163,11 @@ const streamTip={process:'Select the refinery process stream. Verify fluid compo
 const hazards=['Toxic','Flammable','Highly flammable','Corrosive','Carcinogenic','Reactive','Polymerization potential','Pyrophoric','Oxygen-deficient atmosphere hazard','High-temperature hydrogen service','Wet-H₂S service','High-pressure service','Cryogenic service','Erosion service','Two-phase flow','Thermal cycling','Environmental release concern','None identified (reviewed)'];
 const chemicals=['Hydrogen sulfide (H₂S)','Hydrogen (H₂)','Benzene','1,3-Butadiene','Carbon dioxide (CO₂)','Chlorides','Hydrochloric acid (HCl)','Sulfuric acid (H₂SO₄)','Hydrofluoric acid (HF)','Ammonia (NH₃)','Caustic (NaOH)','Naphthenic acids','Oxygen (O₂)','Mercaptans','Light hydrocarbons','Other','None identified (reviewed)'];
 const mechanisms=['General corrosion','Localized corrosion','Pitting corrosion','Crevice corrosion','Chloride stress corrosion cracking','Sulfide stress cracking (SSC)','Hydrogen-induced cracking (HIC)','Stress-oriented hydrogen-induced cracking (SOHIC)','High-temperature hydrogen attack (HTHA)','High-temperature sulfidation','Naphthenic acid corrosion','Caustic stress corrosion cracking','Amine stress corrosion cracking','Erosion-corrosion','Corrosion under insulation (CUI)','Thermal fatigue','Mechanical fatigue','Brittle fracture','Other','None identified (reviewed)'];
+const revisions=[...Array.from({length:10},(_,i)=>'Rev '+String(i).padStart(2,'0')),...Array.from({length:21},(_,i)=>'Rev '+i),...Array.from({length:26},(_,i)=>'Rev '+String.fromCharCode(65+i))].filter((v,i,a)=>a.indexOf(v)===i);
 const reviewStatuses=['Pending Review','Revision Required','Rejected','Approved with Comments','Approved'];
 const YN=['Yes','No','Not applicable'];
-const sections=['Project / Scope','Stream Information','Line Identification','Operating Conditions','Design Conditions','Hazardous Materials','Material Selection','Piping Components','Insulation / Painting','Corrosion / Damage Mechanisms','Testing / Inspection','Engineering Review / Approval'];
-const displaySections=[sections[1],sections[0],...sections.slice(2)];
+const sections=['Project / Scope','Stream Information','Line Identification','Operating Conditions','Design Conditions','Hazardous Materials','Material Selection','Piping Components','Insulation / Painting','Corrosion / Damage Mechanisms','Testing / Inspection','Engineering Review / Approval','Hydraulics / ρV² / Froude'];
+const displaySections=[sections[1],sections[0],sections[2],sections[3],sections[12],...sections.slice(4,12)];
 const fields=[];
 function f(section,id,label,type='text',tip='',opts={}){fields.push({section:sections[section],id,label,type,tip:tip||('Enter the documented '+label.toLowerCase()+'.'),...opts});}
 const req={required:true};
@@ -171,8 +182,8 @@ f(0,'hmb','Heat & material balance reference','text','Enter H&MB document ID, re
 f(0,'linelist','Line list reference','text','Enter the line list document and revision.');
 f(0,'sds','SDS / fluid quality reference','text','Enter applicable SDS, quality specification or technical data references.');
 f(1,'category','Stream category','static','Process and utility worksheets remain separate.');
-f(1,'type','Stream type','stream','Select the service or Custom stream.',req);
-f(1,'custom','Custom stream name','text','Required when selecting Custom stream; otherwise optional display name.');
+f(1,'type','Stream name','stream','Choose a suggested service from this frame or type any custom stream name. The column header updates with your entry.',req);
+f(1,'revision','Revision #','combo','Select a revision suggestion or type the stream-specific MSWS revision number. This is independent of the overall project revision.',opt(revisions));
 f(1,'streamId','Stream ID','text','Unique identification from the PFD, H&MB or stream list.',req);
 f(1,'description','Stream description','area','Describe fluid composition, source, destination and service.');
 f(1,'phase','Fluid phase','select','Select the phase at the governing operating condition.',opt(['Liquid','Vapor','Gas','Two-phase','Slurry','Supercritical','Variable / review'],req));
@@ -199,16 +210,27 @@ f(3,'tMin','Minimum operating temperature','number','Lowest anticipated operatin
 f(3,'flow','Normal flow rate','number','Normal flow using the selected flow basis.',{min:0});
 f(3,'flowMax','Maximum flow rate','number','Maximum flow using the same selected basis.',{min:0});
 f(3,'flowUnit','Flow rate unit','select','Select unit for both normal and maximum flow.',opt(['lb/hr','gpm','scfh','MMSCFD','bbl/day','ft³/hr','Other (describe)']));
-f(3,'density','Fluid density','number','Density at documented conditions.',unit('lb/ft³',{min:0}));
 f(3,'viscosity','Fluid viscosity','number','Dynamic viscosity at documented conditions.',unit('cP',{min:0}));
-f(3,'velocity','Fluid velocity','number','Calculated velocity; document erosion basis separately.',unit('ft/s',{min:0}));
 f(3,'vaporPressure','Vapor pressure','number','Absolute vapor pressure at stated temperature.',unit('psia',{min:0}));
+f(12,'density','Fluid density — US','number','Mass density at the same documented conditions as velocity. Positive values only; synchronized with SI density.',unit('lbm/ft³',{min:0}));
+f(12,'densitySI','Fluid density — SI','hydroinput','Mass density at the same documented conditions as velocity. Editing this value updates US density.',unit('kg/m³',{source:'density',factor:'density'}));
+f(12,'velocity','Fluid velocity — US','number','Mean flow velocity at documented conditions. Enter a nonnegative magnitude; synchronized with SI velocity.',unit('ft/s',{min:0}));
+f(12,'velocitySI','Fluid velocity — SI','hydroinput','Mean flow velocity at documented conditions. Editing this value updates US velocity.',unit('m/s',{source:'velocity',factor:'velocity'}));
+f(12,'pipeID','Pipe inside diameter — US','number','Actual internal diameter, not NPS or outside diameter. Confirm pipe schedule, lining and actual bore.',unit('in',{min:0}));
+f(12,'pipeIDSI','Pipe inside diameter — SI','hydroinput','Actual internal diameter in millimetres; synchronized with US diameter.',unit('mm',{source:'pipeID',factor:'diameter'}));
+f(12,'hydroBasis','Hydraulic conditions / basis','area','Document flow case, phase/mixture basis, density, mean velocity, actual inside diameter, and reference source.');
+f(12,'rhoV2SI','ρV² — SI','hydrocalc','ρ × V², without the ½ factor. Calculated from positive mass density and nonnegative velocity.',unit('Pa = kg/(m·s²)'));
+f(12,'rhoV2USMass','ρV² — US (mass basis)','hydrocalc','ρ × V², using lbm/ft³ and ft/s. Divide by g_c to express in lbf/ft².',unit('lbm/(ft·s²)'));
+f(12,'rhoV2US','ρV² — US (force basis)','hydrocalc','ρ × V² / g_c, with g_c = 32.17405 lbm·ft/(lbf·s²). No ½ factor.',unit('lbf/ft²'));
+f(12,'rhoV2PSI','ρV² — US (psi equiv.)','hydrocalc','Force-basis ρV² divided by 144. Not a static pressure or calculated pressure drop.',unit('lbf/in²'));
+f(12,'froudeSI','Froude number — SI','hydrocalc','V / √(gD), using mean velocity in m/s, actual inside diameter in m and g = 9.80665 m/s². Dimensionless.',unit('dimensionless'));
+f(12,'froudeUS','Froude number — US','hydrocalc','V / √(gD), using mean velocity in ft/s, actual inside diameter in ft and g = 32.17405 ft/s². Dimensionless.',unit('dimensionless'));
 f(4,'pDesign','Design pressure','number','Piping design gauge pressure, not a flange class number.',unit('psig',req));
 f(4,'tDesignMax','Design temperature maximum','number','Highest design temperature.',unit('°F',req));
 f(4,'tDesignMin','Design temperature minimum','number','Lowest design temperature.',unit('°F',req));
 f(4,'mdmt','Minimum design metal temperature','number','Document MDMT from applicable design basis.',unit('°F'));
 f(4,'transients','Other design / transient cases','area','Document startup, shutdown, steam-out, regeneration, surges, vacuum, depressurization, cycling and low-temperature excursions as applicable.');
-f(5,'components','Hazardous components','multi','Select all identified chemicals; no entry means not assessed.',opt(chemicals,req));
+f(5,'components','Hazardous components','chemcombo','Choose one or more suggested hazardous chemicals, edit their names or enter custom chemicals. No entry means not assessed.',opt(chemicals,req));
 f(5,'hazards','Hazard identification','multi','Select identified hazards. These selections trigger review, not automatic acceptance.',opt(hazards,req));
 f(5,'chemicalDetails','Concentration ranges / CAS / basis','area','Record CAS numbers, concentration ranges and units, SDS references, other hazardous/corrosive components and uncertainty.');
 f(5,'h2s','H₂S concentration','number','Enter concentration using the separate H₂S basis field. Enter zero only if verified.',{min:0});
@@ -285,7 +307,41 @@ const val=(s,id)=>String(get(s,id)).trim();
 const num=(s,id)=>{const x=val(s,id);return x!==''&&Number.isFinite(Number(x))?Number(x):null};
 const list=(s,id)=>Array.isArray(get(s,id))?get(s,id):[];
 const has=(s,id)=>Array.isArray(get(s,id))?get(s,id).length>0:val(s,id)!=='';
-const name=s=>val(s,'custom')||(val(s,'type')==='__custom__'?'Custom stream':val(s,'type'))||'Untitled stream';
+const streamName=s=>val(s,'custom')||(val(s,'type')==='__custom__'?'':val(s,'type'));
+const name=s=>streamName(s)||'Untitled stream';
+const streamSuggestions=k=>[...new Set(Object.values(groups[k]).flat())];
+function classifyStream(k,value){
+ const typed=String(value??'').trim();
+ const match=streamSuggestions(k).find(x=>x.toLowerCase()===typed.toLowerCase());
+ return {type:match||(typed?'__custom__':''),custom:match?(typed===match?'':typed):typed};
+}
+const SI_FACTORS={density:0.45359237/(0.3048**3),velocity:0.3048,diameter:25.4};
+const GRAVITY_SI=9.80665, GRAVITY_US=GRAVITY_SI/0.3048;
+const HYDRO_LINKS={densitySI:{source:'density',factor:SI_FACTORS.density},velocitySI:{source:'velocity',factor:SI_FACTORS.velocity},pipeIDSI:{source:'pipeID',factor:SI_FACTORS.diameter}};
+function hydraulicValue(s,id){
+ const d=num(s,'density'),v=num(s,'velocity'),D=num(s,'pipeID');
+ const rhoValid=d!==null&&d>0, velValid=v!==null&&v>=0, diameterValid=D!==null&&D>0;
+ const mass=rhoValid&&velValid?d*v*v:null;
+ const force=mass===null?null:mass/GRAVITY_US;
+ const frSI=velValid&&diameterValid?(v*0.3048)/Math.sqrt(GRAVITY_SI*D*0.0254):null;
+ const frUS=velValid&&diameterValid?v/Math.sqrt(GRAVITY_US*D/12):null;
+ const values={rhoV2SI:mass===null?null:d*SI_FACTORS.density*(v*0.3048)**2,rhoV2USMass:mass,rhoV2US:force,rhoV2PSI:force===null?null:force/144,froudeSI:frSI,froudeUS:frUS};
+ const link=HYDRO_LINKS[id];const result=link?(num(s,link.source)===null?null:num(s,link.source)*link.factor):values[id];
+ return typeof result==='number'&&Number.isFinite(result)?result:null;
+}
+function formatHydraulic(x){return x===null?'':String(Number(x.toPrecision(10)));}
+function canonicalHydraulic(value,factor){if(String(value).trim()==='')return '';const n=Number(value)/factor;return Number.isFinite(n)?String(n):'';}
+const normalizeChemical=x=>String(x).trim().toLowerCase().normalize('NFKC').replace(/[^a-z0-9]/g,'');
+const chemicalAliases={
+ 'Hydrogen sulfide (H₂S)':['h2s','hydrogensulfide','hydrogensulphide'],
+ 'Hydrogen (H₂)':['h2','hydrogen'],'Benzene':['benzene','c6h6'],'1,3-Butadiene':['butadiene','13butadiene','c4h6'],
+ 'Carbon dioxide (CO₂)':['co2','carbondioxide'],'Chlorides':['chloride','chlorides','cl'],
+ 'Hydrochloric acid (HCl)':['hcl','hydrochloricacid'],'Sulfuric acid (H₂SO₄)':['h2so4','sulfuricacid','sulphuricacid'],
+ 'Hydrofluoric acid (HF)':['hf','hydrofluoricacid'],'Ammonia (NH₃)':['nh3','ammonia'],'Caustic (NaOH)':['naoh','caustic','sodiumhydroxide'],
+ 'Oxygen (O₂)':['o2','oxygen']
+};
+function knownChemical(value){const normalized=normalizeChemical(value);return chemicals.find(c=>normalizeChemical(c)===normalized||(chemicalAliases[c]||[]).includes(normalized))||null;}
+function componentEntries(values){const seen=new Set();return values.map(v=>String(v).trim()).filter(v=>v&&!seen.has(normalizeChemical(v))&&seen.add(normalizeChemical(v)));}
 const inScope=(k,f)=>!f.only||f.only===k;
 const isApproved=s=>['Approved','Approved with Comments'].includes(get(s,'status'));
 let saveTimer;
@@ -310,7 +366,9 @@ function validate(k,s){
  for(const f of fields.filter(f=>inScope(k,f)&&f.required)){if(!has(s,f.id))missing.push(f.label);}
  if(get(s,'type')==='__custom__'&&!has(s,'custom'))missing.push('Custom stream name');
  const chemical=list(s,'components'),haz=list(s,'hazards'),damage=list(s,'damage');
- const chem=x=>chemical.includes(x), hz=x=>haz.includes(x), pos=x=>num(s,x)!==null&&num(s,x)>0;
+ const chem=x=>chemical.some(c=>knownChemical(c)===x), hz=x=>haz.includes(x), pos=x=>num(s,x)!==null&&num(s,x)>0;
+ if(chemical.some(c=>knownChemical(c)==='None identified (reviewed)')&&chemical.length>1)add(errors,'Hazardous components: "None identified (reviewed)" cannot be combined with other components.');
+ if(chemical.some(c=>!knownChemical(c)||knownChemical(c)==='Other'))add(warnings,'Custom hazardous component(s) — review identity, SDS, toxicity, concentration and material compatibility; automatic prompts are not exhaustive.');
  const n=(val(s,'type')+' '+name(s)).toLowerCase(),m=val(s,'pipeMaterial').toLowerCase();
  for(const [a,b] of [['pMin','pNormal'],['pNormal','pMax'],['pMin','pMax'],['tMin','tNormal'],['tNormal','tMax'],['tMin','tMax'],['tDesignMin','tDesignMax'],['classTMin','classTMax'],['flow','flowMax']]){
   if(num(s,a)!==null&&num(s,b)!==null&&num(s,a)>num(s,b))add(errors,fields.find(f=>f.id===a).label+' exceeds '+fields.find(f=>f.id===b).label.toLowerCase()+'.');
@@ -326,6 +384,9 @@ function validate(k,s){
   if(num(s,key)!==null&&['wt%','mol%'].includes(get(s,key+'Unit'))&&num(s,key)>100)add(errors,fields.find(f=>f.id===key).label+' exceeds 100% on the selected basis.');
  }
  for(const f of fields.filter(f=>inScope(k,f)&&f.type==='number'&&f.min!==undefined)){if(num(s,f.id)!==null&&num(s,f.id)<f.min)add(errors,f.label+' cannot be below '+f.min+'.');}
+ if(num(s,'density')!==null&&num(s,'density')===0)add(errors,'Fluid mass density must be greater than zero for hydraulic calculations.');
+ if(num(s,'pipeID')!==null&&num(s,'pipeID')===0)add(errors,'Actual inside diameter must be greater than zero for Froude number.');
+ if(get(s,'phase')==='Two-phase'&&(num(s,'density')!==null||num(s,'velocity')!==null))add(warnings,'Two-phase hydraulic calculation uses the entered bulk/phase basis only; verify the appropriate correlation, velocity, density and characteristic length.');
  const rate=ratingCheck(s);if(rate.state==='error')add(errors,rate.text);
  if(get(s,'compatibility')==='Not Acceptable')add(errors,'Material compatibility recorded as Not Acceptable.');
  if(has(s,'streamId')&&state[k].some(o=>o.id!==s.id&&val(o,'streamId').toLowerCase()===val(s,'streamId').toLowerCase()))add(errors,'Duplicate Stream ID in this worksheet.');
@@ -365,6 +426,23 @@ function canApprove(k,s,target){
  if(target==='Approved'&&has(s,'actions')&&!has(s,'closure'))issues.push('Provide closure evidence for listed action items.');
  return [...new Set(issues)];
 }
+function ensureSuggestions(id,items){
+ let d=document.getElementById(id);if(!d){d=el('datalist');d.id=id;for(const x of items)d.append(new Option(x,x));$('#msws').append(d);}return id;
+}
+function streamInput(k,s,header=false){
+ const n=el('input',header?'stream-title':'');n.type='text';n.placeholder='Select or type…';n.value=streamName(s);
+ n.setAttribute('list',ensureSuggestions('msws-stream-'+k,streamSuggestions(k)));n.setAttribute('aria-label','Editable '+k+' stream name — '+name(s));n.title=streamTip[k];
+ n.dataset.streamName=s.id;n.dataset.stream=s.id;n.dataset.field='type';
+ if(header)n.dataset.title=s.id;
+ n.addEventListener('change',()=>{setStreamName(k,s,n.value);});
+ n.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();n.blur();}});
+ return n;
+}
+function setStreamName(k,s,value){
+ const next=classifyStream(k,value);if(next.type===get(s,'type')&&next.custom===get(s,'custom'))return;
+ if(isApproved(s)){s.v.status='Pending Review';announce('Approval reset to Pending Review after stream name edit.');}
+ s.v.type=next.type;s.v.custom=next.custom;persist();updateHead(k);updateDynamic(k);
+}
 function groupOptions(sel,k,current=''){
  sel.add(new Option('Select stream',''));
  for(const [label,items] of Object.entries(groups[k])){const o=el('optgroup');o.label=label;for(const item of items)o.append(new Option(item,item));sel.append(o);}
@@ -386,8 +464,11 @@ function fieldInput(k,s,f){
  let n;const value=get(s,f.id), label=f.label+' — '+name(s);
  if(f.type==='static')return el('span','read-only',k==='process'?'Process':'Utility');
  if(f.type==='computed'){n=el('span','read-only');n.dataset.computed=s.id;return n;}
+ if(f.type==='hydrocalc'){n=el('output','hydraulic-output',formatHydraulic(hydraulicValue(s,f.id)));n.dataset.hydroOutput=f.id;n.dataset.stream=s.id;n.title=f.tip;n.setAttribute('aria-label',label);return n;}
+ if(f.type==='hydroinput'){n=el('input');n.type='number';n.step='any';n.min='0';n.value=formatHydraulic(hydraulicValue(s,f.id));n.dataset.hydroInput=f.id;n.dataset.stream=s.id;n.dataset.field=f.id;n.title=f.tip;n.setAttribute('aria-label',label);const link=HYDRO_LINKS[f.id];n.addEventListener('input',()=>{setValue(k,s,link.source,canonicalHydraulic(n.value,link.factor));});n.addEventListener('change',()=>{persist();});return n;}
+ if(f.type==='chemcombo'){n=el('button','multi-button',(list(s,f.id).length?list(s,f.id).join('; '):'Select or edit…')+' ▾');n.type='button';n.title=f.tip;n.setAttribute('aria-label',label);n.onclick=()=>componentModal(k,s,f);return n;}
  if(f.type==='multi'){n=el('button','multi-button',list(s,f.id).length?list(s,f.id).join(', '):'Select…');n.type='button';n.title=f.tip;n.setAttribute('aria-label',label);n.onclick=()=>multiModal(k,s,f);return n;}
- if(f.type==='stream'){n=el('select');groupOptions(n,k,value);}
+ if(f.type==='stream'){return streamInput(k,s);}
  else if(f.type==='select'||f.type==='status'){n=el('select');selectOpts(n,f.options,value);}
  else if(f.type==='area'){n=el('textarea');n.value=value;n.rows=2;}
  else {n=el('input');n.type=f.type==='number'?'number':f.type==='date'?'date':'text';if(f.type==='number'){n.step='any';if(f.min!==undefined)n.min=f.min;}n.value=value;
@@ -403,7 +484,7 @@ function fieldInput(k,s,f){
   }
   s.v.status=target;persist();updateDynamic(k);};
  }else{
-  const handler=()=>{setValue(k,s,f.id,n.value);if(f.id==='type'&&n.value!=='__custom__'&&has(s,'custom')){s.v.custom='';persist();const custom=panel(k).querySelector('[data-field="custom"][data-stream="'+s.id+'"]');if(custom)custom.value='';updateDynamic(k);}if(f.id==='type'||f.id==='custom'||f.id==='streamId')updateHead(k);};
+  const handler=()=>{setValue(k,s,f.id,n.value);if(f.id==='streamId'||f.id==='revision')updateHead(k);};
   n.addEventListener(n.tagName==='SELECT'?'change':'input',handler);
   if(n.tagName!=='SELECT')n.addEventListener('change',persist);
  }
@@ -419,7 +500,7 @@ function render(k){
  const thd=el('thead'),tr=el('tr'),phead=el('th','param','Parameter');phead.scope='col';phead.append(el('span','stream-sub','Units / reference'));tr.append(phead);
  for(const s of state[k]){
   const th=el('th');th.scope='col';th.dataset.col=s.id;
-  const head=el('div','stream-head'),txt=el('div');const tt=el('div','stream-title',name(s));tt.dataset.title=s.id;const sub=el('span','stream-sub',val(s,'streamId')||'Stream ID not entered');sub.dataset.subtitle=s.id;txt.append(tt,sub);
+  const head=el('div','stream-head'),txt=el('div');const tt=streamInput(k,s,true);const sub=el('span','stream-sub',[val(s,'streamId')||'Stream ID not entered',val(s,'revision')].filter(Boolean).join(' · '));sub.dataset.subtitle=s.id;txt.append(tt,sub);
   const rm=el('button','remove','×');rm.type='button';rm.title='Remove column: '+name(s);rm.setAttribute('aria-label',rm.title);rm.onclick=()=>removeModal(k,s);head.append(txt,rm);th.append(head);tr.append(th);
  }
  thd.append(tr);t.append(thd);const body=el('tbody');
@@ -435,7 +516,7 @@ function render(k){
 }
 function updateHead(k){
  const p=panel(k),jump=$('.jump-select',p),current=jump.value;jump.replaceChildren(new Option('Jump to stream…',''));
- state[k].forEach((s,i)=>{const t=p.querySelector('[data-title="'+s.id+'"]'),sub=p.querySelector('[data-subtitle="'+s.id+'"]');if(t)t.textContent=name(s);if(sub)sub.textContent=val(s,'streamId')||'Stream ID not entered';jump.add(new Option((i+1)+'. '+name(s),s.id));});
+ state[k].forEach((s,i)=>{const sub=p.querySelector('[data-subtitle="'+s.id+'"]');for(const t of p.querySelectorAll('[data-stream-name="'+s.id+'"]')){if(t.value!==streamName(s))t.value=streamName(s);}if(sub)sub.textContent=[val(s,'streamId')||'Stream ID not entered',val(s,'revision')].filter(Boolean).join(' · ');jump.add(new Option((i+1)+'. '+name(s),s.id));});
  if([...jump.options].some(o=>o.value===current))jump.value=current;
  $('.count',p).textContent=state[k].length+' stream'+(state[k].length===1?'':'s');
 }
@@ -445,6 +526,9 @@ function updateDynamic(k){
   const r=validate(k,s),b=p.querySelector('[data-alert="'+s.id+'"]');
   if(b){b.className='alert-button '+(r.errors.length?'blocked':r.missing.length||r.warnings.length?'':'clear');b.textContent=(r.errors.length?r.errors.length+' conflict'+(r.errors.length===1?'':'s')+' · ':'')+(r.missing.length?r.missing.length+' missing · ':'')+(r.warnings.length?r.warnings.length+' review prompt'+(r.warnings.length===1?'':'s'):'View review');b.title='Open screening summary for '+name(s);}
   const c=p.querySelector('[data-computed="'+s.id+'"]');if(c)c.textContent=r.rate.text;
+  for(const node of p.querySelectorAll('[data-hydro-output][data-stream="'+s.id+'"]'))node.textContent=formatHydraulic(hydraulicValue(s,node.dataset.hydroOutput));
+  for(const node of p.querySelectorAll('[data-hydro-input][data-stream="'+s.id+'"]'))if(document.activeElement!==node){const next=formatHydraulic(hydraulicValue(s,node.dataset.hydroInput));if(node.value!==next)node.value=next;}
+  for(const key of ['density','velocity','pipeID']){const node=p.querySelector('[data-field="'+key+'"][data-stream="'+s.id+'"]');if(node&&document.activeElement!==node&&node.value!==String(get(s,key))){const raw=get(s,key);node.value=raw===''?'':formatHydraulic(num(s,key));}}
   const status=p.querySelector('[data-field="status"][data-stream="'+s.id+'"]');
   if(isApproved(s)&&canApprove(k,s,get(s,'status')).length){s.v.status='Pending Review';saveSoon();}
   if(status)status.value=get(s,'status')||'Pending Review';
@@ -455,6 +539,19 @@ function openModal(title,sub){modal.replaceChildren();const h=el('h2','',title);
 function actions(root,buttons){const a=el('div','dialog-actions');for(const [label,cb,cls] of buttons){const b=el('button',cls||'',label);b.type='button';b.onclick=cb;a.append(b);}root.append(a);}
 function showMessages(title,sub,blocks){const d=openModal(title,sub);for(const block of blocks){const sec=el('section','alert-group '+block.type);sec.append(el('h3','',block.heading));const ul=el('ul','alert-list');for(const item of block.items)ul.append(el('li','',item));sec.append(ul);d.append(sec);}actions(d,[['Close',()=>d.close()]]);}
 function reviewModal(k,s){const r=validate(k,s),blocks=[];if(r.errors.length)blocks.push({heading:'Conflicts — resolve before approval',type:'error',items:r.errors});if(r.missing.length)blocks.push({heading:'Missing required worksheet data',type:'warning',items:r.missing});if(r.warnings.length)blocks.push({heading:'Engineering review prompts',type:'warning',items:r.warnings});blocks.push({heading:'Piping class screening / review status',type:'info',items:[r.rate.text,'Recorded status: '+(get(s,'status')||'Pending Review'),'Prompts are not exhaustive; absence of a prompt does not establish safety or compliance.']});showMessages('Stream screening — '+name(s),val(s,'streamId')||'Stream ID not entered',blocks);}
+function componentModal(k,s,f){
+ const d=openModal(f.label,name(s)+' · Select from the dropdown or type a custom component. Add a separate row for each chemical; edit or remove any entry.');
+ const box=el('div','editable-component-list');d.append(box);
+ const dl=ensureSuggestions('msws-chemical-suggestions',f.options);
+ const feedback=el('p','note');feedback.setAttribute('role','alert');
+ function addRow(value=''){
+  const row=el('div','editable-component'),input=el('input');input.type='text';input.placeholder='Choose or type chemical…';input.setAttribute('list',dl);input.setAttribute('aria-label','Hazardous component');input.value=value;
+  const remove=el('button','secondary','Remove');remove.type='button';remove.setAttribute('aria-label','Remove component');remove.onclick=()=>{row.remove();if(!box.children.length)addRow();};row.append(input,remove);box.append(row);return input;
+ }
+ const current=list(s,f.id);(current.length?current:['']).forEach(addRow);
+ const add=el('button','secondary','＋ Add component');add.type='button';add.onclick=()=>addRow().focus();d.append(add,feedback);
+ actions(d,[['Cancel',()=>d.close(),'secondary'],['Apply',()=>{const selected=componentEntries([...box.querySelectorAll('input')].map(x=>x.value));if(selected.length>1&&selected.some(x=>knownChemical(x)==='None identified (reviewed)')){feedback.textContent='Remove “None identified (reviewed)” before recording other chemicals.';return;}setValue(k,s,f.id,selected);persist();d.close();render(k);} ]]);
+}
 function multiModal(k,s,f){
  const d=openModal(f.label,name(s)+' · '+f.tip),grid=el('div','option-grid'),selected=new Set(list(s,f.id));
  for(const opt of f.options){const l=el('label'),c=el('input');c.type='checkbox';c.value=opt;c.checked=selected.has(opt);c.onchange=()=>{if(c.checked&&opt==='None identified (reviewed)'){grid.querySelectorAll('input').forEach(x=>{if(x!==c)x.checked=false;});}else if(c.checked){grid.querySelectorAll('input').forEach(x=>{if(x.value==='None identified (reviewed)')x.checked=false;});}};l.append(c,el('span','',opt));grid.append(l);}d.append(grid);
@@ -462,12 +559,11 @@ function multiModal(k,s,f){
 }
 function addModal(k){
  const d=openModal('Add '+(k==='process'?'process':'utility')+' column',streamTip[k]);
- const l=el('label','','Stream type'),sel=el('select');groupOptions(sel,k);l.append(sel);d.append(l);
- const lc=el('label','','Custom stream name (if selected)'),c=el('input');c.placeholder='Enter custom service';lc.append(c);d.append(lc);
+ const l=el('label','','Stream name'),n=el('input');n.placeholder='Choose or type a stream name';n.setAttribute('list',ensureSuggestions('msws-stream-'+k,streamSuggestions(k)));l.append(n);d.append(l);
  const li=el('label','','Stream ID (optional)'),id=el('input');li.append(id);d.append(li);
+ const lr=el('label','','Revision # (optional)'),rev=el('input');rev.placeholder='Rev 01, Rev A…';rev.setAttribute('list',ensureSuggestions('msws-options-revision',revisions));lr.append(rev);d.append(lr);
  const feedback=el('p','note');feedback.setAttribute('role','alert');d.append(feedback);
- c.disabled=true;sel.onchange=()=>{c.disabled=sel.value!=='__custom__';if(c.disabled)c.value='';};
- actions(d,[['Cancel',()=>d.close(),'secondary'],['Add column',()=>{if(!sel.value||(sel.value==='__custom__'&&!c.value.trim())){feedback.textContent='Select a stream or enter a custom stream name.';return;}const s=fresh(sel.value,c.value.trim());s.v.streamId=id.value.trim();state[k].push(s);persist();d.close();render(k);jumpTo(k,s.id);announce('Added '+name(s)+' column.');}]]);
+ actions(d,[['Cancel',()=>d.close(),'secondary'],['Add column',()=>{if(!n.value.trim()){feedback.textContent='Select or type a stream name.';return;}const next=classifyStream(k,n.value),s=fresh(next.type,next.custom);s.v.streamId=id.value.trim();s.v.revision=rev.value.trim();state[k].push(s);persist();d.close();render(k);jumpTo(k,s.id);announce('Added '+name(s)+' column.');}]]);
 }
 function removeModal(k,s){
  const d=openModal('Remove stream column?',name(s)+' · All values in this column will be deleted from the worksheet. Export CSV before deleting if a record is required.');
@@ -486,7 +582,9 @@ function csvCell(value){let text=Array.isArray(value)?value.join('; '):String(va
 function exportCSV(k){
  const streams=state[k],rows=[['Parameter','Unit',...streams.map(name)],['Worksheet category','',...streams.map(()=>k==='process'?'Process':'Utility')]];
  for(const [id,label] of projectFields)rows.push([label,'',...streams.map(()=>state.project[id]||'')]);
- for(const section of sections){rows.push([section,'',...streams.map(()=> '')]);for(const f of fields.filter(f=>f.section===section&&inScope(k,f))){rows.push([f.label,f.unit||'',...streams.map(s=>f.type==='static'?(k==='process'?'Process':'Utility'):f.type==='computed'?ratingCheck(s).text:f.type==='stream'&&get(s,f.id)==='__custom__'?'Custom stream':get(s,f.id))]);}}
+ for(const section of displaySections){rows.push([section,'',...streams.map(()=> '')]);for(const f of fields.filter(f=>f.section===section&&inScope(k,f))){rows.push([f.label,f.unit||'',...streams.map(s=>f.type==='static'?(k==='process'?'Process':'Utility'):f.type==='computed'?ratingCheck(s).text:f.type==='stream'?streamName(s):['hydrocalc','hydroinput'].includes(f.type)?formatHydraulic(hydraulicValue(s,f.id)):get(s,f.id))]);}}
+ rows.push(['Stream type / classification','',...streams.map(s=>get(s,'type')==='__custom__'?'Custom stream':get(s,'type'))],['Custom stream name','',...streams.map(s=>get(s,'custom'))]);
+ rows.push(['Hydraulic calculation basis','',...streams.map(()=> 'ρV² = density × velocity² (no ½ factor); Fr = V / √(gD), actual ID; SI and US outputs are equivalent; g = 9.80665 m/s². Verify phase and flow basis; not an acceptance criterion.')]);
  rows.push(['Missing required data','',...streams.map(s=>validate(k,s).missing.join('; '))],['Data conflicts','',...streams.map(s=>validate(k,s).errors.join('; '))],['Engineering review prompts','',...streams.map(s=>validate(k,s).warnings.join('; '))],['Screening limitation','',...streams.map(()=> 'Preliminary documentation only; not code compliance, material recommendation, or authorized engineering approval.')]);
  const blob=new Blob(['\uFEFF'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=el('a');
  a.href=url;a.download='MSWS-'+(k==='process'?'Process':'Utility')+'-'+new Date().toISOString().slice(0,10)+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);announce('CSV downloaded for '+k+' streams.');
