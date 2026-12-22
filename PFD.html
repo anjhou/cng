@@ -1,0 +1,869 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Process Flow Diagram (PFD) | Houston Chemical &amp; Energy</title><meta name="theme-color" content="#0b1e39"><link rel="icon" href="/static/images/favicon.svg"><link rel="stylesheet" href="/static/css/global-styles.css?v=20261125p2"><script defer src="/static/js/global.js?v=20261201-header-sync"></script>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#0b1e39}
+#pfd{box-sizing:border-box;width:100%;max-width:1324px;margin:auto;padding:20px 16px 32px;font:14px/1.35 Arial,sans-serif;color:#0b1e39}
+#pfd *{box-sizing:border-box}#pfd button,#pfd input,#pfd select,#pfd textarea{font:inherit}#pfd button{cursor:pointer;border:1px solid #0b1e39;background:#0b1e39;color:white;border-radius:6px;padding:7px 10px;font-size:12px;font-weight:bold;white-space:nowrap}#pfd button:hover{background:#27577d}#pfd button.secondary{background:#fff;color:#0b1e39;border-color:#aabbd0}#pfd button.secondary:hover{background:#eaf1f8}#pfd button[aria-pressed=true]{background:#dceaf6;color:#0b1e39;border-color:#7298b7}#pfd button:disabled{opacity:.5;cursor:not-allowed}#pfd button.danger{background:#fff;color:#9c382b;border-color:#b99892}#pfd button:focus-visible,#pfd input:focus-visible,#pfd select:focus-visible,#pfd textarea:focus-visible{outline:2px solid #407ca7;outline-offset:1px}
+#pfd input,#pfd select,#pfd textarea{min-width:0;border:1px solid #9caec1;border-radius:5px;background:#fff;color:#17304b;padding:6px 7px;font-size:13px;width:100%}#pfd input[type=checkbox],#pfd input[type=radio]{width:auto;margin:0;accent-color:#173b5c}#pfd label{font-size:12px;font-weight:600;display:block}#pfd label>input:not([type=checkbox]):not([type=radio]),#pfd label>select,#pfd label>textarea{margin-top:3px}#pfd textarea{resize:vertical;min-height:58px}#pfd h1{font-size:27px;margin:0 0 6px;color:#0b1e39}#pfd h2{font-size:17px;margin:0 0 8px}#pfd h3{font-size:14px;margin:9px 0 6px}#pfd p{margin:5px 0 9px}#pfd .subtle{color:#52677b;font-size:12px}
+#pfd .pfd-intro,#pfd .pfd-workspace,#pfd .pfd-reference{background:white;border:1px solid #d6e0eb;border-radius:12px;padding:15px;margin-bottom:12px}
+#pfd .control-grid{display:grid;grid-template-columns:1.25fr 1.5fr 1fr .65fr 1fr;gap:9px;margin-top:13px;align-items:end}#pfd .tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}#pfd .tools .spacer{flex:1}#pfd .units{display:flex;gap:9px;align-items:center;border:1px solid #d6e0eb;border-radius:6px;padding:6px 9px;margin:0}#pfd .units label{display:flex;gap:4px;align-items:center;white-space:nowrap}#pfd .units legend{font-size:10px;color:#52677b;padding:0 3px}
+#pfd .workspace-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:9px}#pfd .workspace-top h2{margin:0}#pfd .workspace-controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}#pfd .workspace-controls label{display:flex;align-items:center;gap:5px}
+#pfd .viewport{position:relative;overflow:auto;height:min(840px,77vh);min-height:400px;border:1px solid #b7c7d7;border-radius:6px;background:#e7edf3;overscroll-behavior:contain;touch-action:pan-x pan-y;padding:8px}
+#pfd .sheet-wrap{position:relative;margin:0 auto;flex:none}
+#pfd .sheet{position:absolute;left:0;top:0;width:1600px;height:1120px;transform-origin:0 0;background:#fff;box-shadow:0 4px 15px #0b1e3920;border:2px solid #18384f;overflow:hidden}
+#pfd .sheet.grid-on{background-image:linear-gradient(#dbe5ee55 1px,transparent 1px),linear-gradient(90deg,#dbe5ee55 1px,transparent 1px);background-size:10px 10px}
+#pfd .sheet-border{position:absolute;inset:8px;border:1px solid #9caec1;pointer-events:none}
+#pfd .frame{position:absolute;display:flex;flex-direction:column;min-width:160px;min-height:82px;border:1px solid #9caec1;outline:0;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 1px 3px #0b1e3910}
+#pfd .frame[hidden]{display:none!important}#pfd .frame.selected{outline:2px solid #407ca7;outline-offset:-2px}#pfd .frame.colliding{outline:3px solid #ba5b40;outline-offset:-3px}
+#pfd .frame-bar{background:#0b1e39;color:white;display:flex;align-items:center;gap:6px;height:27px;flex:none;padding:3px 6px;font-size:13px;line-height:1;user-select:none;touch-action:none}
+#pfd .frame-bar strong{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}#pfd .edit-mode .frame:not(.locked) .frame-bar{cursor:grab}#pfd .frame-bar button{border:1px solid #8fa7bc;background:transparent;color:white;padding:3px 5px;font-size:11px;line-height:1;border-radius:3px;flex:none}
+#pfd .frame-bar button:hover{background:#496d89}#pfd .frame-body{min-height:0;flex:1;overflow:auto;padding:5px 7px;font-size:12px;scrollbar-width:thin}
+#pfd .frame-body h3{font-size:12px;margin:4px 0}
+#pfd .resize-handle{position:absolute;right:0;bottom:0;width:15px;height:15px;background:linear-gradient(135deg,transparent 45%,#7b9ab0 46%,#7b9ab0 55%,transparent 56%,transparent 66%,#7b9ab0 67%,#7b9ab0 76%,transparent 77%);cursor:nwse-resize;touch-action:none;display:none}
+#pfd .edit-mode .frame:not(.locked) .resize-handle{display:block}
+#pfd .mini-table,#pfd .data-table{border-spacing:0;border-collapse:separate;width:100%;font-size:12px}
+#pfd .mini-table th,#pfd .mini-table td,#pfd .data-table th,#pfd .data-table td{padding:4px 6px;text-align:left;border-bottom:1px solid #d6e0eb;border-right:1px solid #d6e0eb;vertical-align:top;overflow-wrap:anywhere}
+#pfd .mini-table th,#pfd .data-table th{background:#e2ebf4;color:#17395c;font-weight:700}#pfd .mini-table tbody tr:nth-child(even),#pfd .data-table tbody tr:nth-child(even){background:#f3f6fa}
+#pfd .mini-table thead th,#pfd .data-table thead th{position:sticky;top:0;z-index:2}#pfd .mini-table td:last-child,#pfd .mini-table th:last-child,#pfd .data-table td:last-child,#pfd .data-table th:last-child{border-right:0}
+#pfd .mini-table .missing,#pfd .data-table .missing{background:#fff7df;color:#91722d}#pfd .inline-link{background:transparent;border:0;padding:0;color:#0b4e81;text-decoration:underline;text-align:left;font-weight:600;white-space:normal}
+#pfd .inline-link:hover{background:transparent;color:#173b5c}#pfd .frame-body .mini-action{padding:3px 5px;margin-bottom:5px;font-size:11px}
+#pfd .diagram{height:100%;width:100%;padding:0;overflow:hidden;display:flex;align-items:center;justify-content:center}#pfd .diagram svg{width:100%;height:100%;display:block}
+#pfd .pfd-svg text{font-family:Arial,sans-serif;fill:#0b1e39}#pfd .pfd-svg .clickable{cursor:pointer;outline:none}#pfd .pfd-svg .clickable:hover .equipment-shape,#pfd .pfd-svg .clickable:focus .equipment-shape{stroke:#075bb6;stroke-width:3}#pfd .pfd-svg .clickable:hover .stream-line,#pfd .pfd-svg .clickable:focus .stream-line{stroke-width:4}
+#pfd .title-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;font-size:11px}#pfd .title-grid>div{border:1px solid #d6e0eb;padding:5px}#pfd .title-grid .wide{grid-column:1/-1}#pfd .title-grid small{display:block;color:#52677b;font-size:9px}#pfd .title-grid strong{display:block;font-size:12px;overflow-wrap:anywhere}#pfd .company-title{font-size:17px;color:#0b1e39;font-weight:700}
+#pfd .statusbar{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:9px 2px 0;font-size:11px;color:#52677b}#pfd .statusbar b{color:#17395c}#pfd .pill{display:inline-block;padding:3px 6px;border-radius:4px;background:#eef3f8;border:1px solid #d6e0eb;color:#294d69}#pfd .pill.warn{background:#fff7e7;border-color:#ddc28b;color:#835316}#pfd .pill.error{background:#fff1ef;border-color:#d9a5a0;color:#962d28}#pfd .pill.good{background:#edf7ef;border-color:#9cbea7;color:#285d42}
+#pfd dialog{width:min(1000px,95vw);max-width:95vw;max-height:91dvh;overflow:auto;border:1px solid #b4c7d8;border-radius:12px;background:#fff;color:#0b1e39;padding:0;box-shadow:0 18px 60px #0005}#pfd dialog::backdrop{background:#0b1e3999}
+#pfd .dialog-top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;background:#fff;border-bottom:1px solid #d6e0eb;z-index:10;padding:12px 15px}#pfd .dialog-top h2{margin:0;font-size:18px}#pfd .dialog-body{padding:14px 15px}#pfd .dialog-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;position:sticky;bottom:0;border-top:1px solid #d6e0eb;background:#fff;padding:10px 15px;z-index:8}
+#pfd .form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#pfd .form-grid .full{grid-column:1/-1}#pfd .form-grid .half{grid-column:span 2}#pfd .section-title{grid-column:1/-1;background:#eaf0f6;border-radius:4px;padding:6px;margin-top:5px;font-weight:bold;color:#17395c}#pfd .dialog-body .row-tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}#pfd .check-row{display:flex;align-items:center;gap:5px;padding:5px 0}
+#pfd .table-scroll{overflow:auto;max-height:55vh;border:1px solid #d6e0eb;border-radius:5px}#pfd .data-table{width:max-content;min-width:100%;border-spacing:0}#pfd .data-table td{min-width:138px;max-width:205px}#pfd .data-table th.sticky,#pfd .data-table td.sticky{position:sticky;left:0;z-index:3;min-width:200px;width:200px;background:#e8eff6}#pfd .data-table thead th.sticky{z-index:4}#pfd .data-table input,#pfd .data-table select{font-size:12px;padding:5px;min-width:100px}
+#pfd .frame-list{display:grid;grid-template-columns:1fr 1fr;gap:7px}#pfd .frame-list .frame-row{display:flex;gap:7px;align-items:center;border:1px solid #d6e0eb;border-radius:6px;padding:7px}#pfd .frame-row span{flex:1;font-size:12px;font-weight:bold}#pfd .frame-row label{display:flex;gap:4px;align-items:center;white-space:nowrap}
+#pfd .stack .sheet-wrap,#pfd .stack .sheet{width:100%!important;height:auto!important;transform:none!important;position:relative!important;box-shadow:none;border:0}#pfd .stack .sheet{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:none;overflow:visible}#pfd .stack .sheet-border{display:none}#pfd .stack .frame{position:relative!important;left:auto!important;top:auto!important;width:100%!important;height:240px!important;min-width:0}#pfd .stack .frame[data-id=F03]{grid-column:1/-1;height:360px!important}#pfd .stack .frame[data-id=F05]{grid-column:1/-1;height:260px!important}#pfd .stack .resize-handle{display:none!important}#pfd .stack .viewport{height:auto;max-height:none;overflow:visible;min-height:0}
+#pfd .reference-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#pfd .reference-grid>div{border:1px solid #d6e0eb;border-radius:6px;padding:9px}#pfd .note-list{padding-left:20px;margin:4px 0}#pfd .note-list li{margin:4px 0}#pfd .legend-list{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:11px}#pfd .legend-list>div{display:flex;align-items:center;gap:5px}#pfd .legend-list svg{flex:none}
+#pfd .print-only{display:none}#pfd .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:1000px){#pfd .control-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#pfd .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){#pfd{padding:9px 7px 20px}#pfd .pfd-intro,#pfd .pfd-workspace,#pfd .pfd-reference{padding:10px}#pfd h1{font-size:23px}#pfd .control-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#pfd .control-grid>label:first-child{grid-column:1/-1}#pfd .viewport{height:68vh;min-height:350px}#pfd .stack .sheet{grid-template-columns:1fr}#pfd .stack .frame[data-id=F03]{height:250px!important}#pfd .stack .frame[data-id=F05]{height:280px!important}#pfd .frame-list,#pfd .reference-grid{grid-template-columns:1fr}#pfd .form-grid{grid-template-columns:1fr}#pfd .form-grid .half{grid-column:1/-1}#pfd .tools button{padding:7px 8px}}
+@page{size:A3 landscape;margin:5mm}
+@media print{body{background:white!important}body>*:not(#main){display:none!important}#main{display:block!important;margin:0!important;padding:0!important;width:100%!important;max-width:none!important}#pfd{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}#pfd>*:not(.print-only){display:none!important}#pfd .print-only{display:block!important;break-inside:avoid;width:100%;height:auto}#pfd .print-only svg{display:block;width:100%;height:auto;max-width:100%;max-height:282mm}#pfd .print-only *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head>
+<body class="hce-page"><a class="hce-skip" href="#main">Skip to content</a><div id="header"><header class="site-header hce-header"><div class="hce-top"><a class="hce-brand" href="/index.html"><img alt="" height="48" src="/static/images/logo.svg" width="48"/><span>Houston Chemical &amp; Energy<small>ENGINEERING · INTELLIGENCE · TECHNOLOGY</small></span></a><a class="hce-contact" href="/contact.html">Discuss your project ↗</a></div><style id="hce-mobile-navigation-style">
+.hce-header > .hce-mobile-toggle {display:none!important;}
+@media (max-width: 768px) {
+.hce-header > .hce-mobile-toggle {display:block!important; width:100%; box-sizing:border-box; background:#0b1e39; color:#fff; margin:0;}
+.hce-header > .hce-mobile-toggle > summary {display:flex!important; align-items:center; gap:12px; padding:12px 16px; min-height:44px; box-sizing:border-box; cursor:pointer; list-style:none; font-weight:600; color:#fff;}
+.hce-mobile-toggle > summary::-webkit-details-marker {display:none;}
+.hce-mobile-toggle > summary::after {content:'▾'; margin-left:auto;}
+.hce-mobile-toggle[open] > summary::after {content:'▴';}
+.hce-mobile-toggle > summary:focus-visible {outline:2px solid #90caf9; outline-offset:-3px;}
+.hce-header > .hce-mobile-toggle:not([open]) + nav.hce-nav {display:none!important;}
+.hce-header > .hce-mobile-toggle[open] + nav.hce-nav {display:flex!important; flex-direction:column!important; flex-wrap:nowrap!important; align-items:stretch!important; width:100%; max-width:100%; box-sizing:border-box; overflow:visible!important;}
+.hce-header > nav.hce-nav > * {width:100%; box-sizing:border-box;}
+.hce-header > nav.hce-nav > details.hce-menu > summary {min-height:44px; box-sizing:border-box;}
+.hce-header > nav.hce-nav > details.hce-menu:not([open]) > .hce-mega {display:none!important;}
+.hce-header > nav.hce-nav > details.hce-menu[open] > .hce-mega {display:grid!important; grid-template-columns:minmax(0,1fr)!important; position:static!important; width:100%!important; min-width:0!important; max-width:100%!important; transform:none!important; box-sizing:border-box;}
+.hce-header > nav.hce-nav .hce-mega a {white-space:normal!important; overflow-wrap:anywhere;}
+.hce-header > nav.hce-nav > a:first-child {font-size:0;}
+.hce-header > nav.hce-nav > a:first-child::after {content:'Home page'; font-size:1rem;}
+}
+</style><details class="hce-mobile-toggle"><summary aria-controls="hce-main-navigation"><span aria-hidden="true">☰</span><span>Home</span></summary></details><nav aria-label="Main navigation" class="hce-nav" id="hce-main-navigation"><a href="/index.html">Home</a><details class="hce-menu"><summary>Consulting</summary><div class="hce-mega"><a class="hce-overview" href="/consulting.html">Explore consulting →</a><div><strong>Deliverables</strong><a href="/Flowsheet.html">Flowsheet</a><a href="/cngpfd.html">Process flow diagram tools</a><a href="/pfd-template.html">Process flow diagram viewer</a><a href="/System-design.html">System Design</a></div><div><strong>Project development</strong><a href="/FEED.html">FEED</a><a href="/Project-Control.html">Project Control</a><a href="/Study.html">Study</a><a href="/training.html">Training</a></div><div><strong>Project Resources</strong><a href="/Vendors.html">Fabricators &amp; vendors</a><a href="/licensor.html">License</a><a href="/technology.html">Technology</a><a href="/vendor.html">Vendor</a></div></div></details><details class="hce-menu"><summary>Industries</summary><div class="hce-mega"><a class="hce-overview" href="/industries.html">Explore industries →</a><div><strong>Chemicals</strong><a href="/aromatics.html">Aromatics(C6-C8)</a><a href="/Chemicals.html">Chemicals</a><a href="/chem.html">Chemicals</a><a href="/ener.html">Energy</a></div><div><strong>Energy</strong><a href="/Coal.html">Coal</a><a href="/Midstream.html">H2-LNG-to-C5</a><a href="/Upstream.html">Oil&amp;Gas</a><a href="/Downstream.html">Refined Products</a><a href="/Renewal.html">Renewable energy</a><a href="/us-energy.html">USA Energy</a></div></div></details><details class="hce-menu"><summary>Intelligence</summary><div class="hce-mega"><a class="hce-overview" href="/intelligence.html">Explore intelligence →</a><div><strong>Market data</strong><a href="/economics.html">Economics</a><a href="/eia-demand.html">EIA-demand</a><a href="/eia-prices.html">EIA-prices</a><a href="/eia-supply.html">EIA-supply</a><a href="/market.html">Market</a><a href="/prices.html">Prices</a><a href="/project-risk.html">Project</a></div><div><strong>Products &amp; specifications</strong><a href="/Fuel-quality.html">Fuel Quality</a><a href="/fuel.html">Fuels</a><a href="/quality.html">Quality</a><a href="/quality-map.html">Quality Map</a><a href="/spec.html">Specifications</a><a href="/Transportation.html">Transportation</a></div></div></details><details class="hce-menu"><summary>Engineering tools</summary><div class="hce-mega"><a class="hce-overview" href="/engineering-tools.html">Explore engineering tools →</a><div><strong>Calculations</strong><a href="/Crude-Tower.html">Crude Distillation Tower</a><a href="/gasoline-blender.html">Gasoline Blender</a><a href="/property.html">Property</a><a href="/diesel-blend-optimizer.html">ULSD Blender</a><a href="/conversion.html">Unit Conversion</a><a href="/sep-liq-vap.html">Vapor-Liquid Analysis</a></div><div><strong>Equipment Sizing</strong><a href="/pump-cent.html">Centrifugal Pump Sizing</a><a href="/relief-size.html">Fire Relief Sizing</a><a href="/hex.html">HEX-HTR-CLR</a><a href="/orifice-liq.html">Orifice Plate</a><a href="/pipe.html">Pipe Size</a><a href="/pump-size.html">Pump Sizing</a><a href="/pump-rpt.html">Reciprocating Pump Sizing</a><a href="/rotating.html">Rotating Equipment</a><a href="/sep-size.html">Separator Sizing</a><a href="/relief.html">Size Relief Valve</a><a href="/valve-nkv.html">Valve Cv</a></div><div><strong>Solver</strong><a href="/annular-flow.html">Annular Flow</a><a href="/column.html">Column Hydraulic</a><a href="/Comgas.html">Compressible Flow</a><a href="/pipe-flow.html">Flow Hydraulics</a><a href="/hem-tpflow.html">Flow Model</a><a href="/froude-gravity.html">Vortex Gravity Flow</a></div></div></details><details class="hce-menu"><summary>Plants</summary><div class="hce-mega"><a class="hce-overview" href="/databases.html">Explore databases →</a><div><strong>Industrial resources</strong><a href="/gbl-nh3.html">Ammonia plants</a><a href="/gbl-aro.html">Aromatics plants</a><a href="/top-company.html">Company directory</a><a href="/gbl-crack.html">Ethylene crackers</a><a href="/gbl-ref.html">Global refineries</a><a href="/gbl-lng.html">LNG facilities</a></div><div><strong>Plant models</strong><a href="/acetic-acid.html">Acetic Acid (AA)</a><a href="/amine.html">Amine Sweetening (ASW).</a><a href="/river-water-treatment.html">Demineralized Water (DMW)</a><a href="/desalination-plant.html">Desalination Plant (DSAL)</a><a href="/ethane-cracker.html">Ethane-Cracker (EC)</a><a href="/ethylene-glycol.html">Ethylene Glycol (EG)</a><a href="/ethylene-oxide.html">Ethylene Oxide (EO)</a><a href="/gtg-lng-power.html">Gas turbine Power - LNG Plant</a><a href="/glycol-dehydrator.html">Glycol-dehyd.</a><a href="/lldpe-plant.html">LLDPE</a><a href="/lng-plant.html">LNG</a><a href="/mru.html">Mercury Removal (MRU)</a><a href="/molecular-sieve-beds.html">Molecular-Sieve-Dehy</a><a href="/cryogenic-air-separation.html">N2O2</a><a href="/ngl-fractionation.html">NGL-Frac</a><a href="/pet-polyester.html">PET Resin –Polyester Fiber</a><a href="/pp-plant.html">Polypropylene (PP)</a><a href="/pta-plant.html">Purified Terephthalic Acid (PTA)</a><a href="/refinery-plant.html">Refinery (REF)</a></div><div><strong>Renewal</strong><a href="/tools.html">CCUS Tools</a><a href="/tools.html">Decarbonization Tools</a><a href="/tools.html">Emissions Reduction Tools</a><a href="/tools.html">Energy Efficiency Tools</a><a href="/tools.html">Hydrogen Tools</a><a href="/tools.html">Project Prioritization</a><a href="/tools.html">Simple CO₂ Emissions Calculator</a></div></div></details><details class="hce-menu"><summary>Training</summary><div class="hce-mega"><div><strong>Exam Practice</strong><a href="/Quiz.html">EIT/PE quizzes</a><a href="/quiz.html">Quiz</a><a href="/test.html">Test</a><a href="/training1.html">Training &amp; getting started</a></div><div><strong>Skills</strong><a href="/Modeling.html">Modeling</a><a href="/Estimating.html">Estimating</a><a href="/AutoCAD.html">AutoCAD</a><a href="/Hydraulics.html">Hydraulics</a><a href="/HEX%20Network.html">HEX Network</a><a href="/Flare.html">Flare</a><a href="/API.html">API</a><a href="/unit.html">Unit</a></div><div><strong>Functions</strong><a href="/PHA.html">PHA</a><a href="/Sizing.html">Sizing</a><a href="/PFD.html">PFD</a><a href="/PID.html">PID</a><a href="/MSWS.html">MSWS</a><a href="/Study.html">Study</a><a href="/basis.html">Basis</a><a href="/Documents.html">Documents</a></div></div></details><details class="hce-menu"><summary>Contact Us</summary><div class="hce-mega"><div><strong>About &amp; contact</strong><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/product">Products</a><a href="/search.html">Search</a><a href="/subs.html">Subscriptions</a></div></div></details><a class="hce-subscribe" href="/subs.html">Subscribe</a></nav></header></div><main id="main"><div id="pfd">
+<section class="pfd-intro">
+<h1>Process Flow Diagram (PFD)</h1>
+<p class="subtle">Interactive engineering drawing · equipment, stream data, heat &amp; material balance and document control.</p>
+<div class="control-grid">
+<label>Project<select id="project-select"></select></label>
+<label>Process unit<select id="unit-select"></select></label>
+<label>PFD drawing number<input id="drawing-number" placeholder="Drawing number"></label>
+<label>Revision<input id="revision" list="revision-options" placeholder="Rev A"></label>
+<label>Operating case<select id="case-select"></select></label>
+</div>
+<div class="tools">
+<fieldset class="units"><legend>Engineering units</legend><label><input type="radio" name="unit-system" value="SI"> SI</label><label><input type="radio" name="unit-system" value="US"> US Customary</label><label><input type="radio" name="unit-system" value="Field"> Field</label></fieldset>
+<button id="project-details" class="secondary">Project &amp; drawing details</button><button id="new-project" class="secondary">＋ Project</button><button id="new-case" class="secondary">＋ Case</button><span class="spacer"></span>
+<button id="mode" aria-pressed="false">Edit mode</button><button id="save">Save</button><button id="download-json" class="secondary">Save JSON</button><button id="load-json" class="secondary">Load JSON</button><button id="export-svg" class="secondary">Export SVG</button><button id="export-pdf" class="secondary">Export PDF</button><button id="print" class="secondary">Print</button>
+<input id="json-file" type="file" accept=".json,application/json" hidden style="display:none">
+<datalist id="revision-options"></datalist>
+</div>
+<p class="subtle" id="basis-note">Templates are conceptual, not approved refinery drawings. Blank conditions must be entered from verified engineering data. Standard gas volume reference: 0 °C and 101.325 kPa(a), for all display systems.</p>
+</section>
+<section class="pfd-workspace" id="workspace">
+<div class="workspace-top"><h2 id="sheet-title">Engineering sheet</h2><div class="workspace-controls">
+<button id="zoom-out" class="secondary" aria-label="Zoom out">−</button><span id="zoom-label" class="pill">100%</span><button id="zoom-in" class="secondary" aria-label="Zoom in">＋</button><button id="fit" class="secondary">Fit to screen</button><button id="stack" class="secondary" aria-pressed="false">Stacked view</button><button id="frames" class="secondary">Frames</button><button id="reset-layout" class="secondary">Reset arrangement</button><label><input type="checkbox" id="snap" checked>Snap</label><label><input type="checkbox" id="avoid" checked>Avoid overlap</label><label><input type="checkbox" id="conditions" checked>Conditions</label>
+</div></div>
+<div class="viewport" id="viewport" tabindex="0" aria-label="Pan and zoom the engineering drawing"><div class="sheet-wrap" id="sheet-wrap"><div class="sheet" id="sheet"><div class="sheet-border"></div></div></div></div>
+<div class="statusbar" id="statusbar"></div><p class="subtle" id="layout-message" aria-live="polite">In Edit mode, drag or resize unlocked frames. Export uses the fixed engineering-sheet arrangement.</p>
+</section>
+<section class="pfd-reference"><h2>Drawing information and validation</h2><div class="reference-grid">
+<div><strong>Process flow diagram</strong><p class="subtle">Select a diamond or equipment symbol to inspect or edit the linked record. Use the stream editor to change endpoints, labels, waypoints and conditions.</p></div>
+<div><strong>Heat &amp; material balance</strong><p class="subtle">Expand F05 for the full table, composition, CSV/Excel import and balance checks. Enter verified boundary flows and net heat/work; missing data is never treated as zero.</p></div>
+<div><strong>Controlled engineering sheet</strong><p class="subtle">Save retains the current project, drawing cases and layout locally. SVG/PDF/print use the fixed landscape sheet. Review records are documentation, not verified electronic signatures.</p></div>
+</div></section>
+<dialog id="editor" aria-labelledby="editor-title"><div class="dialog-top"><h2 id="editor-title"></h2><button id="editor-close" class="secondary" aria-label="Close dialog">✕</button></div><div id="editor-body" class="dialog-body"></div><div id="editor-actions" class="dialog-actions"></div></dialog>
+<div id="print-sheet" class="print-only"></div><div class="sr-only" role="status" aria-live="polite" id="announcer"></div>
+</div></main>
+<footer class="hce-footer"><div class="hce-footer-grid"><div><strong>Houston Chemical &amp; Energy</strong><p>Engineering, industrial intelligence and digital technology.</p><p>Houston, Texas, USA</p></div><div><strong>Solutions</strong><a href="/consulting.html">Consulting</a><a href="/industries.html">Industries</a><a href="/engineering-tools.html">Engineering tools</a></div><div><strong>Resources</strong><a href="/intelligence.html">Market intelligence</a><a href="/databases.html">Global databases</a><a href="/subs.html">Subscriptions</a></div><div><strong>Company</strong><a href="/about.html">About us</a><a href="/contact.html">Contact</a><a href="/disclaimer.html">Engineering disclaimer</a></div></div><div class="hce-footer-bottom">© 2026 Houston Chemical &amp; Energy. All rights reserved.</div></footer>
+<script>
+'use strict';
+(()=>{
+const $=(q,p=document)=>p.querySelector(q),$$=(q,p=document)=>Array.from(p.querySelectorAll(q));
+const E=(tag,cls='',text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+const clone=x=>JSON.parse(JSON.stringify(x));
+const num=x=>x!==''&&x!==null&&x!==undefined&&Number.isFinite(Number(x))?Number(x):null;
+const fmt=x=>typeof x==='number'&&Number.isFinite(x)?String(Number(x.toPrecision(7))):x===null||x===undefined?'':String(x);
+const W=1600,H=1120,DW=1200,DH=310;
+const FRAME_DEF=[
+ ['F01','Major equipment information',20,20,960,160],['F02','Relief & safety equipment',990,20,590,160],
+ ['F03','Process flow diagram',20,190,1560,400],['F04','Rotating equipment information',20,600,1560,118],
+ ['F05','Heat & material balance',20,728,970,230],['F06','Review & approval tracking',20,968,355,132],
+ ['F07','PFD title block',810,968,770,132],['F08','General & process notes',1000,838,580,120],
+ ['F09','Legend & symbols',1000,728,580,100],['F10','Revision history',385,968,415,132]
+];
+const defaultFrames=()=>FRAME_DEF.map(([id,title,x,y,w,h])=>({id,title,x,y,w,h,visible:true,locked:false,z:1}));
+const UNIT_DEFS=[['cdu','Crude distillation (CDU)'],['hdt','Hydrotreating (HDT)'],['amine','Amine treating'],['cw','Cooling water system'],['blank','Blank / custom process unit']];
+const unitName=k=>UNIT_DEFS.find(x=>x[0]===k)?.[1]||'Custom process unit';
+const REVISIONS=[...Array.from({length:10},(_,i)=>String(i)),...Array.from({length:26},(_,i)=>String.fromCharCode(65+i)),...Array.from({length:10},(_,i)=>'Rev '+String(i).padStart(2,'0'))];
+$('#revision-options').append(...REVISIONS.map(x=>new Option(x,x)));
+const types=['Vessel','Horizontal vessel','Tower','Heat exchanger','Reactor','Heater','Pump','Compressor','Blower','Turbine','Cooling tower','Air cooler','Mixer','Other'];
+const ROT=new Set(['Pump','Compressor','Blower','Turbine']);
+const cases=['Normal','Maximum','Minimum','Turndown'];
+const initialMeta={client:'',plant:'',name:'New engineering project',owner:'',classification:'Working document'};
+const field=(key,label,dim='',kind='text',options=[])=>({key,label,dim,kind,options});
+const U=(key,label,dim)=>field(key,label,dim,'number');
+const T=(key,label,kind='text',options=[])=>field(key,label,'',kind,options);
+const dims={
+ temp:[['°C',1,0],['°F',1.8,32],['°F',1.8,32]],dt:[['K',1,0],['°F difference',1.8,0],['°F difference',1.8,0]],
+ pg:[['kPa(g)',1,0],['psig',1/6.894757293168,0],['psig',1/6.894757293168,0]],
+ pa:[['kPa(a)',1,0],['psia',1/6.894757293168,0],['psia',1/6.894757293168,0]],
+ dp:[['kPa',1,0],['psi',1/6.894757293168,0],['psi',1/6.894757293168,0]],
+ mass:[['kg/h',1,0],['lb/h',2.20462262185,0],['lb/h',2.20462262185,0]],molar:[['kmol/h',1,0],['lbmol/h',2.20462262185,0],['lbmol/h',2.20462262185,0]],
+ liquid:[['m³/h',1,0],['US gpm',1000/3.785411784/60,0],['bbl/day',24/.158987294928,0]],
+ gas:[['Nm³/h @0°C, 1 atm(a)',1,0],['scfh @same ref.',35.3146667215,0],['MMSCFD @same ref.',35.3146667215*24/1e6,0]],
+ density:[['kg/m³',1,0],['lb/ft³',.0624279605761,0],['lb/ft³',.0624279605761,0]],
+ dyn:[['mPa·s',1,0],['cP',1,0],['cP',1,0]],kin:[['mm²/s',1,0],['cSt',1,0],['cSt',1,0]],surface:[['mN/m',1,0],['dyn/cm',1,0],['dyn/cm',1,0]],
+ heatcap:[['kJ/(kg·K)',1,0],['Btu/(lb·°F)',.238845896627,0],['Btu/(lb·°F)',.238845896627,0]],
+ h:[['kJ/kg',1,0],['Btu/lb',.429922613929,0],['Btu/lb',.429922613929,0]],
+ conductivity:[['W/(m·K)',1,0],['Btu/(h·ft·°F)',.577789318,0],['Btu/(h·ft·°F)',.577789318,0]],
+ diffusivity:[['m²/s',1,0],['ft²/s',10.7639104167,0],['ft²/s',10.7639104167,0]],
+ heat:[['kW',1,0],['MMBtu/h',.003412141633,0],['MMBtu/h',.003412141633,0]],
+ power:[['kW',1,0],['hp',1.3410220896,0],['hp',1.3410220896,0]],
+ length:[['m',1,0],['ft',3.280839895,0],['ft',3.280839895,0]],mm:[['mm',1,0],['in',1/25.4,0],['in',1/25.4,0]],
+ area:[['m²',1,0],['ft²',10.7639104167,0],['ft²',10.7639104167,0]],smallarea:[['mm²',1,0],['in²',1/645.16,0],['in²',1/645.16,0]],
+ mw:[['kg/kmol',1,0],['lb/lbmol',1,0],['lb/lbmol',1,0]],frac:[['fraction (0–1)',1,0],['fraction (0–1)',1,0],['fraction (0–1)',1,0]],
+ pct:[['%',1,0],['%',1,0],['%',1,0]],rpm:[['rpm',1,0],['rpm',1,0],['rpm',1,0]],
+ ratio:[['—',1,0],['—',1,0],['—',1,0]],electric:[['S/m',1,0],['S/m',1,0],['S/m',1,0]]
+};
+const presetIndex=u=>['SI','US','Field'].indexOf(u)<0?0:['SI','US','Field'].indexOf(u);
+const unitSpec=(dim,u)=>dims[dim]?.[presetIndex(u)]||['',1,0];
+const unitLabel=(dim,u)=>unitSpec(dim,u)[0];
+function toDisplay(v,d,u){const n=num(v);if(n===null)return '';const [,a,b]=unitSpec(d,u);return n*a+b;}
+function fromDisplay(v,d,u){const n=num(v);if(n===null)return null;const [,a,b]=unitSpec(d,u);return (n-b)/a;}
+const STREAM_STATIC=[T('number','Stream number'),T('name','Stream description'),T('from','Source equipment / connector'),T('to','Destination equipment / connector'),T('service','Fluid service'),T('kind','Stream category','select',['Process','Utility','Recycle','Signal']),T('include','Include in unit balance','check')];
+const groups=[
+ ['Process conditions',[T('phase','Fluid phase','select',['Liquid','Gas/vapor','Two-phase','Solid/slurry','Other']),U('temperature','Temperature','temp'),U('pressure','Pressure (gauge)','pg'),U('mass','Mass flow rate','mass'),U('molar','Molar flow rate','molar'),U('actual','Actual volumetric flow','liquid'),U('standard','Standard gas volume flow','gas'),U('vaporFrac','Vapor fraction','frac'),U('liquidFrac','Liquid fraction','frac')]],
+ ['Transport properties',[U('density','Density','density'),U('dyn','Dynamic viscosity','dyn'),U('kin','Kinematic viscosity','kin'),U('surface','Surface tension','surface'),U('conductivity','Thermal conductivity','conductivity'),U('diffusivity','Diffusivity','diffusivity')]],
+ ['Thermodynamic properties',[U('enthalpy','Specific enthalpy','h'),U('entropy','Specific entropy','heatcap'),U('cp','Specific heat Cp','heatcap'),U('cv','Specific heat Cv','heatcap'),U('ratio','Cp/Cv ratio','ratio'),U('mw','Molecular weight','mw'),U('z','Compressibility factor','ratio'),U('vaporPressure','Vapor pressure (absolute)','pa'),U('heatVap','Heat of vaporization','h')]],
+ ['Chemical and electrical properties',[U('ph','pH','ratio'),U('dielectric','Dielectric constant','ratio'),U('electric','Electrical conductivity','electric'),T('water','Water content / basis'),T('acid','Acid gas content / basis'),T('chem','Chemical composition / basis','area'),T('other','Other properties / basis','area')]]
+];
+const props=groups.flatMap(g=>g[1]), essential=['phase','temperature','pressure','mass','molar','actual','standard','vaporFrac','density','enthalpy'];
+const equipCommon=[T('tag','Equipment tag'),T('name','Equipment name'),T('type','Equipment category','select',types),T('service','Service'),T('quantity','Installed / operating quantity'),U('opT','Operating temperature','temp'),U('opP','Operating pressure (gauge)','pg'),U('designTMin','Minimum design temperature','temp'),U('designTMax','Maximum design temperature','temp'),U('designPMin','Minimum design pressure (gauge)','pg'),U('designPMax','Maximum design pressure (gauge)','pg'),T('capacity','Capacity / basis'),T('material','Material of construction'),T('code','Design code'),T('dimensions','Dimensions / basis'),U('duty','Heat duty (signed, documented basis)','heat'),T('remarks','Remarks','area')];
+const hxFields=[T('shell','Shell-side service'),T('tube','Tube-side service'),U('shellIn','Shell inlet T','temp'),U('shellOut','Shell outlet T','temp'),U('tubeIn','Tube inlet T','temp'),U('tubeOut','Tube outlet T','temp'),U('shellOP','Shell operating P (g)','pg'),U('shellDP','Shell design P (g)','pg'),U('tubeOP','Tube operating P (g)','pg'),U('tubeDP','Tube design P (g)','pg'),U('area','Heat transfer area','area'),U('shellDrop','Shell ΔP','dp'),U('tubeDrop','Tube ΔP','dp'),U('approach','Design approach temperature','dt')];
+const vesselFields=[U('diameter','Internal diameter','length'),U('tt','Tangent-to-tangent length / height','length'),T('trays','Number of trays / packing description'),U('packing','Packing height','length'),U('level','Operating liquid level','pct'),U('ca','Corrosion allowance','mm')];
+const pumpFields=[U('opFlow','Operating liquid flow','liquid'),U('designFlow','Design liquid flow','liquid'),U('head','Differential head','length'),U('suction','Suction pressure (g)','pg'),U('discharge','Discharge pressure (g)','pg'),U('deltaP','Differential pressure','dp'),U('rho','Fluid density','density'),U('viscosity','Fluid viscosity','dyn'),U('hydPower','Hydraulic power','power'),U('brake','Brake power','power'),U('motor','Motor rated power','power'),U('eff','Pump efficiency','pct'),U('npsha','NPSHa','length'),U('npshr','NPSHr','length'),U('speed','Operating speed','rpm'),T('standby','Operating / standby quantity')];
+const compressorFields=[U('suction','Inlet pressure (g)','pg'),U('inletT','Inlet temperature','temp'),U('discharge','Discharge pressure (g)','pg'),U('outletT','Discharge temperature','temp'),U('gasFlow','Standard gas flow','gas'),U('massFlow','Gas mass flow','mass'),U('mw','Molecular weight','mw'),U('z','Compressibility factor','ratio'),U('cpcv','Cp/Cv','ratio'),U('compression','Compression ratio (absolute P)','ratio'),U('head','Polytropic / isentropic head','h'),T('headBasis','Head / efficiency basis'),U('eff','Efficiency','pct'),U('brake','Shaft power','power'),U('motor','Driver rating','power'),U('speed','Operating speed','rpm')];
+const turbineFields=[U('suction','Inlet pressure (g)','pg'),U('inletT','Inlet temperature','temp'),U('discharge','Outlet pressure (g)','pg'),U('outletT','Outlet temperature','temp'),U('massFlow','Mass flow','mass'),U('head','Specific expansion work','h'),U('eff','Efficiency','pct'),U('brake','Shaft output','power'),U('motor','Generator / driver rating','power'),U('speed','Operating speed','rpm'),T('headBasis','Expansion / performance basis')];
+const equipmentSpecific=t=>t==='Heat exchanger'||t==='Air cooler'?hxFields:['Tower','Vessel','Horizontal vessel','Reactor'].includes(t)?vesselFields:t==='Pump'?pumpFields:['Compressor','Blower'].includes(t)?compressorFields:t==='Turbine'?turbineFields:[];
+const reliefFields=[T('tag','PSV tag'),T('protected','Protected equipment tag'),T('service','Relief valve service'),T('scenario','Relief scenario'),U('set','Set pressure (g)','pg'),U('over','Accumulation / allowable overpressure','pct'),U('relP','Relieving pressure (g)','pg'),U('relT','Relieving temperature','temp'),U('rate','Required relieving mass rate','mass'),T('phase','Fluid phase'),U('mw','Molecular weight','mw'),U('z','Compressibility factor','ratio'),U('orifice','Required effective orifice area','smallarea'),T('designation','Selected orifice designation'),U('back','Backpressure (g)','pg'),T('dest','Discharge destination'),T('ref','Relief study reference'),T('remarks','Remarks','area')];
+const metaFields=[T('unitNumber','Unit number'),T('title','PFD title'),T('number','Drawing number'),T('revision','Drawing revision'),T('status','Drawing status','select',['Draft','IFR','IFA','IFC','As-built']),T('phase','Study phase','select',['Concept','Pre-FEED','FEED','Detailed Engineering','As-built']),T('capacity','Design capacity / basis'),T('prepared','Prepared by'),T('checked','Checked by'),T('approved','Approved by'),T('issue','Issue date','date'),T('revisionDate','Revision date','date'),T('sheet','Sheet number'),T('totalSheets','Total sheets'),T('size','Drawing size'),T('scale','Scale'),T('class','Document classification')];
+const reviewFields=[T('revision','Revision'),T('description','Description / change'),T('prepared','Prepared by full name'),T('reviewed','Reviewed by full name'),T('approved','Approved by full name'),T('date','Review / issue date','date'),T('approvalDate','Approval date','date'),T('status','Approval status','select',['Draft','Pending review','Reviewed','Approved (recorded)','Rejected','Superseded']),T('previous','Previous revision reference'),T('comments','Reviewer comments','area')];
+const noteCategories=['General','Process','Engineering','Safety'];
+const defaultNotes=()=>[{id:uid(),category:'General',text:'Conceptual reference schematic; not a process design deliverable.'},{id:uid(),category:'Engineering',text:'Pressure labels are gauge unless explicitly marked absolute. Standard gas volume at 0 °C and 101.325 kPa(a). Verify all property and operating-case bases.'},{id:uid(),category:'Safety',text:'Confirm PFD, relief-device details and design basis against approved engineering documentation.'}];
+const eq=(tag,name,type,x,y)=>({id:tag,tag,name,type,x,y,service:'',quantity:'',data:{}});
+const boundary=(id,label,x,y)=>({id:'@'+id,label,x,y});
+function stream(number,name,from,to,points=[],lx=null,ly=null,kind='Process',fromPort='R',toPort='L'){return {id:uid(),number:String(number),name,from,to,service:name,kind,include:kind!=='Utility'&&kind!=='Signal',points,lx,ly,fromPort,toPort,font:12,symbolW:34,symbolH:20,showNumber:true,showT:true,showP:true,showF:true,caseData:{}};}
+function template(k){
+ let equipment=[],boundaries=[],streams=[];
+ if(k==='cdu'){
+  equipment=[eq('P-101','Crude charge pump','Pump',115,164),eq('E-101','Feed preheater','Heat exchanger',255,164),eq('V-101','Desalter','Horizontal vessel',405,164),eq('H-101','Crude furnace','Heater',560,164),eq('T-101','Atmospheric tower','Tower',745,162),eq('E-102','Overhead condenser','Heat exchanger',920,56),eq('V-102','Overhead drum','Horizontal vessel',1050,56)];
+  boundaries=[boundary('F','Crude feed',18,164),boundary('N','Naphtha',1181,56),boundary('D','Distillate',1181,162),boundary('R','Residue to VDU',1181,270),boundary('U','Stripping steam',18,270)];
+  streams=[stream(101,'Crude feed','@F','P-101',[],57,147),stream(102,'Charge pump discharge','P-101','E-101',[],183,147),stream(103,'Preheated crude','E-101','V-101',[],326,147),stream(104,'Desalted crude','V-101','H-101',[],484,147),stream(105,'Furnace outlet','H-101','T-101',[],650,147),stream(106,'Tower overhead','T-101','E-102',[[745,56]],820,40,'Process','T','L'),stream(107,'Condensed overhead','E-102','V-102',[],984,40),stream(108,'Naphtha product','V-102','@N',[],1132,39),stream(109,'Reflux','V-102','T-101',[[1050,115],[785,115]],910,132,'Recycle','B','R'),stream(110,'Distillate draw','T-101','@D',[],960,145),stream(111,'Atmospheric residue','T-101','@R',[[745,270]],940,254,'Process','B','L'),stream(112,'Stripping steam','@U','T-101',[[700,270],[700,202]],360,254,'Utility','R','L')];
+ }else if(k==='hdt'){
+  equipment=[eq('P-201','Feed charge pump','Pump',105,170),eq('E-201','Feed/effluent exchanger','Heat exchanger',245,170),eq('M-201','Feed/H₂ mixer','Mixer',355,170),eq('H-201','Charge heater','Heater',465,170),eq('R-201','Hydrotreating reactor','Reactor',595,170),eq('V-201','HP separator','Vessel',775,170),eq('K-201','Recycle compressor','Compressor',720,48),eq('T-201','Product stripper','Tower',955,170)];
+  boundaries=[boundary('F','Feed',18,170),boundary('H','Makeup H₂',18,48),boundary('G','Acid gas',1181,95),boundary('P','Treated product',1181,267),boundary('W','Sour water',1181,288)];
+  streams=[stream(201,'Distillate feed','@F','P-201',[],58,155),stream(202,'Pump discharge','P-201','E-201',[],175,155),stream(203,'Preheated feed','E-201','M-201',[],302,155),stream(204,'Mixed feed','M-201','H-201',[],409,155),stream(205,'Heater outlet','H-201','R-201',[],530,155),stream(206,'Reactor effluent','R-201','V-201',[],684,155),stream(207,'Recycle gas','V-201','K-201',[[775,48]],778,76,'Recycle','T','R'),stream(208,'Compressed recycle H₂','K-201','M-201',[[355,48]],525,32,'Recycle','L','T'),stream(209,'Makeup H₂','@H','M-201',[[320,48],[320,140]],180,32,'Process','R','T'),stream(210,'Separator liquid','V-201','T-201',[],862,155),stream(211,'Stripper overhead','T-201','@G',[[955,95]],1070,79,'Process','T','L'),stream(212,'Treated product','T-201','@P',[[955,267]],1070,251,'Process','B','L'),stream(213,'Sour water draw','V-201','@W',[[775,288]],880,274,'Process','B','L')];
+ }else if(k==='amine'){
+  equipment=[eq('T-301','H₂S absorber','Tower',285,157),eq('E-301','Rich/lean exchanger','Heat exchanger',555,191),eq('T-302','Amine regenerator','Tower',840,157),eq('E-302','Reboiler','Heat exchanger',1000,230),eq('P-301','Lean amine pump','Pump',625,64),eq('E-303','Lean amine cooler','Air cooler',420,64)];
+  boundaries=[boundary('S','Sour gas',18,185),boundary('G','Sweet gas',18,42),boundary('A','Acid gas to SRU',1181,42),boundary('M','Amine makeup',1181,64),boundary('U','Steam',1181,230),boundary('C','Condensate',1181,272)];
+  streams=[stream(301,'Sour gas','@S','T-301',[[190,185]],115,168),stream(302,'Sweet gas','T-301','@G',[[285,42]],160,26,'Process','T','R'),stream(303,'Rich amine','T-301','E-301',[[285,245],[500,245],[500,191]],420,229,'Recycle','B','L'),stream(304,'Heated rich amine','E-301','T-302',[],700,175,'Recycle'),stream(305,'Acid gas','T-302','@A',[[840,42]],1020,26,'Process','T','L'),stream(306,'Lean amine','T-302','P-301',[[840,272],[650,272],[650,64]],704,256,'Recycle','B','R'),stream(307,'Pump discharge','P-301','E-303',[],520,48,'Recycle','L','R'),stream(308,'Cooled lean amine','E-303','T-301',[[285,64]],350,48,'Recycle','L','T'),stream(309,'Amine makeup','@M','P-301',[],1030,80,'Process','L','R'),stream(310,'Regenerator bottoms circulation','T-302','E-302',[[880,230]],930,214,'Recycle','B','L'),stream(311,'Reboiler vapor return','E-302','T-302',[[1000,145]],950,129,'Recycle','T','R'),stream(312,'Steam utility','@U','E-302',[],1100,214,'Utility','L','R'),stream(313,'Condensate','E-302','@C',[[1000,272]],1050,288,'Utility','B','L')];
+ }else if(k==='cw'){
+  equipment=[eq('CT-401','Cooling tower','Cooling tower',350,87),eq('V-401','Cooling water basin','Horizontal vessel',350,229),eq('P-401','Circulation pump','Pump',550,229),eq('E-401','Process heat load','Heat exchanger',850,229)];
+  boundaries=[boundary('M','Makeup water',18,229),boundary('B','Blowdown',1181,288),boundary('A','Evaporation / drift',1181,42)];
+  streams=[stream(401,'Makeup water','@M','V-401',[],165,212),stream(402,'Cooled water','CT-401','V-401',[],380,160,'Recycle','B','T'),stream(403,'Pump suction','V-401','P-401',[],458,212,'Recycle'),stream(404,'Cooling water supply','P-401','E-401',[],700,212,'Recycle'),stream(405,'Warm cooling water return','E-401','CT-401',[[950,229],[950,87]],675,71,'Recycle','R','R'),stream(406,'Blowdown','V-401','@B',[[350,288]],720,276,'Process','B','L'),stream(407,'Evaporation and drift','CT-401','@A',[[350,42]],760,26,'Process','T','L')];
+ }
+ const meta={title:k==='blank'?'Custom process flow diagram':unitName(k),number:'',revision:'A',status:'Draft',phase:'Concept',unitNumber:'',sheet:'1',totalSheets:'1',size:'A3',scale:'NTS',capacity:'',prepared:'',checked:'',approved:'',issue:'',revisionDate:'',class:'Working document'};
+ return {equipment,boundaries,streams,relief:[],reviews:[],revisions:[],notes:defaultNotes(),meta,cases:[...cases],activeCase:'Normal',balances:{},frames:defaultFrames(),lastSaved:'',name:k};
+}
+const freshProject=(name='New engineering project')=>({id:uid(),meta:{...initialMeta,name},drawings:{}});
+const storageKey='hce-pfd-template-v1';
+let state={projects:[freshProject()],activeProject:null,activeUnit:'cdu',units:'US',edit:true,snap:true,avoid:true,conditions:true};
+state.activeProject=state.projects[0].id;
+try{const saved=JSON.parse(localStorage.getItem(storageKey)||'null');if(validState(saved))state=saved;}catch(e){/* retain starter */}
+function validState(x){return !!(x&&Array.isArray(x.projects)&&x.projects.length&&x.projects.every(p=>p&&p.id&&p.meta&&p.drawings&&Object.values(p.drawings).every(d=>d&&d.meta&&Array.isArray(d.equipment)&&Array.isArray(d.streams)&&Array.isArray(d.boundaries)&&Array.isArray(d.frames)&&Array.isArray(d.cases)&&d.cases.length&&Array.isArray(d.relief)&&Array.isArray(d.notes)&&Array.isArray(d.reviews)&&Array.isArray(d.revisions)))&&x.projects.some(p=>p.id===x.activeProject)&&UNIT_DEFS.some(u=>u[0]===x.activeUnit)&&['SI','US','Field'].includes(x.units));}
+const project=()=>state.projects.find(p=>p.id===state.activeProject)||state.projects[0];
+function drawing(){const p=project();if(!p.drawings[state.activeUnit])p.drawings[state.activeUnit]=template(state.activeUnit);const d=p.drawings[state.activeUnit];if(!d.cases.includes(d.activeCase))d.activeCase=d.cases[0];if(!d.balances)d.balances={};return d;}
+const caseData=(s,d=drawing())=>s.caseData?.[d.activeCase]||{};
+function mutableCase(s,d=drawing()){s.caseData??={};s.caseData[d.activeCase]??={};return s.caseData[d.activeCase];}
+const balanceData=(d=drawing())=>d.balances[d.activeCase]||(d.balances[d.activeCase]={});
+const objById=(id,d=drawing())=>d.equipment.find(e=>e.id===id)||d.boundaries.find(b=>b.id===id);
+const endpointLabel=(id,d=drawing())=>{const x=objById(id,d);return x?(x.tag||x.label||id):id||'Unconnected';};
+const say=t=>{$('#announcer').textContent=t;$('#layout-message').textContent=t;};
+let saveTimer,storageFailed=false;
+function persist(explicit=false){clearTimeout(saveTimer);const d=drawing();d.lastSaved=new Date().toISOString();try{localStorage.setItem(storageKey,JSON.stringify(state));storageFailed=false;if(explicit)say('Project and arrangement saved locally.');}catch(e){storageFailed=true;if(explicit)say('Local storage unavailable; use Save JSON.');}updateStatus();}
+function saveSoon(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>persist(),350);}
+window.addEventListener('pagehide',()=>persist());
+/* SVG drawing: project-owned System-design visual language, self-contained vector symbols. */
+const shapeSize=t=>['Tower','Reactor','Vessel'].includes(t)?[48,t==='Tower'?142:t==='Reactor'?106:91]:['Horizontal vessel'].includes(t)?[86,43]:['Cooling tower'].includes(t)?[90,76]:['Heater'].includes(t)?[68,86]:['Pump','Mixer'].includes(t)?[46,46]:['Heat exchanger','Air cooler'].includes(t)?[56,48]:[66,44];
+const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
+function coord(v,fallback=0){let n=num(v);return n===null?fallback:n;}
+function anchor(id,port,d){const e=objById(id,d);if(!e)return null;const x=coord(e.x),y=coord(e.y);if(id.startsWith('@'))return [x,y];const [w,h]=shapeSize(e.type);return port==='T'?[x,y-h/2]:port==='B'?[x,y+h/2]:port==='L'?[x-w/2,y]:[x+w/2,y];}
+function streamPath(s,d){
+ const a=anchor(s.from,s.fromPort||'R',d),b=anchor(s.to,s.toPort||'L',d);if(!a||!b)return null;
+ let mid=Array.isArray(s.points)?s.points.filter(p=>Array.isArray(p)&&num(p[0])!==null&&num(p[1])!==null).map(p=>[Number(p[0]),Number(p[1])]):[];
+ if(!mid.length&&Math.abs(a[0]-b[0])>1&&Math.abs(a[1]-b[1])>1){const mx=(a[0]+b[0])/2;mid=[[mx,a[1]],[mx,b[1]]];}
+ return [a,...mid,b];
+}
+const colors={Process:'#0033cc',Utility:'#16805b',Recycle:'#a36115',Signal:'#64778b'};
+function equipmentMarkup(e,prefix,interactive=true){
+ const x=coord(e.x),y=coord(e.y),[w,h]=shapeSize(e.type),metal='url(#'+prefix+'-metal)',machine='url(#'+prefix+'-machine)',stroke='#263e52';
+ let shape='';
+ switch(e.type){
+ case 'Tower':case 'Reactor':case 'Vessel':{
+  shape='<rect class="equipment-shape" x="'+(-w/2)+'" y="'+(-h/2)+'" width="'+w+'" height="'+h+'" rx="'+Math.min(24,w/2)+'" fill="'+metal+'" stroke="'+stroke+'" stroke-width="2"/>';
+  if(e.type==='Tower')for(let yy=-h/2+22;yy<h/2-10;yy+=18)shape+='<path d="M-19 '+yy+'H19" stroke="#698096" stroke-width="1.4" stroke-dasharray="7 2"/>';
+  if(e.type==='Reactor')shape+='<path d="M-19 -16H19M-19 16H19" stroke="#6f879b" stroke-width="3" stroke-dasharray="3 3"/><path d="M-17 0H17" stroke="#6f879b"/>';
+  if(e.type==='Vessel')shape+='<path d="M-19 20H19" stroke="#36799e" stroke-dasharray="4 3" stroke-width="2"/>';break;}
+ case 'Horizontal vessel':shape='<rect class="equipment-shape" x="-43" y="-21.5" width="86" height="43" rx="21.5" fill="'+metal+'" stroke="'+stroke+'" stroke-width="2"/><path d="M-32 8H32" stroke="#36799e" stroke-width="2" stroke-dasharray="5 3"/><path d="M-25 22V29M25 22V29" stroke="'+stroke+'" stroke-width="2"/>';break;
+ case 'Heat exchanger':shape='<rect class="equipment-shape" x="-28" y="-22" width="56" height="44" rx="19" fill="'+metal+'" stroke="'+stroke+'" stroke-width="2"/><path d="M-20 -11L20 11M-20 11L20 -11" stroke="#6b8194" stroke-width="1.7"/><path d="M-28 0H-34M28 0H34" stroke="'+stroke+'"/>';break;
+ case 'Air cooler':shape='<rect class="equipment-shape" x="-28" y="-20" width="56" height="40" rx="4" fill="'+metal+'" stroke="'+stroke+'" stroke-width="2"/><path d="M-20 -12H20M-20 -4H20M-20 4H20M-20 12H20" stroke="#6b8194"/><path d="M-14 -28L0 -20L14 -28" fill="none" stroke="'+stroke+'"/>';break;
+ case 'Heater':shape='<rect class="equipment-shape" x="-34" y="-43" width="68" height="86" rx="4" fill="'+metal+'" stroke="'+stroke+'" stroke-width="2"/><path d="M-23 20V-20H23V-5H-14V10H23" fill="none" stroke="#9a5627" stroke-width="3"/><path d="M-8 29Q-15 17 0 19Q14 17 8 29Z" fill="#e7a456" stroke="#ae5a20"/>';break;
+ case 'Pump':shape='<path d="M-17 19H17L26 28H-26Z" fill="'+machine+'" stroke="'+stroke+'" stroke-width="1.5"/><circle class="equipment-shape" r="23" fill="'+machine+'" stroke="'+stroke+'" stroke-width="2"/><circle r="7" fill="#fff" stroke="'+stroke+'"/>';break;
+ case 'Compressor':case 'Blower':case 'Turbine':shape='<polygon class="equipment-shape" points="-33,-22 33,-10 33,10 -33,22" fill="'+machine+'" stroke="'+stroke+'" stroke-width="2"/><path d="M-12 -12V12M10 -10V10" stroke="#6d8ca3"/>';break;
+ case 'Cooling tower':shape='<path class="equipment-shape" d="M-44 38Q-24 0 -36 -38H36Q24 0 44 38Z" fill="'+metal+'" stroke="'+stroke+'" stroke-width="2"/><path d="M-26 -25H26M-28 9H28" stroke="#6f879b" stroke-width="2" stroke-dasharray="5 3"/><path d="M-24 24H24" stroke="#36799e" stroke-width="2"/>';break;
+ case 'Mixer':shape='<circle class="equipment-shape" r="23" fill="'+machine+'" stroke="'+stroke+'" stroke-width="2"/><path d="M-12 -12L12 12M-12 12L12 -12" stroke="'+stroke+'" stroke-width="2"/>';break;
+ default:shape='<rect class="equipment-shape" x="-30" y="-20" width="60" height="40" rx="5" fill="'+metal+'" stroke="'+stroke+'" stroke-width="2"/>';
+ }
+ const tag=esc(e.tag||'Untitled'),label=esc(e.name||e.type),attrs=interactive?' class="clickable" role="button" tabindex="0" data-equip="'+esc(e.id)+'" aria-label="'+esc((e.tag||'')+' '+(e.name||'equipment'))+'"':'';
+ const displayName=String(e.name||e.type||'').length>24?String(e.name||e.type).slice(0,23)+'…':e.name||e.type;
+ let ty=h/2+15,tx=0,ta='middle';if(e.type==='Pump')ty=34;if(['Tower','Vessel'].includes(e.type)){tx=-28;ta='end';ty=h/2+3;}
+ return '<g transform="translate('+x+' '+y+')"'+attrs+'><title>'+tag+' · '+label+'</title>'+shape+'<text x="'+tx+'" y="'+ty+'" font-size="12.5" text-anchor="'+ta+'" font-weight="700">'+tag+'</text><text x="'+tx+'" y="'+(ty+13)+'" font-size="10.5" text-anchor="'+ta+'">'+esc(displayName)+'</text></g>';
+}
+function boundaryMarkup(b,interactive){
+ const x=coord(b.x),y=coord(b.y),left=x<600,tx=left?10:-10,ta=left?'start':'end';
+ const attr=interactive?' class="clickable" role="button" tabindex="0" data-boundary="'+esc(b.id)+'"':'';
+ return '<g transform="translate('+x+' '+y+')"'+attr+'><title>'+esc(b.label)+'</title><path d="M-8 -5H2L9 0L2 5H-8Z" fill="#fff" stroke="#47657e" stroke-width="1.5"/><text x="'+tx+'" y="16" font-size="10.5" font-weight="600" text-anchor="'+ta+'">'+esc(String(b.label||b.id).slice(0,26))+'</text></g>';
+}
+function labelText(s,d,u){
+ const v=caseData(s,d),short=(id,dim)=>num(v[id])===null?'':fmt(toDisplay(v[id],dim,u))+' '+unitLabel(dim,u).replace(/ @.*/,'');
+ return {t:short('temperature','temp'),p:short('pressure','pg'),f:short('mass','mass')};
+}
+function streamMarkup(s,d,u,prefix,interactive,showConditions){
+ const pts=streamPath(s,d);if(!pts)return '';
+ const color=colors[s.kind]||colors.Process,path=pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' ');
+ const v=caseData(s,d),label=labelText(s,d,u),title=[s.number,s.name,label.t,label.p,label.f].filter(Boolean).join(' · ');
+ const attrs=interactive?' class="clickable" role="button" data-stream="'+esc(s.id)+'" tabindex="0" aria-label="'+esc(title)+'"':'';
+ const labelPoint=pts[Math.floor((pts.length-1)/2)],next=pts[Math.min(pts.length-1,Math.floor((pts.length-1)/2)+1)],x=num(s.lx)??((labelPoint[0]+next[0])/2),y=num(s.ly)??((labelPoint[1]+next[1])/2-13);
+ const font=clamp(coord(s.font,12),7,24),w=clamp(coord(s.symbolW,34),22,100),h=clamp(coord(s.symbolH,20),14,60);
+ const ss=s.kind==='Recycle'||s.kind==='Signal'?' stroke-dasharray="8 5"':'';
+ let shapes='';
+ if(s.showNumber!==false)shapes='<polygon points="0,-'+h/2+' '+w/2+',0 0,'+h/2+' -'+w/2+',0" fill="#fff" stroke="'+color+'" stroke-width="1.35"/><text y="'+(font*.34)+'" text-anchor="middle" font-size="'+font+'" font-weight="bold">'+esc(String(s.number||'?').slice(0,10))+'</text>';
+ if(showConditions){
+  let dx=w/2+6;
+  const textbox=(kind,text)=>{
+   if(!text)return '';let sw=Math.max(46,text.length*(font*.54)+12),out='';
+   if(kind==='T')out='<rect x="'+dx+'" y="-'+(h/2)+'" width="'+sw+'" height="'+h+'" rx="1" fill="white" stroke="#385875"/>';
+   else if(kind==='P'){let r=Math.max(h/2+1,sw/2);sw=r*2;out='<circle cx="'+(dx+r)+'" cy="0" r="'+r+'" fill="white" stroke="#385875"/>';}
+   else out='<polygon points="'+(dx+6)+',-'+h/2+' '+(dx+sw-6)+',-'+h/2+' '+(dx+sw)+','+h/2+' '+dx+','+h/2+'" fill="white" stroke="#385875"/>';
+   out+='<text x="'+(dx+sw/2)+'" y="'+font*.33+'" text-anchor="middle" font-size="'+(font*.84)+'">'+esc(text)+'</text>';dx+=sw+5;return out;
+  };
+  if(s.showT!==false)shapes+=textbox('T',label.t);
+  if(s.showP!==false)shapes+=textbox('P',label.p);
+  if(s.showF!==false)shapes+=textbox('F',label.f);
+ }
+ return '<g'+attrs+'><title>'+esc(title)+'</title><path class="stream-line" d="'+path+'" fill="none" stroke="'+color+'" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#'+prefix+'-'+(s.kind||'Process').toLowerCase().replace(/[^a-z]/g,'')+'-arrow)"'+ss+'/>'+(interactive?'<path d="'+path+'" fill="none" stroke="transparent" stroke-width="18" pointer-events="stroke"/>':'')+'<g transform="translate('+x+' '+y+')">'+shapes+'</g></g>';
+}
+function diagramSVG(d,u,interactive=true,prefix='pfd-screen',showConditions=state.conditions){
+ const markers=Object.entries(colors).map(([k,c])=>'<marker id="'+prefix+'-'+k.toLowerCase()+'-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="'+c+'"/></marker>').join('');
+ const defs='<defs><linearGradient id="'+prefix+'-metal"><stop stop-color="#aabac9"/><stop offset=".45" stop-color="#f7fafc"/><stop offset="1" stop-color="#aabac9"/></linearGradient><linearGradient id="'+prefix+'-machine"><stop stop-color="#d8e6ef"/><stop offset="1" stop-color="#7795ad"/></linearGradient>'+markers+'</defs>';
+ const empty=!d.equipment.length&&!d.streams.length?'<text x="600" y="140" font-size="20" text-anchor="middle" fill="#52677b">Blank PFD — add equipment, connectors and streams in Edit mode</text>':'';
+ return '<svg xmlns="http://www.w3.org/2000/svg" class="pfd-svg" viewBox="0 0 '+DW+' '+DH+'" role="img" aria-label="'+esc(d.meta.title||'Process flow diagram')+'" font-family="Arial,sans-serif" fill="#0b1e39">'+defs+'<rect width="'+DW+'" height="'+DH+'" fill="white"/>'+d.streams.map(s=>streamMarkup(s,d,u,prefix,interactive,showConditions)).join('')+d.equipment.map(e=>equipmentMarkup(e,prefix,interactive)).join('')+d.boundaries.map(b=>boundaryMarkup(b,interactive)).join('')+empty+'</svg>';
+}
+function validation(d=drawing()){
+ const errors=[],missing=[],warnings=[],push=(a,t)=>{if(!a.includes(t))a.push(t);};
+ const dup=(items,key,label)=>{const seen=new Set();for(const i of items){const k=String(i[key]||'').trim().toLowerCase();if(!k)push(missing,label+' missing');else if(seen.has(k))push(errors,'Duplicate '+label+': '+i[key]);seen.add(k);}};
+ dup(d.equipment,'tag','equipment tag');dup(d.streams,'number','stream number');
+ for(const s of d.streams){
+  const v=caseData(s,d),text='Stream '+(s.number||'?');
+  if(!objById(s.from,d)||!objById(s.to,d)||s.from===s.to||s.from?.startsWith('@')&&s.to?.startsWith('@'))push(errors,text+': invalid or incomplete endpoints.');
+  for(const k of ['temperature','pressure','mass'])if(s.kind!=='Signal'&&num(v[k])===null)push(missing,text+': '+props.find(f=>f.key===k).label+' missing.');
+  for(const k of ['mass','molar','actual','standard','density','dyn','kin','mw'])if(num(v[k])!==null&&num(v[k])<0)push(errors,text+': '+k+' cannot be negative.');
+  for(const k of ['vaporFrac','liquidFrac'])if(num(v[k])!==null&&(num(v[k])<0||num(v[k])>1))push(errors,text+': '+k+' outside 0–1.');
+  if(num(v.vaporFrac)!==null&&num(v.liquidFrac)!==null&&Math.abs(Number(v.vaporFrac)+Number(v.liquidFrac)-1)>0.005)push(warnings,text+': vapor + liquid fraction not 1.');
+  const comp=v.composition||[];
+  for(const key of ['mole','mass']){const values=comp.map(c=>num(c[key]));if(values.some(x=>x!==null&&(x<0||x>1)))push(errors,text+': '+key+' composition fraction outside 0–1.');if(values.length&&values.every(x=>x!==null)&&Math.abs(values.reduce((a,b)=>a+b,0)-1)>.005)push(warnings,text+': '+key+' composition sum not 1.');}
+ }
+ for(const e of d.equipment)if(!d.streams.some(s=>s.from===e.id||s.to===e.id))push(warnings,(e.tag||e.name)+': no stream connections.');
+ for(const r of d.relief)if(r.protected&&!d.equipment.some(e=>e.tag===r.protected))push(warnings,(r.tag||'PSV')+': protected equipment tag not found.');
+ const boundary=d.streams.filter(s=>s.include&&s.kind!=='Signal'&&((String(s.from).startsWith('@')&&!String(s.to).startsWith('@'))||(!String(s.from).startsWith('@')&&String(s.to).startsWith('@'))));
+ let ins=0,outs=0,hi=0,ho=0,massComplete=!!boundary.length,energyComplete=!!boundary.length,hasIn=false,hasOut=false;
+ for(const s of boundary){const v=caseData(s,d),m=num(v.mass),h=num(v.enthalpy),isIn=String(s.from).startsWith('@');if(isIn)hasIn=true;else hasOut=true;
+  if(m===null||m<0){massComplete=false;energyComplete=false;continue;}
+  if(isIn)ins+=m;else outs+=m;
+  if(h===null){energyComplete=false;continue;}if(isIn)hi+=m*h/3600;else ho+=m*h/3600;
+ }
+ massComplete=massComplete&&hasIn&&hasOut&&!errors.length;energyComplete=energyComplete&&massComplete;
+ const b=d.balances?.[d.activeCase]||{},work=num(b.netHeat),mt=num(b.massTolerance),et=num(b.energyTolerance);
+ const mr=massComplete?ins-outs:null,ep=energyComplete&&work!==null?hi+work-ho:null,mPct=mr!==null&&ins>0?100*Math.abs(mr)/ins:null;
+ return {errors,missing,warnings,boundary:boundary.length,ins:massComplete?ins:null,outs:massComplete?outs:null,mr,mPct,ep,mt,et,massCheck:mPct===null?'Incomplete boundary mass data':mt===null||mt<0?'Tolerance not entered':mPct<=mt?'Within entered mass tolerance':'Outside entered mass tolerance',energyCheck:ep===null?'Incomplete enthalpy / net heat-work data':et===null||et<0?'Tolerance not entered':Math.abs(ep)<=et?'Within entered energy tolerance':'Outside entered energy tolerance'};
+}
+function compositionFlows(v,c){const x=num(c.mole),w=num(c.mass),molar=num(v.molar),mass=num(v.mass),mw=num(c.mw);return {molar:x!==null&&molar!==null?x*molar:null,mass:w!==null&&mass!==null?w*mass:x!==null&&molar!==null&&mw!==null?x*molar*mw:null};}
+const disp=(value,dim='',u=state.units)=>{const n=dim?toDisplay(value,dim,u):value;return n===null||n===undefined||n===''?'—':fmt(n);};
+const withUnit=(value,dim,u=state.units)=>num(value)===null?'—':fmt(toDisplay(value,dim,u))+' '+unitLabel(dim,u);
+const mini=(headers,rows)=>'<table class="mini-table"><thead><tr>'+headers.map(x=>'<th scope="col">'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(c=>'<td'+(c?.missing?' class="missing"':'')+'>'+(c&&typeof c==='object'&&'html'in c?c.html:esc(c??'—'))+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const link=(label,action,id='')=>({html:'<button class="inline-link" data-act="'+esc(action)+'" data-key="'+esc(id)+'">'+esc(label)+'</button>'});
+const actionButton=(label,action,id='')=>'<button class="secondary mini-action" data-act="'+esc(action)+'" data-key="'+esc(id)+'">'+esc(label)+'</button>';
+const initials=s=>String(s||'').trim().split(/\s+/).filter(Boolean).map(x=>x[0].toUpperCase()).join('').slice(0,5);
+function compactHmb(d){
+ const fields=props.filter(f=>essential.includes(f.key)),u=state.units;
+ return mini(['Parameter','Unit',...d.streams.map(s=>s.number||'?')],[
+ ['Stream description','',...d.streams.map(s=>link(s.name||s.number,'stream',s.id))],
+ ['Source','',...d.streams.map(s=>endpointLabel(s.from,d))],['Destination','',...d.streams.map(s=>endpointLabel(s.to,d))],
+ ...fields.map(f=>[f.label,unitLabel(f.dim,u),...d.streams.map(s=>{const v=caseData(s,d)[f.key];return v===null||v===undefined||v===''?{html:'—',missing:true}:disp(v,f.dim,u)})])
+ ]);
+}
+function legendHTML(){return '<div class="legend-list"><div><svg width="38" height="18"><polygon points="19,1 35,9 19,17 3,9" fill="white" stroke="#0033cc"/><text x="19" y="12" text-anchor="middle" font-size="8">101</text></svg>Stream number</div><div><svg width="38" height="18"><rect x="1" y="1" width="36" height="16" fill="white" stroke="#385875"/><text x="19" y="12" font-size="8" text-anchor="middle">T</text></svg>Temperature</div><div><svg width="38" height="22"><circle cx="19" cy="11" r="10" fill="white" stroke="#385875"/><text x="19" y="14" font-size="8" text-anchor="middle">P</text></svg>Pressure</div><div><svg width="38" height="18"><polygon points="7,1 31,1 37,17 1,17" fill="white" stroke="#385875"/><text x="19" y="12" font-size="8" text-anchor="middle">F</text></svg>Mass flow</div><div><span style="width:34px;border-top:3px solid #0033cc"></span>Process</div><div><span style="width:34px;border-top:3px solid #16805b"></span>Utility</div><div><span style="width:34px;border-top:3px dashed #a36115"></span>Recycle</div><div><span style="width:34px;border-top:2px dashed #64778b"></span>Signal</div></div>';}
+function titleBlock(d,p){const m=d.meta;return '<div class="title-grid"><div class="wide"><div class="company-title"><img src="/static/images/logo.svg" alt="" width="24" height="24" style="vertical-align:middle;margin-right:5px" onerror="this.hidden=true">Houston Chemical &amp; Energy</div><strong>'+esc(m.title||unitName(state.activeUnit))+'</strong></div>'+[['Client',p.meta.client],['Project',p.meta.name],['Facility / unit',(p.meta.plant||'—')+' / '+(m.unitNumber||unitName(state.activeUnit))],['Drawing no.',m.number],['Revision',m.revision],['Status',m.status],['Sheet / size',(m.sheet||'1')+' / '+(m.totalSheets||'1')+' · '+(m.size||'A3')],['Scale',m.scale||'NTS'],['Issue / class',(m.issue||'—')+' · '+(m.class||'—')]].map(([k,v])=>'<div><small>'+esc(k)+'</small><strong>'+esc(v||'—')+'</strong></div>').join('')+'</div>';}
+function frameContent(id,d=drawing()){
+ const u=state.units,p=project(),v=validation(d),m=d.meta;
+ if(id==='F03')return diagramSVG(d,u,true,'pfd-live',state.conditions);
+ if(id==='F01'){
+  const eqs=d.equipment.filter(e=>!ROT.has(e.type));return actionButton('Equipment list / add','equipment-list')+' '+actionButton('Connectors','boundary-list')+mini(['Tag','Equipment / type','Service','Op T','Op P','Design T min/max','Design P min/max','Material / code','Duty'],eqs.map(e=>[link(e.tag||'—','equip',e.id),(e.name||'—')+' / '+e.type,e.service||'—',withUnit(e.data?.opT,'temp',u),withUnit(e.data?.opP,'pg',u),disp(e.data?.designTMin,'temp',u)+' / '+withUnit(e.data?.designTMax,'temp',u),disp(e.data?.designPMin,'pg',u)+' / '+withUnit(e.data?.designPMax,'pg',u),[e.data?.material,e.data?.code].filter(Boolean).join(' / ')||'—',withUnit(e.data?.duty,'heat',u)]));
+ }
+ if(id==='F02')return actionButton('Relief summary / add','relief-list')+mini(['PSV','Protected','Scenario','Set P','Relieving rate','Reference'],d.relief.map(r=>[link(r.tag||'—','relief',r.id),r.protected||'—',r.scenario||'—',withUnit(r.set,'pg',u),withUnit(r.rate,'mass',u),r.ref||'—']));
+ if(id==='F04')return actionButton('Rotating equipment / add','rotating-list')+mini(['Tag','Equipment','Service','Flow','Head','Suction / discharge P','Power','Speed','NPSHa / NPSHr'],d.equipment.filter(e=>ROT.has(e.type)).map(e=>[link(e.tag||'—','equip',e.id),e.name+' / '+e.type,e.service||'—',e.type==='Pump'?withUnit(e.data?.opFlow,'liquid',u):withUnit(e.data?.gasFlow,'gas',u),withUnit(e.data?.head,e.type==='Pump'?'length':'h',u),disp(e.data?.suction,'pg',u)+' / '+withUnit(e.data?.discharge,'pg',u),withUnit(e.data?.brake,'power',u),withUnit(e.data?.speed,'rpm',u),e.type==='Pump'?disp(e.data?.npsha,'length',u)+' / '+withUnit(e.data?.npshr,'length',u):'—']));
+ if(id==='F05')return actionButton('Expand H&MB / import / export','hmb')+' '+actionButton('＋ Stream','add-stream')+' <span class="subtle">Case: '+esc(d.activeCase)+' · Mass residual: '+esc(v.mr===null?'not evaluated':withUnit(v.mr,'mass',u))+'</span>'+compactHmb(d);
+ if(id==='F06')return actionButton('Review records','review-list')+mini(['Rev','Prepared','Reviewed','Approved','Status'],d.reviews.map(r=>[link(r.revision||'—','review',r.id),initials(r.prepared)||'—',initials(r.reviewed)||'—',initials(r.approved)||'—',r.status||'—']));
+ if(id==='F07')return actionButton('Edit drawing details','metadata')+titleBlock(d,p);
+ if(id==='F08')return actionButton('Edit notes','notes')+'<ol class="note-list">'+d.notes.map(n=>'<li><b>'+esc(n.category)+':</b> '+esc(n.text)+'</li>').join('')+'</ol>';
+ if(id==='F09')return legendHTML();
+ if(id==='F10')return actionButton('Revision history','revision-list')+mini(['Rev','Description','Prepared','Date'],d.revisions.map(r=>[link(r.revision||'—','revision',r.id),r.description||'—',initials(r.prepared)||'—',r.date||'—']));
+ return '';
+}
+/* Frame workspace, drag/resize, viewing and saved arrangement. */
+let zoom=.75,stacked=false,selectedFrame='',drag=null;
+const sheet=$('#sheet'),wrap=$('#sheet-wrap'),viewport=$('#viewport');
+function frameRect(f){return {x:coord(f.x),y:coord(f.y),w:coord(f.w,200),h:coord(f.h,120)};}
+function intersect(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;}
+function repairFrames(d){
+ const current=new Map((d.frames||[]).map(f=>[f.id,f]));
+ d.frames=defaultFrames().map(f=>{const o=current.get(f.id);if(!o)return f;const r=frameRect(o);r.w=clamp(r.w,160,W-24);r.h=clamp(r.h,82,H-24);r.x=clamp(r.x,12,W-r.w-12);r.y=clamp(r.y,12,H-r.h-12);return {...f,...r,locked:!!o.locked,visible:o.visible!==false,z:clamp(coord(o.z,1),1,2000)};});
+}
+const frameById=id=>drawing().frames.find(f=>f.id===id);
+function applyFrame(node,f){node.style.left=f.x+'px';node.style.top=f.y+'px';node.style.width=f.w+'px';node.style.height=f.h+'px';node.style.zIndex=f.z||1;node.hidden=!f.visible;node.classList.toggle('locked',!!f.locked);node.classList.toggle('selected',selectedFrame===f.id);}
+function renderFrameContents(){for(const node of $$('.frame',sheet)){const b=$('.frame-body',node);if(b)b.innerHTML=frameContent(node.dataset.id);}}
+function renderSheet(){
+ const d=drawing();repairFrames(d);sheet.replaceChildren(E('div','sheet-border'));sheet.classList.toggle('edit-mode',state.edit);sheet.classList.toggle('grid-on',state.snap&&state.edit);
+ for(const f of d.frames){
+  const section=E('section','frame');section.dataset.id=f.id;applyFrame(section,f);
+  const bar=E('div','frame-bar');bar.setAttribute('tabindex','0');bar.setAttribute('aria-label',f.id+' '+f.title+'; arrow keys move in Edit mode');
+  const title=E('strong','',f.id+' — '+f.title);bar.append(title);
+  for(const [label,action,tooltip] of [[f.locked?'🔒':'◇','lock',f.locked?'Unlock frame':'Lock frame'],['⤢','expand','Expand frame'],['×','hide','Hide frame']]){const btn=E('button','',label);btn.type='button';btn.dataset.frameAction=action;btn.title=tooltip;btn.setAttribute('aria-label',tooltip+' '+f.id);bar.append(btn);}
+  const body=E('div','frame-body'+(f.id==='F03'?' diagram':''));body.innerHTML=frameContent(f.id,d);const resize=E('div','resize-handle');resize.title='Resize frame';resize.setAttribute('aria-hidden','true');
+  section.append(bar,body,resize);sheet.append(section);
+ }
+ setZoom(zoom,false);updateStatus();
+}
+function setZoom(next,center=true){
+ const old=zoom;zoom=clamp(next,.2,2.5);
+ $('#zoom-label').textContent=Math.round(zoom*100)+'%';
+ if(!stacked){wrap.style.width=W*zoom+'px';wrap.style.height=H*zoom+'px';sheet.style.transform='scale('+zoom+')';if(center&&old){viewport.scrollLeft=(viewport.scrollLeft+viewport.clientWidth/2)*zoom/old-viewport.clientWidth/2;viewport.scrollTop=(viewport.scrollTop+viewport.clientHeight/2)*zoom/old-viewport.clientHeight/2;}}
+}
+function fit(){if(stacked)return;const w=viewport.clientWidth-18,h=viewport.clientHeight-18;setZoom(Math.max(.2,Math.min(w/W,h/H)),false);viewport.scrollTop=0;viewport.scrollLeft=0;}
+function selectFrame(f){selectedFrame=f.id;for(const n of $$('.frame',sheet))n.classList.toggle('selected',n.dataset.id===f.id);}
+function moveFrame(f,proposal,node){
+ const p={x:clamp(proposal.x,12,W-proposal.w-12),y:clamp(proposal.y,12,H-proposal.h-12),w:clamp(proposal.w,160,W-24),h:clamp(proposal.h,82,H-24)};
+ // Clamp after resize; snap only within drawing border.
+ p.x=clamp(p.x,12,W-p.w-12);p.y=clamp(p.y,12,H-p.h-12);
+ const collision=drawing().frames.some(other=>other.id!==f.id&&other.visible&&intersect(p,other));
+ if(node)node.classList.toggle('colliding',collision&&state.avoid);
+ return {p,collision};
+}
+sheet.addEventListener('pointerdown',ev=>{
+ if(!state.edit||stacked||ev.button!==0)return;
+ const node=ev.target.closest('.frame');if(!node||ev.target.closest('button'))return;
+ const f=frameById(node.dataset.id);if(!f||f.locked)return;
+ const resize=ev.target.closest('.resize-handle'),bar=ev.target.closest('.frame-bar');if(!resize&&!bar)return;
+ ev.preventDefault();selectFrame(f);const start=frameRect(f);
+ drag={id:f.id,node,start,x:ev.clientX,y:ev.clientY,mode:resize?'resize':'drag',pointer:ev.pointerId,proposal:start,collision:false};
+ node.style.zIndex=2001;node.setPointerCapture?.(ev.pointerId);
+});
+sheet.addEventListener('pointermove',ev=>{
+ if(!drag||ev.pointerId!==drag.pointer)return;
+ const f=frameById(drag.id),dx=(ev.clientX-drag.x)/zoom,dy=(ev.clientY-drag.y)/zoom,snap=x=>state.snap?Math.round(x/10)*10:x;
+ const r=drag.mode==='resize'?{...drag.start,w:clamp(snap(drag.start.w+dx),160,W-drag.start.x-12),h:clamp(snap(drag.start.h+dy),82,H-drag.start.y-12)}:{...drag.start,x:snap(drag.start.x+dx),y:snap(drag.start.y+dy)};
+ const test=moveFrame(f,r,drag.node);drag.proposal=test.p;drag.collision=test.collision;
+ Object.assign(drag.node.style,{left:test.p.x+'px',top:test.p.y+'px',width:test.p.w+'px',height:test.p.h+'px'});
+});
+function endDrag(ev,cancel=false){
+ if(!drag||ev.pointerId!==drag.pointer)return;const cur=drag;drag=null;const f=frameById(cur.id);cur.node.classList.remove('colliding');
+ if(!cancel&&!(cur.collision&&state.avoid)){Object.assign(f,cur.proposal);f.z=Math.min(2000,Math.max(...drawing().frames.map(x=>x.z||1))+1);saveSoon();say(f.id+' arrangement updated.');}
+ else if(cur.collision)say('Move blocked: frame would overlap another visible block. Resize, hide a block or disable Avoid overlap.');
+ applyFrame(cur.node,f);
+}
+sheet.addEventListener('pointerup',e=>endDrag(e));sheet.addEventListener('pointercancel',e=>endDrag(e,true));
+sheet.addEventListener('keydown',e=>{
+ const bar=e.target.closest('.frame-bar'),node=bar?.closest('.frame');if(!node||e.target.closest('button')||!state.edit||stacked)return;
+ const f=frameById(node.dataset.id);if(!f||f.locked||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
+ e.preventDefault();const n=state.snap?10:2,dx=e.key==='ArrowLeft'?-n:e.key==='ArrowRight'?n:0,dy=e.key==='ArrowUp'?-n:e.key==='ArrowDown'?n:0;
+ const {p,collision}=moveFrame(f,{...frameRect(f),x:f.x+dx,y:f.y+dy},node);node.classList.remove('colliding');if(!collision||!state.avoid){Object.assign(f,p);applyFrame(node,f);saveSoon();}
+});
+function updateTop(){
+ const d=drawing(),p=project();
+ $('#project-select').replaceChildren(...state.projects.map(x=>new Option(x.meta.name||'Untitled project',x.id)));$('#project-select').value=p.id;
+ $('#unit-select').replaceChildren(...UNIT_DEFS.map(x=>new Option(x[1],x[0])));$('#unit-select').value=state.activeUnit;
+ $('#case-select').replaceChildren(...d.cases.map(x=>new Option(x,x)));$('#case-select').value=d.activeCase;
+ $('#drawing-number').value=d.meta.number||'';$('#revision').value=d.meta.revision||'';
+ $('#drawing-number').readOnly=!state.edit;$('#revision').readOnly=!state.edit;
+ for(const r of $$('input[name=unit-system]'))r.checked=r.value===state.units;
+ $('#mode').textContent=state.edit?'Editing · switch to View':'View · switch to Edit';$('#mode').setAttribute('aria-pressed',String(state.edit));
+ $('#snap').checked=state.snap;$('#avoid').checked=state.avoid;$('#conditions').checked=state.conditions;
+ $('#sheet-title').textContent=d.meta.title||unitName(state.activeUnit);
+}
+function updateStatus(){
+ const d=drawing(),r=validation(d),saved=d.lastSaved?new Date(d.lastSaved).toLocaleString():'Not saved',info=[['Unit',unitName(state.activeUnit)],['Equipment',d.equipment.length],['Streams',d.streams.length],['Rev',d.meta.revision||'—'],['Case',d.activeCase],['Units',state.units],['Saved',storageFailed?'Storage unavailable':saved]];
+ const bar=$('#statusbar');bar.replaceChildren(...info.map(([k,v])=>{const n=E('span');n.append(E('b','',k+': '),document.createTextNode(String(v)));return n;}));
+ const b=E('button','secondary','Validation: '+(r.errors.length? r.errors.length+' errors':r.missing.length?r.missing.length+' missing fields':r.warnings.length?r.warnings.length+' warnings':'No structural/data flags'));b.onclick=validationDialog;bar.append(b);
+}
+function refresh(full=false){updateTop();if(full)renderSheet();else renderFrameContents();updateStatus();}
+function change(fn,full=false){fn();refresh(full);saveSoon();}
+function openDialog(title,wide=false){
+ const modal=$('#editor');modal.style.width=wide?'min(1250px,96vw)':'min(980px,95vw)';$('#editor-title').textContent=title;$('#editor-body').replaceChildren();$('#editor-actions').replaceChildren();if(!modal.open)modal.showModal();return $('#editor-body');
+}
+const closeDialog=()=>$('#editor').close();
+$('#editor-close').onclick=closeDialog;
+function modalActions(items){const a=$('#editor-actions');a.replaceChildren();for(const [text,callback,cls] of items){const b=E('button',cls||'',text);b.type='button';b.onclick=callback;a.append(b);}}
+function button(label,fn,cls='secondary'){const b=E('button',cls,label);b.type='button';b.onclick=fn;return b;}
+function groupTitle(root,label){root.append(E('div','section-title',label));}
+function formFields(root,defs,values,opt={}){
+ const entries=new Map(),grid=E('div','form-grid');root.append(grid);
+ for(const f of defs){
+  const l=E('label',f.kind==='area'?'full':'',f.label+(f.dim?' ('+unitLabel(f.dim,state.units)+')':''));
+  let n;if(f.kind==='select'){n=E('select');n.add(new Option('Select…',''));for(const item of f.options){const [label,value]=Array.isArray(item)?item:[item,item];n.add(new Option(label,value));}const old=values[f.key]??'';if(old&&!Array.from(n.options).some(o=>o.value===String(old)))n.add(new Option(String(old)+' (saved)',String(old)));n.value=old;}
+  else if(f.kind==='area'){n=E('textarea');n.value=values[f.key]??'';}
+  else if(f.kind==='check'){n=E('input');n.type='checkbox';n.checked=!!values[f.key];l.classList.add('check-row');}
+  else{n=E('input');n.type=f.kind==='number'?'number':f.kind==='date'?'date':'text';if(n.type==='number'){n.step='any';n.value=num(values[f.key])===null?'':fmt(toDisplay(values[f.key],f.dim,state.units));}else n.value=values[f.key]??'';}
+  n.disabled=!(opt.force||state.edit);n.dataset.field=f.key;l.append(n);grid.append(l);entries.set(f.key,{n,f,initial:f.kind==='check'?n.checked:n.value,old:values[f.key]});
+ }
+ function read(target={...values}){for(const [k,e] of entries){const v=e.f.kind==='check'?e.n.checked:e.n.value;if(v===e.initial){if(e.old!==undefined)target[k]=e.old;continue;}target[k]=e.f.kind==='number'?fromDisplay(v,e.f.dim,state.units):v;}return target;}
+ return {entries,read,grid};
+}
+function needEdit(){if(state.edit)return true;say('Switch to Edit mode to modify drawing data.');return false;}
+function saveRecord(list,item,isNew){if(isNew)list.push(item);else{const i=list.findIndex(x=>x.id===item.id);if(i>=0)list[i]=item;}}
+function confirmDelete(message,fn){if(window.confirm(message)){fn();closeDialog();refresh();saveSoon();}}
+function metadataEditor(){
+ const p=project(),d=drawing(),body=openDialog('Project and drawing information');
+ const pf=formFields(body,[T('name','Project name'),T('client','Client / owner'),T('plant','Plant / facility'),T('owner','Responsible organization'),T('classification','Project classification')],p.meta);
+ body.append(E('h3','','Drawing-specific metadata'));
+ const df=formFields(body,metaFields,d.meta);
+ modalActions([['Close',closeDialog,'secondary'],...(state.edit?[['Apply',()=>{p.meta=pf.read();d.meta=df.read();closeDialog();refresh();saveSoon();}]]:[])]);
+}
+function equipmentList(rotating=false){
+ const d=drawing(),body=openDialog(rotating?'Rotating equipment':'Equipment register',true),list=rotating?d.equipment.filter(x=>ROT.has(x.type)):d.equipment;
+ const tools=E('div','row-tools');if(state.edit){tools.append(button(rotating?'＋ Rotating equipment':'＋ Equipment',()=>equipmentEditor(null,rotating?'Pump':'Vessel')),button('＋ Off-page connector',()=>boundaryEditor(null)));}tools.append(button('Stream register',streamList));body.append(tools);
+ const filter=E('input');filter.type='search';filter.placeholder='Search tag, name, type or service';body.append(filter);const table=E('div','table-scroll');body.append(table);
+ const show=()=>{const q=filter.value.toLowerCase(),rows=list.filter(e=>[e.tag,e.name,e.type,e.service].some(x=>String(x||'').toLowerCase().includes(q)));table.innerHTML=mini(['Equipment tag','Equipment name','Type','Service','Position'],rows.map(e=>[link(e.tag||'—','equip',e.id),e.name,e.type,e.service||'—',fmt(e.x)+', '+fmt(e.y)]));};filter.oninput=show;show();
+ modalActions([['Close',closeDialog,'secondary']]);
+}
+function equipmentEditor(id,kind='Vessel'){
+ const d=drawing(),isNew=!id;let e=id?clone(d.equipment.find(x=>x.id===id)):eq('','',kind,560,150);if(!e)return;
+ if(isNew){e.id=uid();const prefix=kind==='Pump'?'P':kind==='Compressor'?'K':kind==='Tower'?'T':kind==='Heat exchanger'?'E':'V';let n=101;while(d.equipment.some(x=>x.tag===prefix+'-'+n))n++;e.tag=prefix+'-'+n;e.name=kind;}
+ const body=openDialog((isNew?'Add equipment':'Equipment — '+e.tag),true),draft={...e.data,...e},xy=[U('x','SVG center X (0–1200)',''),U('y','SVG center Y (0–310)','')];
+ body.append(E('p','subtle','Geometry uses drawing coordinates, not physical dimensions. Equipment data remains common to the drawing; record the governing case in remarks.'));
+ const main=formFields(body,[...equipCommon,...xy],draft);
+ const holder=E('div');body.append(holder);let special;
+ function buildSpecific(){holder.replaceChildren();holder.append(E('h3','','Category-specific design summary'));special=formFields(holder,equipmentSpecific(draft.type),draft);}
+ buildSpecific();main.entries.get('type').n.onchange=()=>{Object.assign(draft,main.read(draft));Object.assign(draft,special.read(draft));buildSpecific();};
+ const actions=[['Close',closeDialog,'secondary']];
+ if(state.edit)actions.push(['Save equipment',()=>{
+  Object.assign(draft,main.read(draft));Object.assign(draft,special.read(draft));
+  if(!String(draft.tag||'').trim()||!String(draft.name||'').trim()){say('Equipment tag and name are required.');return;}
+  if(d.equipment.some(x=>x.id!==e.id&&String(x.tag).toLowerCase()===String(draft.tag).trim().toLowerCase())){alert('Equipment tag already exists.');return;}
+  const tags=['tag','name','type','service','quantity','x','y'];for(const k of tags)e[k]=draft[k];e.x=clamp(coord(e.x,560),20,DW-20);e.y=clamp(coord(e.y,150),20,DH-20);
+  const all=[...equipCommon,...equipmentSpecific(e.type)];e.data={...e.data};for(const f of all)if(!tags.includes(f.key))e.data[f.key]=draft[f.key];
+  saveRecord(d.equipment,e,isNew);closeDialog();refresh();saveSoon();
+ }]);
+ if(state.edit&&!isNew)actions.unshift(['Delete',()=>confirmDelete('Delete equipment? Connected streams will remain and be flagged until reconnected.',()=>{d.equipment=d.equipment.filter(x=>x.id!==id);}), 'danger']);
+ modalActions(actions);
+}
+function boundaryList(){
+ const d=drawing(),body=openDialog('Off-page connectors');if(state.edit)body.append(button('＋ Connector',()=>boundaryEditor(null)));
+ body.insertAdjacentHTML('beforeend',mini(['Connector','X','Y'],d.boundaries.map(b=>[link(b.label,'boundary',b.id),b.x,b.y])));modalActions([['Close',closeDialog,'secondary']]);
+}
+function boundaryEditor(id){
+ const d=drawing(),isNew=!id,b=isNew?{id:'@'+uid(),label:'New connector',x:20,y:155}:clone(d.boundaries.find(x=>x.id===id));if(!b)return;
+ const body=openDialog('Off-page connector'),form=formFields(body,[T('label','Connector label'),U('x','SVG X (0–1200)',''),U('y','SVG Y (0–310)','')],b);
+ const a=[['Close',closeDialog,'secondary']];if(state.edit)a.push(['Save connector',()=>{Object.assign(b,form.read(b));b.x=clamp(coord(b.x,20),12,DW-12);b.y=clamp(coord(b.y,155),15,DH-15);saveRecord(d.boundaries,b,isNew);closeDialog();refresh();saveSoon();}]);if(state.edit&&!isNew)a.unshift(['Delete',()=>confirmDelete('Delete connector? Attached streams will need new endpoints.',()=>d.boundaries=d.boundaries.filter(x=>x.id!==id)),'danger']);modalActions(a);
+}
+function streamList(){
+ const d=drawing(),body=openDialog('Stream register',true);const tool=E('div','row-tools');if(state.edit)tool.append(button('＋ Stream',()=>streamEditor(null)),button('＋ Connector',()=>boundaryEditor(null)));tool.append(button('Expand H&MB',hmbEditor));body.append(tool);
+ const q=E('input');q.type='search';q.placeholder='Search stream number or description';body.append(q);const t=E('div','table-scroll');body.append(t);const show=()=>{t.innerHTML=mini(['Stream','Name','From','To','Category'],d.streams.filter(s=>[s.number,s.name,s.service].some(x=>String(x||'').toLowerCase().includes(q.value.toLowerCase()))).map(s=>[link(s.number||'—','stream',s.id),s.name,endpointLabel(s.from,d),endpointLabel(s.to,d),s.kind]));};q.oninput=show;show();modalActions([['Close',closeDialog,'secondary']]);
+}
+function streamEditor(id){
+ const d=drawing(),isNew=!id;let s=id?clone(d.streams.find(x=>x.id===id)):stream('', 'New stream','','');if(!s)return;
+ if(isNew){let n=101;while(d.streams.some(x=>String(x.number)===String(n)))n++;s.number=String(n);}
+ const body=openDialog((isNew?'Add stream':'Stream '+s.number)+' · '+d.activeCase,true);
+ const endpointOpts=[...d.equipment.map(e=>[(e.tag||'—')+' — '+e.name,e.id]),...d.boundaries.map(b=>['Off-page — '+b.label,b.id])];
+ const staticFields=STREAM_STATIC.map(f=>['from','to'].includes(f.key)?{...f,kind:'select',options:endpointOpts}:f);
+ const sf=formFields(body,staticFields,s);
+ body.append(E('h3','','SVG routing and symbol settings'));
+ const ports=['L','R','T','B'];const layoutFields=[T('fromPort','Source port','select',ports),T('toPort','Destination port','select',ports),U('lx','Symbol X (blank = auto)',''),U('ly','Symbol Y (blank = auto)',''),U('font','Symbol font size',''),U('symbolW','Diamond width',''),U('symbolH','Symbol height',''),T('showNumber','Show stream number','check'),T('showT','Show temperature','check'),T('showP','Show pressure','check'),T('showF','Show flow','check'),T('waypoints','Routing waypoints — one X,Y per line (blank = automatic)','area')];
+ const lf=formFields(body,layoutFields,{...s,waypoints:(s.points||[]).map(p=>p.join(', ')).join('\n')});
+ const v=caseData(s,d),forms=[];
+ for(const [group,fs] of groups){body.append(E('h3','',group));forms.push(formFields(body,fs,v));}
+ const comp=clone(v.composition||[]),compRoot=E('div');body.append(E('h3','','Stream composition'),compRoot);
+ let compForms=[];
+ function compose(){compRoot.replaceChildren();compForms=[];for(let i=0;i<comp.length;i++){const row=E('div');row.append(E('h3','','Component '+(i+1)));const form=formFields(row,[T('name','Component name'),U('mw','Molecular weight','mw'),U('mole','Mole fraction','frac'),U('mass','Mass fraction','frac')],comp[i]);compForms.push(form);if(state.edit)row.append(button('Remove component',()=>{readComp();comp.splice(i,1);compose();},'danger'));compRoot.append(row);}if(state.edit)compRoot.append(button('＋ Component',()=>{readComp();comp.push({name:'',mw:null,mole:null,mass:null});compose();}));}
+ function readComp(){for(let i=0;i<compForms.length;i++)comp[i]=compForms[i].read(comp[i]);}
+ compose();
+ const a=[['Close',closeDialog,'secondary']];
+ if(state.edit)a.push(['Save stream',()=>{
+  Object.assign(s,sf.read(s));const l=lf.read();const points=String(l.waypoints||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(x=>x.split(',').map(y=>num(y.trim())));
+  if(points.some(p=>p.length!==2||p.some(n=>n===null))){alert('Waypoints must be numeric X,Y pairs, one per line.');return;}
+  if(!String(s.number||'').trim()||!String(s.name||'').trim()){alert('Stream number and name are required.');return;}
+  if(d.streams.some(x=>x.id!==s.id&&String(x.number).trim().toLowerCase()===String(s.number).trim().toLowerCase())){alert('Stream number already exists.');return;}
+  for(const f of layoutFields)if(f.key!=='waypoints')s[f.key]=l[f.key];s.points=points.map(p=>[clamp(p[0],0,DW),clamp(p[1],0,DH)]);
+  s.lx=num(s.lx)===null?null:clamp(s.lx,0,DW);s.ly=num(s.ly)===null?null:clamp(s.ly,0,DH);
+  const cd=mutableCase(s,d);for(const f of forms)Object.assign(cd,f.read(cd));readComp();cd.composition=comp.filter(x=>String(x.name||'').trim());
+  saveRecord(d.streams,s,isNew);closeDialog();refresh();saveSoon();
+ }]);if(state.edit&&!isNew)a.unshift(['Delete',()=>confirmDelete('Delete stream and all its operating case values?',()=>d.streams=d.streams.filter(x=>x.id!==id)),'danger']);modalActions(a);
+}
+/* H&MB editor, import/export and record management. */
+function balanceSummary(root,d=drawing()){
+ const r=validation(d),u=state.units;root.replaceChildren();
+ const grid=E('div','reference-grid');
+ for(const [title,value,sub] of [['Boundary balance',r.boundary+' included boundary streams',r.mr===null?'Incomplete verified mass flow':withUnit(r.ins,'mass',u)+' in · '+withUnit(r.outs,'mass',u)+' out'],['Mass residual',r.mr===null?'Not evaluated':withUnit(r.mr,'mass',u),r.massCheck+(r.mPct===null?'':' · '+fmt(r.mPct)+'% of inlet mass')],['Energy residual',r.ep===null?'Not evaluated':withUnit(r.ep,'heat',u),r.energyCheck]]){
+  const box=E('div');box.append(E('strong','',title),E('p','',value),E('span','subtle',sub));grid.append(box);
+ }
+ root.append(grid,E('p','subtle','Boundary = included streams crossing off-page connectors; internal/recycle streams cancel. Steady-state energy residual = Σ inlet mass × enthalpy + net heat/work into control volume − Σ outlet mass × enthalpy. Kinetic/potential terms and accumulation omitted; verify consistent enthalpy reference. No implicit zero duty.'));
+}
+function validationDialog(){
+ const d=drawing(),r=validation(d),body=openDialog('Validation — '+d.activeCase,true),sum=E('div');body.append(sum);balanceSummary(sum,d);
+ for(const [label,items,cls] of [['Connection / data conflicts',r.errors,'error'],['Missing process-condition data',r.missing,'warn'],['Review prompts',r.warnings,'warn']]){
+  body.append(E('h3','',label+' ('+items.length+')'));if(items.length){const ul=E('ul','note-list');for(const item of items)ul.append(E('li','',item));body.append(ul);}else body.append(E('p','subtle','No items flagged.'));
+ }
+ body.append(E('p','subtle','Checks are documentation consistency checks; they do not establish physical or code compliance. Verify complete boundary definition, reaction and energy terms with the process model.'));
+ modalActions([['Close',closeDialog,'secondary']]);
+}
+function hmbEditor(){
+ const d=drawing(),body=openDialog('Expanded heat & material balance — '+d.activeCase,true),tools=E('div','row-tools');
+ const imp=E('input');imp.type='file';imp.accept='.csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';imp.hidden=true;imp.style.display='none';
+ tools.append(button('Export H&MB CSV',()=>downloadHmb(d)),button('Export composition CSV',()=>downloadComposition(d)),button('Validation',validationDialog),button('Stream register',streamList));
+ if(state.edit)tools.append(button('＋ Stream',()=>streamEditor(null)),button('Import CSV / Excel',()=>imp.click()));
+ tools.append(imp);body.append(tools);
+ imp.onchange=async()=>{if(!imp.files?.[0])return;try{const file=imp.files[0];if(file.size>20*1024*1024)throw Error('File exceeds 20 MB.');const rows=file.name.toLowerCase().endsWith('.xlsx')?await xlsxRows(file):parseCSV(await file.text());const plan=planImport(rows,d);if(window.confirm('Import '+plan.length+' stream column(s) into '+d.activeCase+'? Existing matching stream data will be updated; other cases are preserved.')){applyImport(plan,d);refresh();saveSoon();hmbEditor();}}catch(e){alert('Import not applied: '+e.message);}imp.value='';};
+ body.append(E('p','subtle','Import uses the exported H&MB template (Field ID, Parameter, Unit, then stream numbers). Excel .xlsx first worksheet or CSV. Export includes detailed properties and a composition JSON row; unknown new stream numbers are added and flagged until connected.'));
+ const sum=E('div');body.append(sum);balanceSummary(sum,d);
+ const bal=balanceData(d),bf=formFields(body,[U('netHeat','Net heat + work into boundary (signed)','heat'),U('massTolerance','Mass imbalance tolerance (%)','pct'),U('energyTolerance','Absolute energy residual tolerance','heat')],bal);
+ for(const ent of bf.entries.values())ent.n.addEventListener('change',()=>{Object.assign(bal,bf.read(bal));balanceSummary(sum,d);refresh();saveSoon();});
+ const wrap=E('div','table-scroll'),table=E('table','data-table'),head=E('thead'),tr=E('tr');
+ for(const [i,label] of ['Parameter','Unit',...d.streams.map(s=>s.number||'?')].entries()){const h=E('th',i===0?'sticky':'');if(i>1)h.append(button(label,()=>streamEditor(d.streams[i-2].id),'secondary'));else h.textContent=label;tr.append(h);}head.append(tr);table.append(head);const tb=E('tbody');
+ const line=(label,unit,values)=>{const row=E('tr');row.append(E('td','sticky',label),E('td','',unit));for(const val of values){const td=E('td');if(val instanceof Node)td.append(val);else td.textContent=val;row.append(td);}tb.append(row);};
+ line('Stream description','',d.streams.map(s=>button(s.name||'Unnamed',()=>streamEditor(s.id),'secondary')));
+ line('Source','',d.streams.map(s=>endpointLabel(s.from,d)));line('Destination','',d.streams.map(s=>endpointLabel(s.to,d)));line('Fluid service','',d.streams.map(s=>s.service||'—'));line('Operating case','',d.streams.map(()=>d.activeCase));
+ for(const [label,fs] of groups){line(label,'',d.streams.map(()=>''));for(const f of fs){
+  const inputs=d.streams.map(s=>{const v=caseData(s,d)[f.key];if(!state.edit)return E('span',v===null||v===undefined||v===''?'missing':'',v===null||v===undefined||v===''?'—':disp(v,f.dim));
+   let input;if(f.kind==='select'){input=E('select');input.add(new Option('Select…',''));for(const o of f.options)input.add(new Option(o,o));input.value=v||'';}
+   else if(f.kind==='area'){input=E('textarea');input.rows=2;input.value=v||'';}
+   else{input=E('input');input.type=f.kind==='number'?'number':'text';if(f.kind==='number'){input.step='any';input.value=num(v)===null?'':fmt(toDisplay(v,f.dim,state.units));}else input.value=v??'';}
+   input.setAttribute('aria-label',f.label+' — stream '+s.number);if(v===null||v===undefined||v==='')input.classList.add('missing');input.onchange=()=>{mutableCase(s,d)[f.key]=f.kind==='number'?fromDisplay(input.value,f.dim,state.units):input.value;input.classList.toggle('missing',input.value==='');balanceSummary(sum,d);refresh();saveSoon();};return input;
+  });line(f.label,unitLabel(f.dim,state.units),inputs);
+ }}
+ table.append(tb);wrap.append(table);body.append(wrap,E('h3','','Component information (current case)'));
+ const compRows=[];for(const s of d.streams){const v=caseData(s,d);for(const c of v.composition||[]){const f=compositionFlows(v,c);compRows.push([link(s.number,'stream',s.id),c.name,disp(c.mw,'mw'),disp(c.mole),disp(c.mass),disp(f.molar,'molar'),disp(f.mass,'mass')]);}}
+ body.insertAdjacentHTML('beforeend',mini(['Stream','Component','MW ('+unitLabel('mw',state.units)+')','Mole fraction','Mass fraction','Component molar flow ('+unitLabel('molar',state.units)+')','Component mass flow ('+unitLabel('mass',state.units)+')'],compRows));
+ body.append(E('p','subtle','Component flows are derived from entered total molar/mass flows and fractions; mass may be derived from molar flow and MW when no component mass fraction is provided. Edit components in the linked stream editor.'));
+ modalActions([['Close',closeDialog,'secondary']]);
+}
+function genericList(title,key,defs,columns,editor,titleField='revision'){
+ const d=drawing(),body=openDialog(title,true);if(state.edit)body.append(button('＋ Record',()=>editor(null)));
+ const table=E('div','table-scroll');table.innerHTML=mini(columns.map(c=>c[1]),d[key].map(r=>columns.map(([k,label,dim],i)=>i===0?link(r[k]||'—',key==='relief'?'relief':key==='reviews'?'review':'revision',r.id):dim?withUnit(r[k],dim):r[k]||'—')));body.append(table);modalActions([['Close',closeDialog,'secondary']]);
+}
+function recordEditor(id,key,title,defs){
+ const d=drawing(),isNew=!id,r=id?clone(d[key].find(x=>x.id===id)):{id:uid()};if(!r)return;
+ const body=openDialog(title,true);
+ if(key==='relief')body.append(E('p','subtle','Summary only. Enter verified values from separate relief-device studies and datasheets; no orifice sizing is performed.'));
+ if(key==='reviews'||key==='revisions')body.append(E('p','subtle','Store full names, dates and references. Typed names/initials are not verified electronic signatures.'));
+ if(key==='relief')defs=defs.map(f=>f.key==='protected'?{...f,kind:'select',options:d.equipment.map(e=>e.tag)}:f);
+ const form=formFields(body,defs,r),a=[['Close',closeDialog,'secondary']];if(state.edit)a.push(['Save record',()=>{Object.assign(r,form.read(r));saveRecord(d[key],r,isNew);closeDialog();refresh();saveSoon();}]);if(state.edit&&!isNew)a.unshift(['Delete',()=>confirmDelete('Delete this documented record?',()=>d[key]=d[key].filter(x=>x.id!==id)),'danger']);modalActions(a);
+}
+const reliefEditor=id=>recordEditor(id,'relief','Relief device summary',reliefFields);
+const reviewEditor=id=>recordEditor(id,'reviews','Review and approval record',reviewFields);
+const revisionEditor=id=>recordEditor(id,'revisions','Revision history record',reviewFields);
+const reliefList=()=>genericList('Relief and safety device register','relief',reliefFields,[['tag','PSV tag'],['protected','Protected equipment'],['scenario','Scenario'],['set','Set P','pg'],['rate','Relieving rate','mass'],['ref','Study reference']],reliefEditor,'tag');
+const reviewList=()=>genericList('Review and approval records','reviews',reviewFields,[['revision','Rev'],['description','Description'],['prepared','Prepared'],['reviewed','Reviewed'],['approved','Approved'],['date','Date'],['status','Status']],reviewEditor);
+const revisionList=()=>genericList('Revision history','revisions',reviewFields,[['revision','Rev'],['description','Change description'],['prepared','Prepared'],['reviewed','Reviewed'],['approved','Approved'],['date','Date'],['previous','Previous reference']],revisionEditor);
+function notesEditor(){
+ const d=drawing(),notes=clone(d.notes),body=openDialog('General, process, engineering and safety notes');
+ const list=E('div');body.append(list);let forms=[];
+ function read(){for(let i=0;i<forms.length;i++)notes[i]=forms[i].read(notes[i]);}
+ function draw(){list.replaceChildren();forms=[];notes.forEach((n,i)=>{list.append(E('h3','','Note '+(i+1)));forms.push(formFields(list,[T('category','Category','select',noteCategories),T('text','Note text','area')],n));if(state.edit){const r=E('div','row-tools');r.append(button('↑ Move up',()=>{read();if(i>0)[notes[i-1],notes[i]]=[notes[i],notes[i-1]];draw();}),button('↓ Move down',()=>{read();if(i<notes.length-1)[notes[i+1],notes[i]]=[notes[i],notes[i+1]];draw();}),button('Delete',()=>{read();notes.splice(i,1);draw();},'danger'));list.append(r);}});if(state.edit)list.append(button('＋ Note',()=>{read();notes.push({id:uid(),category:'General',text:''});draw();}));}
+ draw();modalActions([['Close',closeDialog,'secondary'],...(state.edit?[['Save notes',()=>{read();d.notes=notes.filter(n=>String(n.text||'').trim());closeDialog();refresh();saveSoon();}]]:[])]);
+}
+function csvCell(v){let t=String(v??'');if(/^[\s]*[=+@-]/.test(t)&&!/^[-+]?\d+(\.\d+)?([eE][-+]?\d+)?$/.test(t.trim()))t="'"+t;return '"'+t.replaceAll('"','""')+'"';}
+function csvBytes(rows){return '\uFEFF'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');}
+function saveBlob(blob,name){const a=E('a');const url=URL.createObjectURL(blob);a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+function safeFilename(s){return String(s||'PFD').replace(/[^a-z0-9._-]+/gi,'-').slice(0,65)||'PFD';}
+const filename=d=>safeFilename((d.meta.number||d.meta.title||'PFD')+'-Rev-'+(d.meta.revision||'Draft')+'-'+d.activeCase);
+function hmbRows(d,u=state.units){
+ const ss=d.streams,rows=[['Field ID','Parameter','Unit',...ss.map(s=>s.number)]];
+ for(const f of STREAM_STATIC){rows.push([f.key,f.label,'',...ss.map(s=>['from','to'].includes(f.key)?s[f.key]:f.key==='include'?String(!!s.include):s[f.key]??'')]);}
+ rows.push(['case','Operating case','',...ss.map(()=>d.activeCase)]);
+ for(const [group,fs] of groups)for(const f of fs)rows.push([f.key,f.label,unitLabel(f.dim,u),...ss.map(s=>{let v=caseData(s,d)[f.key];return f.kind==='number'?fmt(toDisplay(v,f.dim,u)):v??'';})]);
+ rows.push(['composition','Composition data (internal SI JSON)','JSON',...ss.map(s=>JSON.stringify(caseData(s,d).composition||[]))]);return rows;
+}
+function downloadHmb(d){saveBlob(new Blob([csvBytes(hmbRows(d))],{type:'text/csv;charset=utf-8'}),filename(d)+'-HMB.csv');say('H&MB CSV exported.');}
+function downloadComposition(d){
+ const u=state.units,rows=[['Stream number','Stream name','Case','Component','MW ('+unitLabel('mw',u)+')','Mole fraction','Mass fraction','Component molar flow ('+unitLabel('molar',u)+')','Component mass flow ('+unitLabel('mass',u)+')']];
+ for(const s of d.streams){const v=caseData(s,d);for(const c of v.composition||[]){const f=compositionFlows(v,c);rows.push([s.number,s.name,d.activeCase,c.name,fmt(toDisplay(c.mw,'mw',u)),c.mole??'',c.mass??'',fmt(toDisplay(f.molar,'molar',u)),fmt(toDisplay(f.mass,'mass',u))]);}}
+ saveBlob(new Blob([csvBytes(rows)],{type:'text/csv;charset=utf-8'}),filename(d)+'-Composition.csv');
+}
+function parseCSV(text){
+ const rows=[];let row=[],cell='',q=false;for(let i=0;i<text.length;i++){const ch=text[i];if(ch==='"'){if(q&&text[i+1]==='"'){cell+='"';i++;}else q=!q;}else if(!q&&ch===','){row.push(cell);cell='';}else if(!q&&(ch==='\n'||ch==='\r')){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(cell);rows.push(row);row=[];cell='';}else cell+=ch;}
+ if(q)throw Error('Invalid CSV: unmatched quote');if(row.length||cell){row.push(cell);rows.push(row);}if(rows[0]?.[0])rows[0][0]=rows[0][0].replace(/^\uFEFF/,'');return rows;
+}
+function planImport(rows,d){
+ if(!rows.length||String(rows[0][0]).trim().toLowerCase()!=='field id'||String(rows[0][2]).trim().toLowerCase()!=='unit')throw Error('Use an exported H&MB template (Field ID, Parameter, Unit, stream numbers).');
+ const head=rows[0].slice(3).map(x=>String(x??'').trim()),keys=new Set(),plans=head.map(n=>{if(!n||keys.has(n))throw Error('Stream headers must be nonempty and unique.');keys.add(n);return {number:n,static:{},values:{}};});
+ if(!plans.length)throw Error('No stream columns.');
+ const fieldMap=new Map([...STREAM_STATIC,...props].map(f=>[f.key,f]));
+ for(let i=1;i<rows.length;i++){const r=rows[i],key=String(r[0]||'').trim();if(!key||key==='number'||key==='case')continue;const f=fieldMap.get(key);if(!f&&key!=='composition')continue;
+  for(let j=0;j<plans.length;j++){if(j+3>=r.length)continue;const x=String(r[j+3]??'').trim(),p=plans[j];
+   if(key==='composition'){if(x){let a;try{a=JSON.parse(x);}catch{throw Error('Invalid composition JSON for stream '+p.number);}if(!Array.isArray(a)||a.some(c=>!c||typeof c.name!=='string'))throw Error('Invalid composition array.');p.values.composition=a;}else p.values.composition=[];continue;}
+   if(STREAM_STATIC.some(z=>z.key===key)){p.static[key]=key==='include'?['true','yes','1'].includes(x.toLowerCase()):x;continue;}
+   if(f.kind==='number'){if(x===''){p.values[key]=null;continue;}if(num(x)===null)throw Error('Non-numeric '+f.label+' for stream '+p.number+'.');const unit=String(r[2]||'').trim(),match=['SI','US','Field'].find(u=>unitLabel(f.dim,u)===unit);if(!match)throw Error('Unrecognized unit for '+f.label+': '+unit);p.values[key]=fromDisplay(x,f.dim,match);}
+   else p.values[key]=x;
+  }
+ }
+ return plans;
+}
+function applyImport(plans,d){for(const p of plans){let s=d.streams.find(x=>String(x.number)===p.number);if(!s){s=stream(p.number,p.static.name||'Imported stream','','');d.streams.push(s);}Object.assign(s,p.static);s.number=p.number;for(const key of ['from','to']){const val=String(s[key]||'').replace(/^'(?=@)/,'');s[key]=val;const found=d.equipment.find(e=>e.id===val||e.tag===val)||d.boundaries.find(b=>b.id===val||b.label===val);if(found)s[key]=found.id;}Object.assign(mutableCase(s,d),p.values);}}
+/* Minimal offline XLSX reader: stored/deflated ZIP, first sheet cached values. */
+async function xlsxRows(file){
+ const buf=await file.arrayBuffer(),v=new DataView(buf),bytes=new Uint8Array(buf);let eocd=-1;
+ for(let i=bytes.length-22;i>=Math.max(0,bytes.length-65557);i--)if(v.getUint32(i,true)===0x06054b50){eocd=i;break;}if(eocd<0)throw Error('Not a supported XLSX ZIP archive.');
+ const count=v.getUint16(eocd+10,true),entries=new Map();let pos=v.getUint32(eocd+16,true);const dec=new TextDecoder();
+ for(let i=0;i<count;i++){if(v.getUint32(pos,true)!==0x02014b50)throw Error('Invalid ZIP directory.');const method=v.getUint16(pos+10,true),size=v.getUint32(pos+20,true),uncompressed=v.getUint32(pos+24,true),nl=v.getUint16(pos+28,true),xl=v.getUint16(pos+30,true),cl=v.getUint16(pos+32,true),off=v.getUint32(pos+42,true);const name=dec.decode(bytes.slice(pos+46,pos+46+nl));entries.set(name,{method,size,uncompressed,off});pos+=46+nl+xl+cl;}
+ async function getText(name){const en=entries.get(name);if(!en)return '';if(en.uncompressed>30*1024*1024)throw Error('XLSX entry too large.');const o=en.off;if(v.getUint32(o,true)!==0x04034b50)throw Error('Invalid ZIP entry.');const start=o+30+v.getUint16(o+26,true)+v.getUint16(o+28,true),data=bytes.slice(start,start+en.size);if(en.method===0)return dec.decode(data);if(en.method!==8||typeof DecompressionStream==='undefined')throw Error('This browser cannot decode compressed XLSX; save the worksheet as CSV.');const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return new Response(stream).text();}
+ const parse=s=>new DOMParser().parseFromString(s,'application/xml'),nx=(root,name)=>Array.from(root.getElementsByTagNameNS('*',name));
+ const workbook=parse(await getText('xl/workbook.xml')),first=nx(workbook,'sheet')[0];if(!first)throw Error('Workbook has no sheets.');const relid=first.getAttribute('r:id')||first.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');const rels=parse(await getText('xl/_rels/workbook.xml.rels')),target=nx(rels,'Relationship').find(x=>x.getAttribute('Id')===relid)?.getAttribute('Target');const path=target?(target.startsWith('/')?target.slice(1):'xl/'+target.replace(/^\.\//,'')):'xl/worksheets/sheet1.xml';
+ const sharedRaw=await getText('xl/sharedStrings.xml'),shared=sharedRaw?nx(parse(sharedRaw),'si').map(si=>nx(si,'t').map(t=>t.textContent).join('')):[];
+ const xml=await getText(path);if(!xml)throw Error('First worksheet could not be read.');const sheetXml=parse(xml),rows=[];
+ for(const row of nx(sheetXml,'row')){const cells=[];for(const c of nx(row,'c')){const ref=c.getAttribute('r')||'',letters=ref.match(/^[A-Z]+/)?.[0]||'A';let ci=0;for(const a of letters)ci=ci*26+a.charCodeAt(0)-64;ci--;if(ci>1000)throw Error('Too many Excel columns.');const type=c.getAttribute('t'),value=nx(c,'v')[0]?.textContent??'';cells[ci]=type==='s'?(shared[Number(value)]??''):type==='inlineStr'?nx(c,'t').map(n=>n.textContent).join(''):value;}rows.push(Array.from({length:cells.length},(_,i)=>cells[i]??''));if(rows.length>20000)throw Error('Too many Excel rows.');}
+ return rows;
+}
+/* Standard engineering-sheet export independent of the on-screen arrangement. */
+const cropText=(v,width,font=11)=>{const s=String(v??'—'),count=Math.max(2,Math.floor(width/(font*.57)));return s.length>count?s.slice(0,Math.max(1,count-1))+'…':s;};
+function svgText(x,y,v,size=11,weight='',anchor='start'){return '<text x="'+x+'" y="'+y+'" font-family="Arial,sans-serif" font-size="'+size+'" '+(weight?'font-weight="'+weight+'" ':'')+'text-anchor="'+anchor+'" fill="#0b1e39">'+esc(v)+'</text>';}
+function svgTable(x,y,w,h,headers,rows,weights=null,font=10.5){
+ const total=(weights||headers.map(()=>1)).reduce((a,b)=>a+b,0),ws=(weights||headers.map(()=>1)).map(a=>w*a/total),headH=18,rowH=Math.max(14,Math.min(17,Math.floor((h-headH)/Math.max(1,rows.length)))),cap=Math.max(0,Math.floor((h-headH-(rows.length*rowH>h-headH?13:0))/rowH)),visible=rows.slice(0,cap);
+ let out='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+headH+'" fill="#e1ebf4" stroke="#c6d6e3" stroke-width=".7"/>';
+ let xx=x;headers.forEach((val,i)=>{out+=svgText(xx+4,y+13,cropText(val,ws[i]-8,font),font,'bold');xx+=ws[i];});
+ for(let i=0;i<visible.length;i++){const yy=y+headH+i*rowH;out+='<rect x="'+x+'" y="'+yy+'" width="'+w+'" height="'+rowH+'" fill="'+(i%2?'#f3f6fa':'#fff')+'" stroke="#d6e0eb" stroke-width=".5"/>';let px=x;for(let j=0;j<headers.length;j++){out+=svgText(px+4,yy+rowH-4,cropText(visible[i][j]??'—',ws[j]-8,font),font);px+=ws[j];}}
+ if(rows.length>visible.length)out+=svgText(x+4,y+headH+visible.length*rowH+11,'+'+(rows.length-visible.length)+' more records in saved drawing / detailed data',9,'bold');
+ return out;
+}
+function wrapLines(text,width,font=10,maxLines=4){const limit=Math.max(8,Math.floor(width/(font*.56))),words=String(text).split(/\s+/),rows=[];let line='';for(let word of words){if(word.length>limit)word=word.slice(0,limit-1)+'…';if(line&&line.length+word.length+1>limit){rows.push(line);line=word;}else line+=(line?' ':'')+word;if(rows.length===maxLines){rows[rows.length-1]=rows[rows.length-1].slice(0,Math.max(1,limit-1))+'…';return rows;}}if(line)rows.push(line);return rows.slice(0,maxLines);}
+function engineeringSVG(d=drawing(),p=project(),u=state.units,logoData=''){
+ const m=d.meta;
+ let out='<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-label="'+esc(m.title||'PFD engineering sheet')+'"><rect width="1600" height="1120" fill="white"/><rect x="8" y="8" width="1584" height="1104" fill="none" stroke="#17304b" stroke-width="2"/>';
+ out+='<defs>'+FRAME_DEF.map(([id,t,x,y,w,h])=>'<clipPath id="ex-'+id+'"><rect x="'+(x+3)+'" y="'+(y+24)+'" width="'+(w-6)+'" height="'+(h-27)+'"/></clipPath>').join('')+'</defs>';
+ for(const [id,title,x,y,w,h] of FRAME_DEF){
+  const bx=x+7,by=y+30,bw=w-14,bh=h-34;
+  out+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="1" fill="#fff" stroke="#7890a4" stroke-width="1"/><rect x="'+x+'" y="'+y+'" width="'+w+'" height="23" fill="#0b1e39"/><text x="'+(x+7)+'" y="'+(y+16)+'" fill="white" font-family="Arial" font-weight="bold" font-size="13">'+esc(id+' — '+title)+'</text><g clip-path="url(#ex-'+id+')">';
+  if(id==='F03'){
+   // Nested vector viewport: same drawing and symbols, fixed sheet geometry.
+   const scale=Math.min(bw/DW,bh/DH),sx=bx+(bw-DW*scale)/2,sy=by+(bh-DH*scale)/2,markup=diagramSVG(d,u,false,'pfd-export',state.conditions);out+='<g transform="translate('+sx+' '+sy+') scale('+scale+')" font-family="Arial,sans-serif" fill="#0b1e39">'+markup.slice(markup.indexOf('>')+1,markup.lastIndexOf('</svg>'))+'</g>';
+  }else if(id==='F01'){
+   const rows=d.equipment.filter(e=>!ROT.has(e.type)).map(e=>[e.tag,e.name,e.type,e.service||'—',withUnit(e.data?.opT,'temp',u),withUnit(e.data?.opP,'pg',u),withUnit(e.data?.designTMax,'temp',u),withUnit(e.data?.designPMax,'pg',u),e.data?.material||'—',withUnit(e.data?.duty,'heat',u)]);
+   out+=svgTable(bx,by,bw,bh,['Tag','Equipment','Type','Service','Op T','Op P','Design Tmax','Design Pmax','Material','Duty'],rows,[.75,1.6,1,1,.85,.85,.9,.9,.85,.85],10);
+  }else if(id==='F02'){
+   out+=svgTable(bx,by,bw,bh,['PSV','Protected','Scenario','Set P','Rate','Reference'],d.relief.map(r=>[r.tag,r.protected,r.scenario,withUnit(r.set,'pg',u),withUnit(r.rate,'mass',u),r.ref]),[.8,1,1.3,1,1.1,1.3],9.5);
+   if(!d.relief.length)out+=svgText(bx+4,by+36,'No relief records entered — refer to approved relief study.',10);
+  }else if(id==='F04'){
+   out+=svgTable(bx,by,bw,bh,['Tag','Equipment / type','Service','Operating flow','Head','Suction P','Discharge P','Shaft power','NPSHa','NPSHr','Speed'],d.equipment.filter(e=>ROT.has(e.type)).map(e=>[e.tag,(e.name||'')+' / '+e.type,e.service||'—',e.type==='Pump'?withUnit(e.data?.opFlow,'liquid',u):withUnit(e.data?.gasFlow,'gas',u),withUnit(e.data?.head,e.type==='Pump'?'length':'h',u),withUnit(e.data?.suction,'pg',u),withUnit(e.data?.discharge,'pg',u),withUnit(e.data?.brake,'power',u),withUnit(e.data?.npsha,'length',u),withUnit(e.data?.npshr,'length',u),withUnit(e.data?.speed,'rpm',u)]),[.7,1.7,1.2,1.1,1,1,1,1,.7,.7,.7],10);
+  }else if(id==='F05'){
+   const cols=d.streams.slice(0,12),condKeys=['phase','temperature','pressure','mass','molar','actual','standard','density','enthalpy'],fields=condKeys.map(k=>props.find(f=>f.key===k));
+   const rows=[['Description','',...cols.map(s=>s.name||'—')],...fields.map(f=>[f.label,unitLabel(f.dim,u).replace(/ @.*/,''),...cols.map(s=>disp(caseData(s,d)[f.key],f.dim,u))])];
+   out+=svgTable(bx,by,bw,bh-16,['Parameter','Unit',...cols.map(s=>s.number||'?')],rows,[2.1,1.35,...cols.map(()=>1)],9.2);
+   if(d.streams.length>cols.length)out+=svgText(bx,by+bh-5,'First 12 of '+d.streams.length+' streams shown. All streams and detailed properties in H&MB CSV.',10,'bold');
+   else out+=svgText(bx,by+bh-5,'Detailed properties / composition in H&MB CSV · Operating case: '+d.activeCase,10,'bold');
+  }else if(id==='F06'){
+   out+=svgTable(bx,by,bw,bh,['Rev','Prep.','Revw.','Appr.','Date'],d.reviews.map(r=>[r.revision,initials(r.prepared),initials(r.reviewed),initials(r.approved),r.date]),[.6,.7,.7,.7,1.3],10);
+   if(!d.reviews.length)out+=svgText(bx+3,by+35,'No approval records entered.',10);
+  }else if(id==='F10'){
+   out+=svgTable(bx,by,bw,bh,['Rev','Description','Prep.','Date'],d.revisions.map(r=>[r.revision,r.description,initials(r.prepared),r.date]),[.6,2,1,1.4],9.5);
+   if(!d.revisions.length)out+=svgText(bx+3,by+35,'No revision records entered.',10);
+  }else if(id==='F07'){
+   const x0=bx+5,y0=by+4;
+   if(logoData)out+='<image href="'+esc(logoData)+'" x="'+x0+'" y="'+y0+'" width="45" height="36"/>';
+   else out+='<rect x="'+x0+'" y="'+y0+'" width="42" height="32" rx="3" fill="#0b1e39"/><text x="'+(x0+21)+'" y="'+(y0+21)+'" text-anchor="middle" font-family="Arial" font-size="12" font-weight="bold" fill="white">HCE</text>';
+   out+=svgText(x0+51,y0+13,'Houston Chemical & Energy',15,'bold')+svgText(x0+51,y0+28,cropText(m.title||unitName(d.name),bw-70,13),13,'bold');
+   const pairs=[['CLIENT',p.meta.client],['PROJECT',p.meta.name],['FACILITY / UNIT',[p.meta.plant,m.unitNumber||unitName(d.name)].filter(Boolean).join(' / ')],['DRAWING NO.',m.number],['REV',m.revision],['SHEET',(m.sheet||'1')+' / '+(m.totalSheets||'1')],['SIZE / SCALE',(m.size||'A3')+' / '+(m.scale||'NTS')],['STATUS',m.status],['ISSUE / CLASS',[m.issue,m.class].filter(Boolean).join(' / ')]];
+   const cw=bw/3;for(let i=0;i<pairs.length;i++){const px=bx+(i%3)*cw,py=by+38+Math.floor(i/3)*18;out+='<rect x="'+px+'" y="'+py+'" width="'+cw+'" height="18" fill="#fff" stroke="#c3d1de" stroke-width=".6"/>'+svgText(px+3,py+7,pairs[i][0],7.3,'bold')+svgText(px+3,py+15,cropText(pairs[i][1]||'—',cw-6,9),9,'bold');}
+  }else if(id==='F08'){
+   let yy=by+11;for(let i=0;i<d.notes.length&&yy<y+h-9;i++){const lines=wrapLines((i+1)+'. '+d.notes[i].category+': '+d.notes[i].text,bw-5,10,Math.max(1,Math.floor((y+h-yy-7)/13)));for(const line of lines){out+=svgText(bx+3,yy,line,10);yy+=13;}}
+  }else if(id==='F09'){
+   const dy=by+10;
+   out+='<polygon points="'+(bx+13)+','+(dy-9)+' '+(bx+29)+','+dy+' '+(bx+13)+','+(dy+9)+' '+(bx-3)+','+dy+'" fill="white" stroke="#0033cc"/>'+svgText(bx+13,dy+3,'101',8,'bold','middle')+svgText(bx+35,dy+4,'Stream no.',10);
+   out+='<rect x="'+(bx+135)+'" y="'+(dy-9)+'" width="35" height="18" fill="white" stroke="#385875"/>'+svgText(bx+152,dy+3,'T',9,'bold','middle')+svgText(bx+175,dy+4,'Temperature',10);
+   out+='<circle cx="'+(bx+300)+'" cy="'+dy+'" r="10" fill="white" stroke="#385875"/>'+svgText(bx+300,dy+3,'P',9,'bold','middle')+svgText(bx+315,dy+4,'Pressure',10);
+   out+='<polygon points="'+(bx+415)+','+(dy-9)+' '+(bx+440)+','+(dy-9)+' '+(bx+446)+','+(dy+9)+' '+(bx+409)+','+(dy+9)+'" fill="white" stroke="#385875"/>'+svgText(bx+427,dy+3,'F',9,'bold','middle')+svgText(bx+450,dy+4,'Mass flow',10);
+   let dx=bx;for(const [kind,c] of Object.entries(colors)){out+='<path d="M'+dx+' '+(dy+26)+'h22" stroke="'+c+'" stroke-width="3" '+(['Recycle','Signal'].includes(kind)?'stroke-dasharray="5 3"':'')+'/>'+svgText(dx+27,dy+30,kind,10);dx+=130;}
+   out+=svgText(bx,dy+49,'Units: '+u+' · Standard gas volume 0 °C, 101.325 kPa(a)',9.5);
+  }
+  out+='</g>';
+ }
+ return out+'</svg>';
+}
+let cachedLogo=null;
+async function getLogoData(){
+ if(cachedLogo!==null)return cachedLogo;
+ try{const response=await fetch('/static/images/logo.svg',{cache:'force-cache'});if(!response.ok)throw Error('logo');const blob=await response.blob();if(blob.size>300000)throw Error('logo');cachedLogo=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result));r.onerror=reject;r.readAsDataURL(blob);});}catch{cachedLogo='';}return cachedLogo;
+}
+function bytesConcat(parts){let size=0;for(const p of parts)size+=p.length;const all=new Uint8Array(size);let at=0;for(const p of parts){all.set(p,at);at+=p.length;}return all;}
+function pdfFromJpeg(jpeg,pixelW,pixelH){
+ const enc=new TextEncoder(),parts=[],offsets=[0];let len=0;const add=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);len+=b.length;};
+ add('%PDF-1.4\n%HCE\n');function obj(id,content){offsets[id]=len;add(id+' 0 obj\n');for(const c of content)add(c);add('\nendobj\n');}
+ const pw=1190.55,ph=841.89,pad=14.17,scale=Math.min((pw-2*pad)/pixelW,(ph-2*pad)/pixelH),iw=pixelW*scale,ih=pixelH*scale,cmd='q '+iw.toFixed(4)+' 0 0 '+ih.toFixed(4)+' '+((pw-iw)/2).toFixed(4)+' '+((ph-ih)/2).toFixed(4)+' cm /Im0 Do Q\n';
+ obj(1,['<< /Type /Catalog /Pages 2 0 R >>']);obj(2,['<< /Type /Pages /Kids [3 0 R] /Count 1 >>']);obj(3,['<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+pw+' '+ph+'] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>']);obj(4,['<< /Length '+enc.encode(cmd).length+' >>\nstream\n',cmd,'endstream']);obj(5,['<< /Type /XObject /Subtype /Image /Width '+pixelW+' /Height '+pixelH+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.length+' >>\nstream\n',jpeg,'\nendstream']);
+ const start=len;add('xref\n0 6\n0000000000 65535 f \n');for(let i=1;i<=5;i++)add(String(offsets[i]).padStart(10,'0')+' 00000 n \n');add('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n');return bytesConcat(parts);
+}
+async function exportSVG(){const logo=await getLogoData();saveBlob(new Blob([engineeringSVG(drawing(),project(),state.units,logo)],{type:'image/svg+xml;charset=utf-8'}),filename(drawing())+'.svg');say('Fixed engineering-sheet SVG exported.');}
+async function exportPDF(){
+ const btn=$('#export-pdf');btn.disabled=true;btn.textContent='Preparing PDF…';let url='';
+ try{
+  const logo=await getLogoData(),svg=engineeringSVG(drawing(),project(),state.units,logo);
+  url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
+  const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=()=>rej(Error('SVG render failed'));img.src=url;});
+  const canvas=E('canvas');canvas.width=W*2;canvas.height=H*2;const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+  const jpeg=await new Promise((res,rej)=>canvas.toBlob(b=>b?res(b):rej(Error('Image conversion failed')),'image/jpeg',0.96));
+  const pdf=pdfFromJpeg(new Uint8Array(await jpeg.arrayBuffer()),canvas.width,canvas.height);saveBlob(new Blob([pdf],{type:'application/pdf'}),filename(drawing())+'.pdf');say('A3 landscape PDF exported. SVG remains available as editable vector drawing.');
+ }catch(e){say('Direct PDF export failed. Use Print → Save as PDF.');alert('PDF generation failed: '+e.message);}finally{if(url)URL.revokeObjectURL(url);btn.textContent='Export PDF';btn.disabled=false;}
+}
+async function printDrawing(){const logo=await getLogoData();$('#print-sheet').innerHTML=engineeringSVG(drawing(),project(),state.units,logo);window.print();}
+/* Screen controls and frame management. */
+function expandFrame(id){
+ const editors={F01:equipmentList,F02:reliefList,F04:()=>equipmentList(true),F05:hmbEditor,F06:reviewList,F07:metadataEditor,F08:notesEditor,F10:revisionList};
+ if(editors[id]){editors[id]();return;}
+ const b=openDialog(id==='F03'?'Process flow diagram — '+drawing().meta.title:'Legend and drawing symbols',true);
+ if(id==='F03'){
+  const row=E('div','row-tools');row.append(button('Equipment register',()=>equipmentList()),button('Stream register',streamList),button('Off-page connectors',boundaryList));
+  if(state.edit)row.append(button('＋ Equipment',()=>equipmentEditor(null)),button('＋ Stream',()=>streamEditor(null)),button('＋ Connector',()=>boundaryEditor(null)));
+  b.append(row);const diagram=E('div','diagram');diagram.style.height='auto';diagram.style.minHeight='220px';diagram.innerHTML=diagramSVG(drawing(),state.units,true,'pfd-expanded',state.conditions);b.append(diagram,E('p','subtle','Select an equipment symbol or stream number to open its data. Edit its SVG coordinates and routing in the linked editor.'));
+ }else b.innerHTML=legendHTML();
+ modalActions([['Close',closeDialog,'secondary']]);
+}
+function dispatchRecord(node){
+ if(node.dataset.equip){equipmentEditor(node.dataset.equip);return;}
+ if(node.dataset.stream){streamEditor(node.dataset.stream);return;}
+ if(node.dataset.boundary){boundaryEditor(node.dataset.boundary);return;}
+ const k=node.dataset.key,a=node.dataset.act;
+ const actions={'equipment-list':()=>equipmentList(),'rotating-list':()=>equipmentList(true),'boundary-list':boundaryList,'relief-list':reliefList,'review-list':reviewList,'revision-list':revisionList,hmb:hmbEditor,metadata:metadataEditor,notes:notesEditor,'add-stream':()=>{if(needEdit())streamEditor(null);},equip:()=>equipmentEditor(k),stream:()=>streamEditor(k),boundary:()=>boundaryEditor(k),relief:()=>reliefEditor(k),review:()=>reviewEditor(k),revision:()=>revisionEditor(k)};
+ actions[a]?.();
+}
+function handleRecordEvent(ev){
+ const n=ev.target.closest('[data-act],[data-equip],[data-stream],[data-boundary]');if(n){ev.preventDefault();dispatchRecord(n);}
+}
+sheet.addEventListener('click',ev=>{
+ const frame=ev.target.closest('.frame'),f=frame&&frameById(frame.dataset.id);if(f)selectFrame(f);
+ const b=ev.target.closest('[data-frame-action]');
+ if(b&&f){
+  if(b.dataset.frameAction==='expand'){expandFrame(f.id);return;}
+  if(!needEdit())return;
+  if(b.dataset.frameAction==='lock')f.locked=!f.locked;
+  else if(b.dataset.frameAction==='hide')f.visible=false;
+  renderSheet();saveSoon();return;
+ }
+ handleRecordEvent(ev);
+});
+$('#editor-body').addEventListener('click',handleRecordEvent);
+for(const n of [sheet,$('#editor-body')])n.addEventListener('keydown',ev=>{
+ if(!['Enter',' '].includes(ev.key)||ev.target.tagName==='BUTTON')return;
+ if(ev.target.closest('[data-equip],[data-stream],[data-boundary]'))handleRecordEvent(ev);
+});
+function frameManager(){
+ const d=drawing(),body=openDialog('Frame layout and alignment',true);
+ body.append(E('p','subtle','Edit mode unlocks arrangement controls. Visibility and frame coordinates are saved with the selected project / unit. The canonical exported engineering sheet is independent of this screen arrangement.'));
+ const table=E('table','data-table'),thead=E('thead'),th=E('tr');for(const label of ['Frame','Visible','Locked','X','Y','Width','Height',''])th.append(E('th','',label));thead.append(th);table.append(thead);const tb=E('tbody');
+ const msg=E('p','subtle','X/Y and dimensions are engineering-sheet coordinates (1600 × 1120).');
+ for(const f of d.frames){
+  const tr=E('tr');tr.append(E('td','',f.id+' — '+f.title));
+  for(const k of ['visible','locked']){
+   const td=E('td'),c=E('input');c.type='checkbox';c.checked=f[k];c.disabled=!state.edit;c.setAttribute('aria-label',f.id+' '+k);
+   c.onchange=()=>{f[k]=c.checked;renderSheet();saveSoon();};td.append(c);tr.append(td);
+  }
+  const fields={};
+  for(const k of ['x','y','w','h']){
+   const td=E('td'),n=E('input');n.type='number';n.step='1';n.style.minWidth='68px';n.value=f[k];n.disabled=!state.edit||f.locked;n.setAttribute('aria-label',f.id+' '+k);fields[k]=n;td.append(n);tr.append(td);
+  }
+  const td=E('td'),apply=button('Apply',()=>{
+   if(!state.edit||f.locked){msg.textContent='Unlock the frame in Edit mode first.';return;}
+   const r=Object.fromEntries(Object.entries(fields).map(([k,n])=>[k,num(n.value)]));if(Object.values(r).some(v=>v===null)){msg.textContent='Enter numeric coordinates and dimensions.';return;}
+   const {p,collision}=moveFrame(f,r);if(collision&&state.avoid){msg.textContent='Change blocked: '+f.id+' would overlap a visible frame.';return;}
+   Object.assign(f,p);renderSheet();saveSoon();for(const k of Object.keys(fields))fields[k].value=f[k];msg.textContent=f.id+' arrangement saved.';
+  });apply.disabled=!state.edit||f.locked;td.append(apply,button('Expand',()=>expandFrame(f.id)));tr.append(td);tb.append(tr);
+  tr.addEventListener('change',()=>{for(const n of Object.values(fields))n.disabled=!state.edit||f.locked;apply.disabled=!state.edit||f.locked;});
+ }
+ table.append(tb);const outer=E('div','table-scroll');outer.append(table);body.append(outer,msg);
+ const align=formFields(body,[T('moving','Frame to align','select',d.frames.map(f=>[f.id+' — '+f.title,f.id])),T('reference','Reference frame','select',d.frames.map(f=>[f.id+' — '+f.title,f.id])),T('edge','Alignment','select',['Left edges','Top edges','Right edges','Bottom edges','Horizontal centers','Vertical centers'])],{moving:selectedFrame||'F01',reference:'F03',edge:'Left edges'});
+ const row=E('div','row-tools');const alignBtn=button('Align',()=>{
+  const a=align.read(),f=frameById(a.moving),r=frameById(a.reference);if(!f||!r||f===r||f.locked||!state.edit){msg.textContent='Select two different frames; unlock the moving frame.';return;}
+  const n=frameRect(f);if(a.edge==='Left edges')n.x=r.x;if(a.edge==='Top edges')n.y=r.y;if(a.edge==='Right edges')n.x=r.x+r.w-f.w;if(a.edge==='Bottom edges')n.y=r.y+r.h-f.h;if(a.edge==='Horizontal centers')n.x=r.x+(r.w-f.w)/2;if(a.edge==='Vertical centers')n.y=r.y+(r.h-f.h)/2;
+  const {p,collision}=moveFrame(f,n);if(collision&&state.avoid){msg.textContent='Alignment blocked by overlap; move or hide other frames first.';return;}Object.assign(f,p);renderSheet();saveSoon();frameManager();
+ });alignBtn.disabled=!state.edit;row.append(alignBtn);body.append(row);modalActions([['Close',closeDialog,'secondary']]);
+}
+function switchStack(flag){
+ stacked=flag;viewport.classList.toggle('stack',stacked);$('#stack').textContent=stacked?'Engineering sheet':'Stacked view';$('#stack').setAttribute('aria-pressed',String(stacked));for(const id of ['zoom-in','zoom-out','fit'])$('#'+id).disabled=stacked;
+ if(stacked){$('#zoom-label').textContent='Responsive';viewport.scrollLeft=0;viewport.scrollTop=0;}else{setZoom(zoom,false);fit();}
+}
+function newProject(){
+ if(!needEdit())return;
+ const b=openDialog('New engineering project'),f=formFields(b,[T('name','Project name'),T('client','Client'),T('plant','Plant / refinery'),T('owner','Responsible organization')],{name:'',client:'',plant:'',owner:''});
+ modalActions([['Cancel',closeDialog,'secondary'],['Create project',()=>{const v=f.read();if(!String(v.name||'').trim()){alert('Enter a project name.');return;}const p=freshProject(v.name.trim());Object.assign(p.meta,v);state.projects.push(p);state.activeProject=p.id;state.activeUnit='blank';closeDialog();refresh(true);fit();saveSoon();}]]);
+}
+function newCase(){
+ if(!needEdit())return;const d=drawing(),b=openDialog('New operating case'),f=formFields(b,[T('name','Case name'),T('copy','Copy properties from current case','check')],{name:'',copy:false});
+ modalActions([['Cancel',closeDialog,'secondary'],['Create case',()=>{const v=f.read(),n=String(v.name||'').trim();if(!n||d.cases.some(c=>c.toLowerCase()===n.toLowerCase())||['__proto__','constructor','prototype'].includes(n)){alert('Enter a unique case name.');return;}if(v.copy){for(const s of d.streams){s.caseData??={};s.caseData[n]=clone(caseData(s,d));}d.balances[n]=clone(balanceData(d));}d.cases.push(n);d.activeCase=n;closeDialog();refresh();saveSoon();}]]);
+}
+$('#project-select').onchange=e=>{state.activeProject=e.target.value;selectedFrame='';refresh(true);fit();saveSoon();};
+$('#unit-select').onchange=e=>{state.activeUnit=e.target.value;selectedFrame='';refresh(true);fit();saveSoon();};
+$('#case-select').onchange=e=>change(()=>drawing().activeCase=e.target.value);
+$('#drawing-number').onchange=e=>{if(state.edit)change(()=>drawing().meta.number=e.target.value);};
+$('#revision').onchange=e=>{if(state.edit)change(()=>drawing().meta.revision=e.target.value);};
+for(const r of $$('input[name=unit-system]'))r.onchange=()=>{if(r.checked)change(()=>state.units=r.value);};
+$('#mode').onclick=()=>{change(()=>state.edit=!state.edit,true);say(state.edit?'Edit mode: select equipment or streams; drag, resize or align unlocked frames.':'View mode: data and frame arrangement are read-only.');};
+$('#project-details').onclick=metadataEditor;$('#new-project').onclick=newProject;$('#new-case').onclick=newCase;$('#save').onclick=()=>persist(true);
+$('#download-json').onclick=()=>{persist();saveBlob(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),safeFilename(project().meta.name)+'-PFD-project.json');say('Project JSON saved with all process units, cases, data and arrangements.');};
+$('#load-json').onclick=()=>$('#json-file').click();
+$('#json-file').onchange=async e=>{const input=e.target,file=input.files?.[0];if(!file)return;try{if(file.size>30*1024*1024)throw Error('File exceeds 30 MB.');const data=JSON.parse(await file.text());if(!validState(data))throw Error('This is not a compatible PFD project backup.');if(confirm('Replace the local PFD workspace with this saved project backup? Export the current workspace first if needed.')){state=data;selectedFrame='';refresh(true);fit();persist(true);}}catch(ex){alert('JSON not loaded: '+ex.message);}finally{input.value='';}};
+$('#export-svg').onclick=exportSVG;$('#export-pdf').onclick=exportPDF;$('#print').onclick=printDrawing;
+$('#zoom-out').onclick=()=>setZoom(zoom/1.2);$('#zoom-in').onclick=()=>setZoom(zoom*1.2);$('#fit').onclick=fit;$('#stack').onclick=()=>switchStack(!stacked);$('#frames').onclick=frameManager;
+$('#reset-layout').onclick=()=>{if(needEdit()&&confirm('Restore all ten frames to the standard sheet positions, visible and unlocked? Drawing data is unchanged.'))change(()=>drawing().frames=defaultFrames(),true);};
+$('#snap').onchange=e=>change(()=>state.snap=e.target.checked,true);$('#avoid').onchange=e=>change(()=>state.avoid=e.target.checked);$('#conditions').onchange=e=>change(()=>state.conditions=e.target.checked);
+viewport.addEventListener('wheel',e=>{if(!stacked&&(e.ctrlKey||e.metaKey)){e.preventDefault();setZoom(zoom*Math.exp(-e.deltaY*.002));}},{passive:false});
+let pinch=null;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+viewport.addEventListener('touchstart',e=>{if(!stacked&&e.touches.length===2)pinch={distance:dist(e.touches),zoom};},{passive:true});
+viewport.addEventListener('touchmove',e=>{if(pinch&&e.touches.length===2&&!stacked){e.preventDefault();setZoom(pinch.zoom*dist(e.touches)/pinch.distance);}},{passive:false});
+viewport.addEventListener('touchend',()=>pinch=null,{passive:true});viewport.addEventListener('touchcancel',()=>pinch=null,{passive:true});
+refresh(true);
+if(matchMedia('(max-width:650px)').matches)switchStack(true);else requestAnimationFrame(fit);
+window.addEventListener('beforeprint',()=>{$('#print-sheet').innerHTML=engineeringSVG(drawing(),project(),state.units,cachedLogo||'');});
+})();
+</script>
+</body></html>
