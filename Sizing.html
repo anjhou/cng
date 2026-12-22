@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Line Sizing Calculator | Houston Chemical &amp; Energy</title>
+<link rel="stylesheet" href="/static/css/global-styles.css">
+<script defer src="/static/js/global.js"></script>
+<style>
+body.hce-page{margin:0;background:#f3f6fa;color:#0b1e39;font-family:Arial,sans-serif}
+#header .sizing-fallback{background:#0b1e39;color:#fff;padding:12px 24px}
+#header .sizing-fallback a{color:#fff;text-decoration:none;margin-right:18px}
+#sizing{box-sizing:border-box;width:100%;max-width:1324px;margin:auto;padding:20px 16px 32px;color:#0b1e39;font:14px/1.4 Arial,sans-serif}
+#sizing *,#sizing *::before,#sizing *::after{box-sizing:border-box}
+#sizing h1{font-size:26px;margin:0 0 5px;line-height:1.25}
+#sizing h2{font-size:16px;margin:0}
+#sizing p{margin:5px 0 10px}
+#sizing .intro,#sizing .reference{background:white;border:1px solid #d6e0eb;border-radius:12px;padding:16px;margin-bottom:12px}
+#sizing .subtitle{color:#52677b;font-size:13px}
+#sizing .project-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px 12px;margin-top:13px}
+#sizing label{display:block;font-size:12px;font-weight:600;color:#17304b}
+#sizing label input,#sizing label select{margin-top:3px}
+#sizing input,#sizing select,#sizing textarea{display:block;min-width:0;width:100%;font:12px/1.3 Arial,sans-serif;color:#17304b;background:#fff;border:1px solid #9caec1;border-radius:5px;padding:5px 6px;min-height:28px}
+#sizing textarea{min-height:48px;resize:vertical}
+#sizing input:focus,#sizing select:focus,#sizing textarea:focus,#sizing button:focus-visible{outline:2px solid #3675a0;outline-offset:1px}
+#sizing button{font:600 12px/1.2 Arial,sans-serif;border:1px solid #0b1e39;border-radius:6px;background:#0b1e39;color:white;padding:7px 9px;cursor:pointer;white-space:nowrap}
+#sizing button:hover{background:#28577e}
+#sizing button.secondary{color:#0b1e39;background:#fff;border-color:#9caec1}
+#sizing button.secondary:hover{background:#edf3f8}
+#sizing button.danger{background:#fff;color:#992d27;border-color:#c9a09c}
+#sizing button.danger:hover{background:#fff1ef}
+#sizing button:disabled{opacity:.55;cursor:not-allowed}
+#sizing .grid{display:grid;grid-template-columns:repeat(2,minmax(0,640px));gap:12px;justify-content:start;align-items:start}
+#sizing .panel{width:100%;max-width:640px;height:380px;min-width:0;overflow:hidden;background:#fff;border:1px solid #d6e0eb;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:7px}
+#sizing .frame-heading{display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px solid #d6e0eb;padding-bottom:7px;flex:none}
+#sizing .frame-heading h2{font-size:16px;line-height:1.15}
+#sizing .frame-heading small{display:block;margin-top:3px;color:#52677b;font-size:11px;font-weight:400}
+#sizing .frame-heading button{flex:none}
+#sizing .toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:none}
+#sizing .toolbar .section-box{flex:1 1 125px;min-width:110px}
+#sizing .toolbar .jump-box{flex:1 1 100px;min-width:95px}
+#sizing .toolbar select{max-width:100%;text-overflow:ellipsis;font-weight:600}
+#sizing .scroll{flex:1 1 0;min-height:80px;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;border:1px solid #d6e0eb;border-radius:6px;background:#fff}
+#sizing table{width:max-content;min-width:100%;border-spacing:0;table-layout:fixed;border-collapse:separate;font-size:12px}
+#sizing table th,#sizing table td{padding:4px 6px;border-bottom:1px solid #d6e0eb;border-right:1px solid #d6e0eb;vertical-align:middle;min-width:156px;width:156px;max-width:156px}
+#sizing table th:last-child,#sizing table td:last-child{border-right:none}
+#sizing thead th{background:#0b1e39;color:white;position:sticky;top:0;z-index:3;text-align:left;height:52px}
+#sizing thead th.param{z-index:5}
+#sizing .param{width:164px;min-width:164px;max-width:164px;position:sticky;left:0;z-index:2;text-align:left;overflow-wrap:anywhere;box-shadow:1px 0 2px #0b1e3912}
+#sizing tbody tr:nth-child(odd)>*{background:#fff}
+#sizing tbody tr:nth-child(even)>*{background:#f0f4f8}
+#sizing tbody th.param{font-weight:600;color:#17304b}
+#sizing tbody tr.section th,#sizing tbody tr.section td{background:#e1ebf5;color:#17395c;font-weight:700;padding-top:5px;padding-bottom:5px}
+#sizing .unit{font-size:10px;color:#52677b;font-weight:400;display:block}
+#sizing .required{color:#9b3926}
+#sizing .stream-head{display:flex;align-items:flex-start;gap:4px;justify-content:space-between}
+#sizing .stream-title{font-weight:700;overflow-wrap:anywhere;font-size:12px}
+#sizing .stream-head>div{flex:1 1 0;min-width:0}
+#sizing .stream-head input.stream-title{min-width:0;width:100%;min-height:26px;padding:4px 5px;background:#fff;color:#0b1e39;border-color:#a8bdd0;font-weight:700;font-size:12px}
+#sizing .stream-head input.stream-title::placeholder{font-weight:400;color:#52677b}
+#sizing .stream-sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sizing .editable-component-list{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+#sizing .editable-component{display:flex;gap:6px;align-items:center}
+#sizing .editable-component input{flex:1 1 0}
+#sizing .hydraulic-output{font-variant-numeric:tabular-nums;font-weight:600;color:#17395c;display:block}
+#sizing .hydraulic-output:empty::before{content:"—";font-weight:400;color:#52677b}
+#sizing .stream-sub{display:block;font-size:10px;font-weight:400;color:#cfdfec}
+#sizing .stream-head .remove{color:#fff;border:1px solid #a9bacb;background:transparent;padding:2px 5px;line-height:1.1}
+#sizing .stream-head .remove:hover{background:#9b3926}
+#sizing .alert-button{display:block;width:100%;text-align:left;padding:5px 6px;white-space:normal;background:#fff;color:#926119;border-color:#cbb080;font-size:11px}
+#sizing .alert-button.blocked{color:#a0352b;border-color:#d2a09a;background:#fff5f2}
+#sizing .alert-button.clear{color:#275e43;border-color:#91b59d;background:#f0f8f3}
+#sizing .alert-button:hover{background:#f7e9d2}
+#sizing .multi-button{width:100%;text-align:left;white-space:normal;background:#fff;color:#17304b;border-color:#9caec1;min-height:28px;font-weight:400}
+#sizing .multi-button:hover{background:#edf3f8}
+#sizing .doc-entry{display:flex;gap:3px;align-items:center}#sizing .doc-entry input{flex:1 1 0}#sizing .doc-entry button{padding:4px 6px}#sizing .read-only{font-size:12px;color:#52677b}
+#sizing .panel-footer{display:flex;align-items:center;justify-content:space-between;gap:7px;flex:none;color:#52677b;font-size:11px}
+#sizing .panel-footer span{min-width:0}
+#sizing .panel-footer .count{white-space:nowrap;font-weight:600;color:#17395c}
+#sizing .note{line-height:1.5;font-size:12px;color:#52677b}
+#sizing .reference{margin-top:12px;margin-bottom:0;padding:12px 15px}
+#sizing .reference a{color:#0033cc}
+#sizing .reference summary{cursor:pointer;font-weight:700;color:#17304b}
+#sizing .reference p{margin:7px 0 0}
+#sizing dialog{border:1px solid #d6e0eb;border-radius:12px;background:#fff;color:#0b1e39;padding:16px;max-width:94vw;max-height:90dvh;width:480px;overflow:auto;box-shadow:0 16px 55px #0005}
+#sizing dialog::backdrop{background:#0b1e39a6}
+#sizing dialog h2{font-size:18px;margin:0 0 10px}
+#sizing dialog .dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+#sizing dialog label{margin:8px 0}
+#sizing dialog .option-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px}
+#sizing dialog .option-grid label{display:flex;align-items:flex-start;gap:6px;padding:4px 0;margin:0;font-weight:400}
+#sizing dialog input[type=checkbox]{width:16px;height:16px;min-height:16px;margin:0;flex:none}
+#sizing dialog .alert-list{margin:8px 0 12px;padding-left:20px}
+#sizing dialog .alert-list li{margin:5px 0}
+#sizing dialog .alert-group{padding:8px 10px;border:1px solid #d6e0eb;border-radius:6px;margin:8px 0}
+#sizing dialog .alert-group h3{font-size:13px;margin:0}
+#sizing dialog .alert-group.warning{background:#fff9ed;border-color:#ddc28b}
+#sizing dialog .alert-group.error{background:#fff5f2;border-color:#d2a09a}
+#sizing dialog .alert-group.info{background:#edf3f8}
+#sizing #sizing-expanded{width:min(1320px,96vw);max-width:96vw;height:min(810px,92dvh);padding:0;overflow:hidden}
+#sizing #sizing-expanded .panel{max-width:none;width:100%;height:100%;border:none;border-radius:12px;padding:14px}
+#sizing #sizing-expanded table th:not(.param),#sizing #sizing-expanded table td:not(.param){width:170px;min-width:170px;max-width:170px}
+#sizing #sizing-expanded .param{width:208px;min-width:208px;max-width:208px}
+#sizing .save-line{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:11px;color:#52677b}
+#sizing .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:800px){#sizing{padding:12px 8px 24px}#sizing .grid{grid-template-columns:minmax(0,640px);justify-content:center}#sizing .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#sizing .panel{max-width:640px;height:380px}#sizing h1{font-size:23px}}
+@media(max-width:420px){#sizing .panel{padding:7px;height:400px}#sizing .param{width:122px;min-width:122px;max-width:122px}#sizing .frame-heading h2{font-size:14px}#sizing .toolbar button{padding:6px}#sizing .project-grid{gap:7px}#sizing .panel-footer{font-size:10px}#sizing dialog .option-grid{grid-template-columns:1fr}#sizing #sizing-expanded .param{width:125px;min-width:125px;max-width:125px}}
+
+#sizing .status-output{display:block;font-weight:700;line-height:1.25;padding:5px 6px;border:1px solid #d6e0eb;background:#edf3f8;border-radius:5px;color:#17395c;white-space:normal}
+#sizing .status-output.fail{background:#fff1ef;color:#962d28;border-color:#d2a09a}
+#sizing .status-output.warn{background:#fff9ed;color:#835316;border-color:#ddc28b}
+#sizing .status-output.pass{background:#edf7f1;color:#275e43;border-color:#91b59d}
+#sizing .output-value{display:block;color:#17395c;font-weight:600;font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere}
+#sizing .output-value:empty::before{content:'—';font-weight:400;color:#52677b}
+#sizing .criteria-note{font-size:11px;line-height:1.35;color:#52677b}
+#sizing .candidate-review{width:min(1040px,94vw)}
+#sizing .candidate-review .candidate-scroll{overflow:auto;max-height:55dvh;border:1px solid #d6e0eb;border-radius:6px}
+#sizing .candidate-review table{min-width:960px;width:100%}
+#sizing .candidate-review table th,#sizing .candidate-review table td{min-width:80px;width:auto;max-width:250px;padding:6px;white-space:normal}
+#sizing .candidate-review table thead th{height:32px}
+#sizing .candidate-review tbody tr.chosen>td{background:#e3f3e9}
+#sizing .candidate-review .candidate-status{font-weight:700}
+#sizing .candidate-review .candidate-status.good{color:#275e43}
+#sizing .candidate-review .candidate-status.bad{color:#962d28}
+#sizing .reference table{min-width:470px;width:100%;table-layout:auto;margin:7px 0 10px}
+#sizing .reference table th,#sizing .reference table td{width:auto;min-width:0;max-width:none;padding:6px}
+#sizing .reference table th{background:#0b1e39;color:white;text-align:left}
+#sizing .reference .ref-table-wrap{overflow-x:auto}
+#sizing .reference h3{font-size:14px;margin:12px 0 4px}
+#sizing .candidate-button{width:100%;white-space:normal;text-align:left}
+#sizing .calc-note{font-size:11px;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+</style>
+</head>
+<body class="hce-page">
+<div id="header"><header class="site-header hce-header sizing-fallback"><div class="hce-top"><a class="hce-brand" href="/index.html">Houston Chemical &amp; Energy</a></div><nav class="hce-nav"><a href="/index.html">Home</a> <a href="/tools.html">Tools</a> <a href="/MSWS.html">MSWS</a></nav></header></div>
+<main id="sizing">
+<section class="intro">
+<h1>Line Sizing Calculator</h1>
+<p class="subtitle">Refinery piping line list · hydraulic sizing, velocity, pressure drop and governing constraint.</p>
+<div class="project-grid" id="project-fields"></div>
+<div class="save-line"><span id="storage-status" role="status">Worksheet stored locally in this browser.</span><span>US customary inputs · SI calculation equivalents · blank = not entered</span></div>
+</section>
+<div class="grid" id="worksheets">
+<section class="panel" id="process-panel" data-kind="process">
+<div class="frame-heading"><h2 title="Size process piping using documented flow, fluid properties, project constraints, actual bore and engineering review.">Frame #Process <small>Process line sizing worksheet</small></h2><button type="button" class="secondary maximize" data-action="maximize" aria-label="Maximize process worksheet">⤢ Maximize</button></div>
+<div class="toolbar"><button type="button" data-action="add">＋ Add column</button><button type="button" class="secondary" data-action="csv">↓ CSV</button><label class="section-box"><span class="sr-only">Process parameter section</span><select class="section-select" aria-label="Process parameter section"></select></label><label class="jump-box"><span class="sr-only">Jump to process line</span><select class="jump-select" aria-label="Jump to process line"></select></label></div>
+<div class="scroll" tabindex="0" aria-label="Process line sizing spreadsheet"><table aria-label="Process line sizing worksheet"></table></div>
+<div class="panel-footer"><span>Scroll across lines and down parameters. Edit headers; hover labels for guidance.</span><span class="count" aria-live="polite"></span></div>
+</section>
+<section class="panel" id="utility-panel" data-kind="utility">
+<div class="frame-heading"><h2 title="Size utility piping with documented service conditions, approved project constraints and actual pipe bore.">Frame #Utility <small>Utility line sizing worksheet</small></h2><button type="button" class="secondary maximize" data-action="maximize" aria-label="Maximize utility worksheet">⤢ Maximize</button></div>
+<div class="toolbar"><button type="button" data-action="add">＋ Add column</button><button type="button" class="secondary" data-action="csv">↓ CSV</button><label class="section-box"><span class="sr-only">Utility parameter section</span><select class="section-select" aria-label="Utility parameter section"></select></label><label class="jump-box"><span class="sr-only">Jump to utility line</span><select class="jump-select" aria-label="Jump to utility line"></select></label></div>
+<div class="scroll" tabindex="0" aria-label="Utility line sizing spreadsheet"><table aria-label="Utility line sizing worksheet"></table></div>
+<div class="panel-footer"><span>Scroll across lines and down parameters. Edit headers; hover labels for guidance.</span><span class="count" aria-live="polite"></span></div>
+</section>
+</div>
+<details class="reference" open>
+<summary>Calculation basis, limitations and preliminary velocity guidance</summary>
+<p class="note"><strong>Use as preliminary engineering screening only.</strong> A selected candidate is the smallest permitted nominal size meeting the modeled limits entered by the user, not a safe, code-compliant or approved pipe size. Confirm fluid phase, all operating cases, project-approved piping classes, pressure/temperature ratings, stress, wall thickness, materials, fittings, noise, vibration, relief, economics and transient requirements before approval. No design properties or allowable velocities/pressure losses are silently assigned.</p>
+<h3>Calculation method</h3>
+<p class="note">A = πD²/4; V = Q/A; Re = ρVD/μ; Darcy f = 64/Re (laminar), Colebrook–White (turbulent), conservative estimated transition factor with a review flag. ΔP<sub>friction</sub> = f(L + L<sub>eq</sub>)/D × ρV²/2; ΔP<sub>K</sub> = KρV²/2. ΔP<sub>total</sub> = friction + K losses + ρgΔz + entered fixed loss. Positive Δz = outlet above inlet. Loss gradient = (friction + K losses) / physical straight length. Inlet and downstream pressures are static gauge values; a constant bore and matching velocity at endpoints are assumed. Reported pipe IDs are nominal dimensional values, not measured bore or allowances for lining, deposits or tolerances.</p>
+<p class="note">For gas/vapor, calculations are only a low-compressibility-change, constant-density screen using actual flow and properties at the inlet. A conservative model guard excludes cases exceeding Mach 0.3 or a 10% absolute-inlet-pressure change/loss fraction; neither threshold is an approved design limit. Verify with a compressible-flow model even within this guard. Saturated/condensing steam, flashing liquid, two-phase, slurry and non-Newtonian services require suitable separate methods; two-phase/slurry calculations are withheld. For liquid service, check the entire profile for vaporization. NPSHA uses estimated outlet static absolute pressure plus outlet velocity head minus vapor-pressure head plus the entered outlet-to-pump-datum elevation. It assumes equal pipe bore up to the outlet/pump suction reference and requires independently specified pump NPSHR and margin.</p>
+<h3>Illustrative velocity ranges — not project limits</h3>
+<div class="ref-table-wrap"><table aria-label="Typical velocity discussion ranges"><thead><tr><th>Service</th><th>Illustrative ft/s</th><th>Review focus</th></tr></thead><tbody>
+<tr><td>Pump suction</td><td>2–5</td><td>NPSHA, losses</td></tr>
+<tr><td>Pump discharge / general process liquid</td><td>5–10</td><td>Velocity, losses, erosion</td></tr>
+<tr><td>Cooling water</td><td>3–8</td><td>Fouling, losses</td></tr>
+<tr><td>Crude oil</td><td>3–7</td><td>Viscosity, losses</td></tr>
+<tr><td>Process gas</td><td>30–80</td><td>Mach, compressibility, noise</td></tr>
+<tr><td>Saturated steam</td><td>65–100</td><td>Condensation, erosion</td></tr>
+<tr><td>Superheated steam</td><td>100–200</td><td>Noise, vibration, losses</td></tr>
+<tr><td>Slurry / two-phase</td><td>Case-specific</td><td>Specialist hydraulic model</td></tr>
+</tbody></table></div>
+<p class="note"><strong>Illustrative calculation:</strong> 500 US gpm at an entered maximum velocity of 7 ft/s gives a velocity-only bore of about 5.40 in. A 6-in Schedule 40 steel reference pipe has nominal ID 6.065 in; verify pressure drop and all other constraints before selection.</p>
+<p class="note">References: <a target="_blank" rel="noopener noreferrer" href="https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1012-92_VOL3.pdf">DOE Fundamentals Handbook: Fluid Flow</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.asme.org/codes-standards/find-codes-standards/b36-10m-welded-seamless-wrought-steel-pipe">ASME B36.10 pipe dimensional standard</a> · <a target="_blank" rel="noopener noreferrer" href="https://texasflange.com/steel-pipe/">Steel pipe dimensional reference</a> · <a target="_blank" rel="noopener noreferrer" href="https://datatool.pumps.org/introduction-definitions-references/table-of-definitions">Hydraulic Institute definitions</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.asme.org/codes-standards/find-codes-standards/b31-3-process-piping">ASME B31.3 Process Piping</a>.</p>
+</details>
+<dialog id="sizing-modal" aria-labelledby="modal-title"></dialog>
+<dialog id="sizing-expanded" aria-label="Expanded worksheet"></dialog>
+<div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
+</main>
+<script>
+'use strict';
+(() => {
+const $=(s,p=document)=>p.querySelector(s);
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined&&text!==null)n.textContent=text;return n;};
+const processGroups={
+ 'Hydrocarbon streams':['Crude oil','Desalted crude','Atmospheric residue','Vacuum residue','Naphtha','Reformate','Gasoline','Kerosene / Jet fuel','Diesel','Gas oil','Light gas oil (LGO)','Heavy gas oil (HGO)','Vacuum gas oil (VGO)','Light cycle oil (LCO)','Heavy cycle oil (HCO)','LPG','Propane','Butane','Fuel gas','Refinery off-gas'],
+ 'Hydrogen and gas streams':['Hydrogen-rich gas','Makeup hydrogen','Recycle hydrogen','Hydrotreater reactor effluent','Hydrocracker reactor effluent','Sour gas','Acid gas','Wet gas','Flare gas','Tail gas'],
+ 'Sulfur and treating streams':['Sour water','Stripped sour water','Rich amine','Lean amine','Liquid sulfur','Caustic solution','Spent caustic'],
+ 'Chemical and specialty streams':['Benzene-containing hydrocarbons','Butadiene-containing streams','Aromatics','Solvents','Polymerization inhibitor','Catalyst slurry','Chemical injection','Acid solution']
+};
+const utilityGroups={
+ 'Water systems':['Cooling Water','Cooling water supply','Cooling water return','Raw water','Potable water','DM Water','Demineralized water','Boiler feedwater','Condensate','Firewater','Service water','Wash water','Wastewater','Oily water'],
+ 'Steam and condensate':['Steam 50#','Steam 200#','Steam 650#','Steam 1200#','Condensate 50#','Condensate 200#','Condensate 650#','Low-pressure steam','Medium-pressure steam','High-pressure steam','Superheated steam','Steam condensate','Steam tracing','Steam-out service'],
+ 'Air and gas utilities':['N₂','Nitrogen','Nitrogen purge','Fuel Gas','Utility fuel gas','Instrument Air','Plant Air','Utility hydrogen','Carbon dioxide','Inert gas'],
+ 'Heating and cooling utilities':['Hot oil supply','Hot oil return','Thermal fluid','Chilled water supply','Chilled water return','Refrigerant supply','Refrigerant return','Glycol solution'],
+ 'Chemical utilities':['Boiler treatment chemicals','Cooling water treatment chemicals','Corrosion inhibitor','Antifreeze solution','Chemical cleaning solution','Neutralizing chemicals']
+};
+const groups={process:processGroups,utility:utilityGroups};
+const revisions=[...Array.from({length:10},(_,i)=>'Rev '+String(i).padStart(2,'0')),...Array.from({length:21},(_,i)=>'Rev '+i),...Array.from({length:26},(_,i)=>'Rev '+String.fromCharCode(65+i))].filter((v,i,a)=>a.indexOf(v)===i);
+const services=['Pump suction','Pump discharge','General process liquid','Cooling water','Crude oil','Process gas','Saturated steam','Superheated steam','Condensate','Slurry','Two-phase flow','Other / project specific'];
+const guidance={'Pump suction':'2–5 ft/s · review NPSH','Pump discharge':'5–10 ft/s','General process liquid':'5–10 ft/s','Cooling water':'3–8 ft/s','Crude oil':'3–7 ft/s','Process gas':'30–80 ft/s','Saturated steam':'65–100 ft/s','Superheated steam':'100–200 ft/s','Condensate':'Project-specific · check flashing','Slurry':'Case-specific','Two-phase flow':'Case-specific','Other / project specific':'Project-specific'};
+const phases=['Liquid (single-phase)','Gas / vapor (single-phase)','Two-phase / flashing / condensing','Slurry / solids','Non-Newtonian / other'];
+const flowUnits=['US gpm (actual)','acfm (actual)','ft³/s (actual)','m³/h (actual)','m³/s (actual)','lbm/h (mass)','kg/h (mass)'];
+const pipeModes=['Schedule 40 — reference','Schedule 80 — reference','Custom candidates — project IDs','Single trial — actual ID'];
+const reviewOptions=['Pending / not evaluated','Reviewed — see reference','Not applicable — justified'];
+const sections=['Sizing Summary','Line Identification','Flow / Fluid Properties','Pipe & System Geometry','Design Constraints','Pump / Gas Conditional Inputs','Calculated Results','Engineering Review'];
+const fields=[];
+function f(section,id,label,type='text',unit='',tip='',options=[]){fields.push({section,id,label,type,unit,tip:tip||('Enter documented '+label.toLowerCase()+'.'),options});}
+const st='Line Sizing Constraints: Evaluate fluid velocity, allowable pressure drop, erosion, cavitation, Mach number, noise, vibration and applicable service-specific requirements. The preliminary candidate must satisfy all entered mandatory modeled constraints.';
+f(0,'status','Sizing / constraint status','result','','Preliminary sizing outcome; no code or engineering approval.');
+f(0,'candidate','Recommended NPS / trial','result','in','Smallest permitted candidate meeting the entered hydraulic constraints, or single evaluated trial. Reference schedules are dimensional examples only.');
+f(0,'vel','Design velocity','result','ft/s','Mean velocity at margin-adjusted maximum design flow in selected bore.');
+f(0,'totalDp','Total system pressure drop','result','psi','Signed inlet-to-outlet static pressure change: line loss, elevation head and entered fixed loss.');
+f(0,'governing','Governing sizing constraint','result','','Binding restriction inferred from the next smaller eligible candidate, or single-trial screening. Independent constraints may govern.');
+f(0,'candidates','Candidate detail / diagnostics','detail','','Open full candidate-by-candidate calculation and pass/fail diagnostics.');
+f(1,'category','Stream category','static','','Separate process and utility line lists.');
+f(1,'name','Fluid service / stream name','stream','','Choose a suggestion or type any name. Header and worksheet update together.');
+f(1,'lineNo','Line number','text','','Enter approved line-list identification.');
+f(1,'revision','Revision #','combo','','Editable document or line revision.',revisions);
+f(1,'service','Sizing service category','select','','Select service to display illustrative velocity guidance and activate applicable criteria.',services);
+f(1,'phase','Fluid phase','select','','Select documented phase over the entire operating case.',phases);
+f(1,'from','From equipment / node','text','','Upstream process or utility reference point.');
+f(1,'to','To equipment / node','text','','Downstream equipment or reference point.');
+f(1,'pid','P&ID / line-list reference','text','','Document number, revision, and line reference.');
+f(1,'case','Design case / operating mode','combo','','Record the governing normal, maximum, startup or upset condition.','Normal,Maximum design,Startup,Shutdown,Turndown,Other'.split(','));
+f(2,'flowUnit','Flow basis / unit','select','','Select actual volumetric or mass flow. Do not enter standard gas volume as actual.',flowUnits);
+f(2,'normalFlow','Normal / minimum-check flow','num','selected unit','Flow for minimum velocity check. Enter the minimum governing flow if lower than normal.');
+f(2,'designFlow','Maximum / design flow','num','selected unit','Unmargined maximum operating/design flow; must be positive.');
+f(2,'margin','Additional sizing flow margin','num','%','Added once to maximum design flow. Blank = 0%; enter zero explicitly for no extra margin.');
+f(2,'inletP','Operating inlet pressure','num','psig','Static gauge pressure at the inlet boundary. Use the pressure for the governing case.');
+f(2,'opTemp','Operating temperature','num','°F','Document temperature corresponding to entered density and viscosity.');
+f(2,'rho','Fluid density','num','lbm/ft³','Positive mass density at inlet conditions; for gas use actual inlet density.');
+f(2,'mu','Dynamic viscosity','num','cP','Positive dynamic viscosity at same conditions.');
+f(2,'pMax','Maximum operating pressure','num','psig','Document maximum operating pressure over all relevant cases; not a rating check by itself.');
+f(2,'pDesign','Piping design pressure','num','psig','Document approved design pressure; independently verify all applicable cases and allowable class ratings.');
+f(2,'tDesign','Design temperature','num','°F','Record approved piping design temperature.');
+f(2,'propertiesRef','Fluid properties basis / source','area','','Record H&MB stream, condition, data source or simulation case.');
+f(3,'material','Pipe material','combo','','Document material; roughness and dimensions must be verified separately.',['Carbon steel','Stainless steel','Low alloy steel','Duplex stainless steel','Lined pipe','Nonmetallic','Other']);
+f(3,'pipeMode','Candidate / schedule mode','select','','Use illustrative steel Sch 40 or 80 reference IDs, enter a custom project list, or calculate one actual trial bore.',pipeModes);
+f(3,'pipeSpec','Piping class / schedule basis','text','','Enter project-approved pipe spec, schedule and dimensional reference; reference schedules alone do not establish suitable wall thickness.');
+f(3,'allowedNPS','Permitted NPS list','text','decimal in','Optional comma-delimited permitted sizes, e.g., 2, 3, 4, 6, 8. Blank considers all reference/custom candidates; verify project availability.');
+f(3,'customCandidates','Custom candidate list','area','NPS, ID (in)','For Custom mode enter one NPS and actual inside diameter pair per line, e.g., 6, 6.065. Enter decimal NPS. All IDs must be independently verified.');
+f(3,'trialNPS','Single trial NPS','num','in','Only for single trial mode; nominal label, not actual bore.');
+f(3,'trialID','Single trial actual ID','num','in','Only for single trial mode: verified pipe internal diameter, accounting for lining/design bore as needed.');
+f(3,'eps','Absolute internal roughness','num','in','Project-approved absolute roughness for expected condition. Enter zero only for a justified hydraulically smooth screen.');
+f(3,'length','Physical pipe length','num','ft','Total actual straight-pipe centerline length; must be positive for pressure gradient.');
+f(3,'fitMethod','Fittings / valve loss method','select','','Use equivalent length or summed K. Both allowed only for disjoint fittings; avoid double counting.',['None — verified','Equivalent length','Sum K','Both — nonoverlapping']);
+f(3,'eqLength','Equivalent fitting length','num','ft','For equivalent length method. If both are used, include only fittings not represented by K.');
+f(3,'sumK','Sum of minor-loss K','num','dimensionless','For K method. Dimensionless sum for fittings/valves referenced to mean pipe velocity.');
+f(3,'dz','Elevation change (outlet − inlet)','num','ft','Positive uphill; negative downhill. Use zero explicitly for level endpoints. Intermediate elevation/pressure points require separate evaluation.');
+f(3,'fixedDp','Additional fixed loss','num','psi','Non-pipe component loss for the selected design flow (e.g., separately calculated equipment loss). Blank = 0; avoid double counting.');
+f(3,'lossRef','Fittings / route / loss reference','area','','Document hydraulic route and fitting list, K/equivalent-length source, and fixed loss basis.');
+f(4,'criteriaRef','Line sizing constraints / criteria reference','text','',st);
+f(4,'typical','Illustrative velocity guidance','guidance','ft/s','Informational starting ranges supplied in the brief. These do not populate the design constraints.');
+f(4,'vMin','Minimum allowable velocity','num','ft/s','Enter project minimum. Zero if no minimum applies; checked at normal/minimum-check flow.');
+f(4,'vMax','Maximum allowable velocity','num','ft/s','Required documented maximum velocity at effective design flow.');
+f(4,'dpMax','Maximum total allowable ΔP','num','psi','At least one of total ΔP or loss gradient must be set. Total ΔP includes elevation and fixed losses.');
+f(4,'gradMax','Maximum line loss gradient','num','psi/100 ft','At least one pressure-drop limit required. Friction and K loss normalized to physical length; excludes elevation/fixed losses.');
+f(4,'pDownMin','Minimum downstream pressure','num','psig','Optional project minimum static outlet pressure.');
+f(4,'erosion','Maximum erosional velocity','num','ft/s','Optional independently derived/project limit; not a built-in API RP 14E value or proof against erosion.');
+f(4,'machMax','Maximum allowable Mach number','num','—','Required for gas/vapor screening; independent project constraint. Must be positive.');
+f(4,'minNPS','Minimum permitted nominal size','num','in','Optional project minimum nominal pipe size.');
+f(4,'pAllow','Verified allowable pressure at design T','num','psig','Optional separately verified governing pressure-temperature rating. No automatic code thickness/rating calculation.');
+f(4,'noiseCriterion','Noise criterion / reference','text','','Enter project criterion and independent analysis basis.');
+f(4,'vibrationCriterion','Vibration criterion / reference','text','','Enter project flow-induced vibration criteria and analysis basis.');
+f(5,'pAtm','Local atmospheric pressure','num','psia','Required for gas/vapor and pump suction. Also required for liquid vapor-pressure checks. Use actual location/reference basis.');
+f(5,'pv','Liquid vapor pressure','num','psia','Liquid-only: absolute vapor pressure at design flow conditions; required for NPSHA. For other liquids optional endpoint phase check with atmospheric pressure.');
+f(5,'sound','Gas acoustic velocity','num','ft/s','Required for gas/vapor, independently calculated speed of sound at inlet operating conditions.');
+f(5,'npshr','Pump NPSH required','num','ft liquid','Required for Pump suction. Vendor/project NPSHR at applicable design flow and speed.');
+f(5,'npshMargin','Required NPSH margin','num','ft liquid','Required additional NPSHA margin above NPSHR; no default.');
+f(5,'pumpDatum','Suction outlet elevation − pump datum','num','ft','Required for Pump suction. Positive if line outlet/suction reference is above pump NPSH datum. Enter zero only if same datum.');
+f(6,'qNormal','Normal/min-check actual volume flow','result','US gpm','Calculated from entered flow basis using design-condition density for both flows.');
+f(6,'qDesign','Margin-adjusted actual design flow','result','US gpm','Unmargined design flow multiplied by 1 + margin/100.');
+f(6,'qDesignSI','Margin-adjusted actual design flow — SI','result','m³/h','Equivalent actual volumetric flow.');
+f(6,'dReq','Required ID — velocity only','result','in','Continuous diameter from maximum allowable velocity, independent optional erosion/Mach limits and pressure drop not included.');
+f(6,'candidate','Selected NPS / trial','result','in','Selected nominal reference candidate or single trial.');
+f(6,'actualID','Selected actual/nominal bore','result','in','Actual bore in custom/trial mode; nominal reference bore for Sch 40/80.');
+f(6,'actualIDSI','Selected bore — SI','result','mm','Equivalent calculated inside diameter.');
+f(6,'velNormal','Normal/minimum-check velocity','result','ft/s','At entered normal/minimum-check flow.');
+f(6,'vel','Design velocity','result','ft/s','At adjusted design flow.');
+f(6,'velSI','Design velocity — SI','result','m/s','Equivalent mean velocity.');
+f(6,'re','Reynolds number','result','—','ρVD/μ using consistent SI dimensions.');
+f(6,'regime','Hydraulic flow regime','result','','Darcy friction-factor regime; transition is an estimate, not a suitable two-phase classification.');
+f(6,'relrough','Relative roughness','result','—','Absolute roughness divided by bore.');
+f(6,'fDarcy','Darcy friction factor','result','—','Darcy, not Fanning, friction factor.');
+f(6,'fric','Straight-pipe friction loss','result','psi','Darcy–Weisbach straight-pipe loss.');
+f(6,'fitLoss','Fittings / valves loss','result','psi','Calculated equivalent length and/or K loss according to selected method.');
+f(6,'lineDp','Total line friction + fittings','result','psi','Sum of straight-pipe and fitting losses.');
+f(6,'grad','Line loss gradient','result','psi/100 ft','Line loss divided by physical pipe length × 100.');
+f(6,'elev','Elevation contribution','result','psi','Signed hydrostatic change, positive uphill.');
+f(6,'totalDp','Total system pressure drop','result','psi','Signed line loss + elevation + entered fixed loss.');
+f(6,'totalDpSI','Total system pressure drop — SI','result','kPa','Equivalent total system pressure change.');
+f(6,'pDown','Downstream static pressure','result','psig','Inlet static gauge pressure minus total system ΔP.');
+f(6,'erosionRatio','Erosional velocity ratio','result','V / Vmax','Shown when a documented maximum erosional velocity is entered.');
+f(6,'mach','Mach number — inlet screening','result','—','Design velocity divided by specified acoustic velocity; actual downstream Mach requires compressible calculation.');
+f(6,'gasDpPct','Gas pressure-change/loss fraction','result','% inlet abs.','Conservative model-guard metric: maximum of absolute net ΔP and friction+fixed losses, divided by inlet absolute pressure.');
+f(6,'npsha','Available NPSH — pump suction','result','ft liquid','Outlet static absolute pressure minus vapor-pressure head, plus velocity head and datum correction.');
+f(6,'npshSurplus','NPSHA − NPSHR','result','ft liquid','Compare against specified required NPSH margin.');
+f(6,'rhoV2','ρV²','result','lbf/ft²','Momentum flux force basis, without a one-half factor.');
+f(6,'rhoV2SI','ρV² — SI','result','Pa','Momentum flux force basis, without a one-half factor.');
+f(6,'froude','Froude number','result','—','V / √(gD), actual bore; dimensionless screening only.');
+f(6,'governing','Governing sizing constraint','result','','Restriction on next smaller eligible candidate or manual trial.');
+f(6,'status','Constraint compliance status','result','','Record preliminary screen only; independent verification remains mandatory.');
+f(6,'candidates','Candidate detail / diagnostics','detail','','Open full comparison table and review messages.');
+f(7,'noiseReview','Noise assessment','select','','Record independent review status and reference.',reviewOptions);
+f(7,'vibrationReview','Vibration assessment','select','','Record independent review status and reference.',reviewOptions);
+f(7,'erosionReview','Erosion / solids assessment','select','','Record independent service-specific assessment, even if a velocity limit is supplied.',reviewOptions);
+f(7,'phaseReview','Compressible / two-phase / cavitation assessment','select','','Record independent detailed method and result where required.',reviewOptions);
+f(7,'mechReview','Piping class / mechanical / rating review','select','','Verify actual wall, materials, stress, pressure-temperature rating and all governing cases outside this tool.',reviewOptions);
+f(7,'economicReview','Economic optimization assessment','select','','Record capital versus energy/operating-cost review, if required.',reviewOptions);
+f(7,'outsideGoverning','Independent governing constraint','combo','','Enter governing constraint from separately reviewed detailed calculations; not used to fabricate a hydraulic result.',['Velocity limited','Pressure-drop limited','NPSH limited','Erosion limited','Mach-number limited','Noise limited','Vibration limited','Minimum pipe-size limited','Two-phase-flow limited','Economic optimization']);
+f(7,'report','Detailed calculation / review reference','area','','Link calculation report, rated piping specification, applicable cases, and independent engineering dispositions.');
+f(7,'reviewer','Reviewer / discipline','text','','Responsible engineer and discipline for review.');
+f(7,'reviewDate','Review date','date','','Document review date.');
+f(7,'comments','Review comments / action items','area','','Record remaining engineering actions; there is no automatic sign-off.');
+/* Nominal steel pipe dimensions in inches: NPS, OD, Sch40 wall, Sch80 wall.
+   Illustrative dimensional reference only; not a verified piping class. */
+const steel=[
+ [0.5,.840,.109,.147],[.75,1.050,.113,.154],[1,1.315,.133,.179],[1.25,1.660,.140,.191],[1.5,1.900,.145,.200],[2,2.375,.154,.218],[2.5,2.875,.203,.276],[3,3.500,.216,.300],[3.5,4.000,.226,.318],[4,4.500,.237,.337],[5,5.563,.258,.375],[6,6.625,.280,.432],[8,8.625,.322,.500],[10,10.750,.365,.594],[12,12.750,.406,.688],[14,14,.438,.750],[16,16,.500,.844],[18,18,.562,.938],[20,20,.594,1.031],[24,24,.688,1.219]
+];
+const initial={process:['Reformate','Heavy gas oil (HGO)','Vacuum gas oil (VGO)'],utility:['Cooling Water','Steam 50#','Steam 200#','Steam 650#','Steam 1200#','N₂','Fuel Gas','Plant Air','Instrument Air','DM Water','Condensate 50#','Condensate 200#','Condensate 650#']};
+const projectFields=[['project','Project name'],['facility','Refinery / facility'],['unit','Unit / area'],['document','Line list / calculation number'],['rev','Project revision'],['engineer','Responsible engineer'],['date','Worksheet date','date'],['criteria','Project sizing criteria reference']];
+const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+const streamOptions=k=>[...new Set(Object.values(groups[k]).flat())];
+const fresh=(name='')=>({id:uid(),v:{name,pipeMode:pipeModes[0],margin:'',fixedDp:''}});
+const storageKey='hce-sizing-v1';
+let state={project:{},process:initial.process.map(fresh),utility:initial.utility.map(fresh)};
+try{const saved=JSON.parse(localStorage.getItem(storageKey)||'null');if(saved&&saved.project&&['process','utility'].every(k=>Array.isArray(saved[k])&&saved[k].length&&saved[k].every(s=>s&&s.id&&s.v)))state=saved;}catch(e){$('#storage-status').textContent='Local storage unavailable; export CSV to keep data.';}
+const view={process:'all',utility:'all'};
+const panel=k=>$('#'+k+'-panel');
+const get=(s,id)=>s.v[id]??'';
+const val=(s,id)=>String(get(s,id)).trim();
+const num=(s,id)=>{const x=val(s,id);return x!==''&&Number.isFinite(Number(x))?Number(x):null;};
+const name=s=>val(s,'name')||'Untitled line';
+const G=9.80665,FT=.3048,IN=.0254,LB=.45359237,PSI=6894.757293168,LBFT3=LB/(FT**3),GPM=.003785411784/60;
+const GAS_GUARD_MACH=.3,GAS_GUARD_FRAC=.10;
+let saveTimer;
+function persist(){clearTimeout(saveTimer);try{localStorage.setItem(storageKey,JSON.stringify(state));$('#storage-status').textContent='Saved locally in this browser · export CSV for permanent records.';}catch(e){$('#storage-status').textContent='Local storage unavailable · export CSV to keep edits.';}}
+function saveSoon(){clearTimeout(saveTimer);saveTimer=setTimeout(persist,250);}
+window.addEventListener('pagehide',persist);
+function announce(t){$('#announcer').textContent=t;}
+function flowToSI(flow,unit,rhoSI){
+ if(flow===null||flow<0)return null;
+ const mult={'US gpm (actual)':GPM,'acfm (actual)':FT**3/60,'ft³/s (actual)':FT**3,'m³/h (actual)':1/3600,'m³/s (actual)':1};
+ if(Object.hasOwn(mult,unit))return flow*mult[unit];
+ if(rhoSI===null||rhoSI<=0)return null;
+ if(unit==='lbm/h (mass)')return flow*LB/3600/rhoSI;
+ if(unit==='kg/h (mass)')return flow/3600/rhoSI;
+ return null;
+}
+function finite(x){return typeof x==='number'&&Number.isFinite(x)?x:null;}
+const positive=x=>x!==null&&x>0;
+const nonnegative=x=>x!==null&&x>=0;
+function fmt(x){if(x===null||x===undefined||x==='')return '';return typeof x==='number'?(Number.isFinite(x)?String(Number(x.toPrecision(7))):''):String(x);}
+function frictionFactor(re,rr){
+ if(!positive(re)||!nonnegative(rr)||rr>=1)return null;
+ if(re<2300)return {f:64/re,regime:'Laminar'};
+ let x=7;
+ for(let i=0;i<100;i++){
+  const next=-2*Math.log10(rr/3.7+2.51*x/re);
+  if(!Number.isFinite(next)||next<=0)return null;
+  if(Math.abs(next-x)<1e-11){x=next;break;}x=next;
+ }
+ const turbulent=1/(x*x);
+ return re<4000?{f:Math.max(64/re,turbulent),regime:'Transition — review estimate'}:{f:turbulent,regime:'Turbulent'};
+}
+function candidateList(s){
+ let all=[],errors=[];
+ const mode=val(s,'pipeMode');
+ if(mode===pipeModes[0]||mode===pipeModes[1]){
+  const col=mode===pipeModes[0]?2:3;
+  all=steel.map(r=>({nps:r[0],id:Number((r[1]-2*r[col]).toFixed(4)),basis:mode}));
+ }else if(mode===pipeModes[2]){
+  const lines=val(s,'customCandidates').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  const seen=new Set();
+  for(let i=0;i<lines.length;i++){
+   const bits=lines[i].split(',').map(x=>x.trim());
+   if(bits.length!==2||bits.some(x=>!x||!Number.isFinite(Number(x))||Number(x)<=0)){errors.push('Custom candidate row '+(i+1)+': enter positive decimal NPS, actual ID in inches.');continue;}
+   const [nps,id]=bits.map(Number);
+   if(seen.has(nps)){errors.push('Duplicate custom NPS '+nps+'; enter one verified bore per size.');continue;}
+   seen.add(nps);all.push({nps,id,basis:'Custom project candidate'});
+  }
+  if(!lines.length)errors.push('Enter a custom candidate list.');
+ }else if(mode===pipeModes[3]){
+  const nps=num(s,'trialNPS'),id=num(s,'trialID');
+  if(!positive(nps)||!positive(id))errors.push('Enter positive trial NPS and verified inside diameter.');
+  else all=[{nps,id,basis:'Single trial, actual ID'}];
+ }else errors.push('Select candidate / schedule mode.');
+ all.sort((a,b)=>a.nps-b.nps);
+ let allowed=null;
+ if(val(s,'allowedNPS')){
+  const parts=val(s,'allowedNPS').split(',').map(x=>x.trim());
+  if(parts.some(x=>!x||!Number.isFinite(Number(x))||Number(x)<=0))errors.push('Permitted NPS list: use positive comma-separated decimal sizes.');
+  else {allowed=new Set(parts.map(Number));for(const n of allowed)if(!all.some(c=>c.nps===n))errors.push('Permitted NPS '+n+' is not in the selected candidate table.');}
+ }
+ const min=num(s,'minNPS');
+ if(min!==null&&min<=0)errors.push('Minimum permitted NPS must be positive.');
+ const eligible=all.filter(c=>(allowed===null||allowed.has(c.nps))&&(min===null||c.nps>=min));
+ if(!eligible.length&&all.length)errors.push('No candidates fall within the permitted/minimum NPS constraints.');
+ return {all,eligible,errors,restricted:all.length!==eligible.length};
+}
+function makeContext(s){
+ const missing=[],errors=[],warnings=[],add=(a,t)=>{if(!a.includes(t))a.push(t);};
+ const n=id=>num(s,id),v=id=>val(s,id);
+ const nonnegIds=['normalFlow','margin','eps','length','eqLength','sumK','fixedDp','vMin','dpMax','gradMax','pv','npshr','npshMargin'];
+ const positiveIds=['designFlow','rho','mu','vMax','erosion','machMax','minNPS','trialNPS','trialID','pAtm','sound'];
+ for(const id of [...nonnegIds,...positiveIds]){
+  if(v(id)&&n(id)===null)add(errors,(fields.find(f=>f.id===id)?.label||id)+': enter a finite number.');
+ }
+ for(const id of nonnegIds)if(n(id)!==null&&n(id)<0)add(errors,(fields.find(f=>f.id===id)?.label||id)+' cannot be negative.');
+ for(const id of positiveIds)if(n(id)!==null&&n(id)<=0)add(errors,(fields.find(f=>f.id===id)?.label||id)+' must be positive.');
+ // Signed pressure, temperature and elevation fields are allowed to be negative.
+ for(const id of ['inletP','opTemp','pMax','pDesign','tDesign','dz','pDownMin','pAllow','pumpDatum'])if(v(id)&&n(id)===null)add(errors,(fields.find(f=>f.id===id)?.label||id)+': enter a finite number.');
+ const required=(id,label,condition=true)=>{if(condition&&v(id)==='')add(missing,label);};
+ required('phase','Fluid phase');required('service','Sizing service category');required('flowUnit','Flow basis / unit');required('designFlow','Maximum / design flow');required('rho','Fluid density');required('mu','Dynamic viscosity');required('inletP','Operating inlet pressure');required('eps','Absolute internal roughness');required('length','Physical pipe length');required('fitMethod','Fittings / valve loss method');required('dz','Elevation change');required('vMax','Maximum allowable velocity');
+ if(n('length')!==null&&n('length')<=0)add(errors,'Physical pipe length must be positive.');
+ if(n('dpMax')===null&&n('gradMax')===null)add(missing,'Enter at least one allowable pressure-drop limit (total or gradient).');
+ if(n('dpMax')!==null&&n('dpMax')<0)add(errors,'Maximum allowable total pressure drop must be nonnegative.');
+ if(n('gradMax')!==null&&n('gradMax')<=0)add(errors,'Maximum allowable loss gradient must be positive.');
+ if(n('vMin')!==null&&n('vMax')!==null&&n('vMin')>n('vMax'))add(errors,'Minimum velocity exceeds maximum velocity.');
+ if(n('vMin')!==null&&n('vMin')>0)required('normalFlow','Normal / minimum-check flow (minimum velocity is specified)');
+ if(n('normalFlow')!==null&&n('designFlow')!==null&&n('normalFlow')>n('designFlow'))add(errors,'Normal/minimum-check flow exceeds maximum/design flow before margin.');
+ const phase=v('phase'),service=v('service'),isGas=phase===phases[1],isLiquid=phase===phases[0],isSuction=service==='Pump suction';
+ const unsupported=[phases[2],phases[3],phases[4]].includes(phase)||['Slurry','Two-phase flow'].includes(service);
+ if(phase&&!phases.includes(phase))add(errors,'Select a recognized fluid phase.');
+ if(service&&!services.includes(service))add(errors,'Select a recognized sizing service category.');
+ if(v('flowUnit')&&!flowUnits.includes(v('flowUnit')))add(errors,'Select a recognized actual-volume or mass flow unit.');
+ if(isLiquid&&n('inletP')!==null&&n('inletP')<0)required('pAtm','Local atmospheric pressure for subatmospheric liquid service');
+ if(isSuction&&phase&& !isLiquid)add(errors,'Pump suction NPSH calculation requires single-phase Newtonian liquid.');
+ if(['Process gas','Saturated steam','Superheated steam'].includes(service)&&phase&& !isGas&&!unsupported)add(errors,'Selected gas/steam service requires gas/vapor phase or an appropriate detailed phase model.');
+ if(['Cooling water','Crude oil','General process liquid','Pump discharge','Condensate'].includes(service)&&phase&& !isLiquid&&!unsupported)add(errors,'Selected liquid service and fluid phase are inconsistent.');
+ if(v('fitMethod')==='Equivalent length'||v('fitMethod')==='Both — nonoverlapping')required('eqLength','Equivalent fitting length');
+ if(v('fitMethod')==='Sum K'||v('fitMethod')==='Both — nonoverlapping')required('sumK','Sum of minor-loss K');
+ if(v('fitMethod')&&!['None — verified','Equivalent length','Sum K','Both — nonoverlapping'].includes(v('fitMethod')))add(errors,'Invalid fitting loss method.');
+ if(v('fitMethod')==='None — verified'&&((n('eqLength')||0)>0||(n('sumK')||0)>0))add(errors,'Fitting method None conflicts with entered fitting losses.');
+ if(v('fitMethod')==='Equivalent length'&&(n('sumK')||0)>0)add(errors,'K entered but Equivalent length method selected. Use Both only for nonoverlapping fittings.');
+ if(v('fitMethod')==='Sum K'&&(n('eqLength')||0)>0)add(errors,'Equivalent length entered but Sum K method selected.');
+ if(isGas){required('pAtm','Local atmospheric pressure');required('sound','Gas acoustic velocity');required('machMax','Maximum allowable Mach number');add(warnings,'Gas/vapor result is constant-density screening only; obtain detailed compressible/thermal hydraulic calculation.');}
+ if(isSuction){required('pAtm','Local atmospheric pressure');required('pv','Liquid vapor pressure');required('npshr','Pump NPSH required');required('npshMargin','Required NPSH margin');required('pumpDatum','Suction outlet elevation − pump datum');}
+ if(isLiquid&&n('pv')!==null)required('pAtm','Local atmospheric pressure for vapor pressure check');
+ if(isLiquid&&n('pv')===null&&!isSuction)add(warnings,'Liquid vapor pressure not entered; flashing/phase stability is not screened. Check entire line profile.');
+ if(isLiquid&&n('pv')!==null)add(warnings,'Vapor pressure checked at endpoints only; intermediate high points, temperature changes and transients require detailed review.');
+ if(isGas&&n('inletP')!==null&&n('pAtm')!==null&&n('inletP')+n('pAtm')<=0)add(errors,'Inlet absolute pressure must be positive.');
+ if(isLiquid&&n('inletP')!==null&&n('pAtm')!==null&&n('inletP')+n('pAtm')<=0)add(errors,'Inlet absolute pressure must be positive.');
+ if(n('pMax')!==null&&n('inletP')!==null&&n('pMax')<n('inletP'))add(errors,'Recorded maximum operating pressure below entered operating inlet pressure.');
+ if(n('pMax')!==null&&n('pDesign')!==null&&n('pMax')>n('pDesign'))add(errors,'Recorded maximum operating pressure exceeds entered design pressure.');
+ if(n('pDesign')!==null&&n('pAllow')!==null&&n('pDesign')>n('pAllow'))add(errors,'Design pressure exceeds independently entered allowable pressure at design temperature.');
+ if(n('inletP')!==null&&n('pDesign')!==null&&n('inletP')>n('pDesign'))add(errors,'Operating inlet pressure exceeds entered design pressure.');
+ if(n('inletP')!==null&&n('pAllow')!==null&&n('inletP')>n('pAllow'))add(errors,'Operating inlet pressure exceeds independently entered allowable rating.');
+ if(!val(s,'criteriaRef'))add(warnings,'Project-approved line sizing criteria reference not entered; verify the entered limits.');
+ if(!val(s,'pipeSpec'))add(warnings,'Piping class / dimensional reference not entered; verify wall, bore and approved schedule.');
+ if([pipeModes[0],pipeModes[1]].includes(v('pipeMode')))add(warnings,'Reference steel schedule dimensions are illustrative; verify material, permitted sizes, tolerances and actual bore.');
+ if(!v('allowedNPS')&&[pipeModes[0],pipeModes[1]].includes(v('pipeMode')))add(warnings,'Permitted NPS list not entered; screening all sizes in reference table.');
+ if(!v('lineNo'))add(warnings,'Line number not entered.');
+ if(!v('opTemp')||!v('propertiesRef'))add(warnings,'Document the operating temperature and fluid property source; confirm both flow cases use suitable properties.');
+ if(n('vMin')===null)add(warnings,'Minimum velocity criterion not entered; minimum velocity not evaluated.');
+ if(n('erosion')===null)add(warnings,'Erosional velocity limit not entered; erosion not evaluated numerically.');
+ if(n('pDownMin')===null)add(warnings,'Minimum downstream pressure not entered; downstream pressure reported but not checked against a minimum.');
+ if([null].includes(n('pMax'))||n('pDesign')===null||n('pAllow')===null)add(warnings,'Maximum operating/design pressure and verified class rating are not fully documented; mechanical suitability is not established.');
+ for(const [id,lab] of [['noiseReview','Noise'],['vibrationReview','Vibration'],['erosionReview','Erosion / solids'],['phaseReview','Detailed phase / cavitation'],['mechReview','Piping mechanical'],['economicReview','Economic']])if(!['Reviewed — see reference','Not applicable — justified'].includes(v(id)))add(warnings,lab+' independent review pending.');
+ if(!v('report'))add(warnings,'Detailed hydraulic calculation and review reference not entered.');
+ const rho=n('rho')===null?null:n('rho')*LBFT3;
+ const normalQ=flowToSI(n('normalFlow'),v('flowUnit'),rho),designUnmargined=flowToSI(n('designFlow'),v('flowUnit'),rho),margin=n('margin')??0;
+ const designQ=designUnmargined===null?null:finite(designUnmargined*(1+margin/100));
+ if(v('designFlow')&&v('flowUnit')&&designQ===null)add(errors,'Cannot convert design flow to actual volumetric flow; verify unit, density and input values.');
+ if(designQ!==null&&designQ<=0)add(errors,'Margin-adjusted design flow must be positive.');
+ const dReq=positive(designQ)&&positive(n('vMax'))?Math.sqrt(4*designQ/(Math.PI*n('vMax')*FT))/IN:null;
+ const base={qNormal:normalQ===null?null:normalQ/GPM,qDesign:designQ===null?null:designQ/GPM,qDesignSI:designQ===null?null:designQ*3600,dReq};
+ return {missing,errors,warnings,unsupported,isGas,isLiquid,isSuction,rho,mu:n('mu')===null?null:n('mu')*.001,normalQ,designQ,base,s};
+}
+function evaluateCandidate(ctx,c){
+ const s=ctx.s,n=id=>num(s,id),v=id=>val(s,id),rho=ctx.rho,D=c.id*IN,Q=ctx.designQ;
+ const A=Math.PI*D*D/4,vel=Q/A,normal=ctx.normalQ===null?null:ctx.normalQ/A;
+ const rr=n('eps')*IN/D,re=rho*vel*D/ctx.mu,ff=frictionFactor(re,rr);
+ const fails=[],checks=[],notes=[];
+ const check=(label,condition,metric)=>{const good=!!condition;checks.push({label,good,metric});if(!good)fails.push(label);};
+ if(!ff||!Number.isFinite(vel)||!Number.isFinite(re)||re<=0){return {candidate:c,metrics:{actualID:c.id,actualIDSI:c.id*25.4},fails:['Hydraulic correlation / invalid diameter, roughness or Reynolds number'],checks,notes};}
+ const eq=['Equivalent length','Both — nonoverlapping'].includes(v('fitMethod'))?n('eqLength'):0;
+ const K=['Sum K','Both — nonoverlapping'].includes(v('fitMethod'))?n('sumK'):0;
+ const qforce=rho*vel*vel/2;
+ const straight=ff.f*(n('length')*FT)/D*qforce/PSI;
+ const fitting=(ff.f*(eq*FT)/D+K)*qforce/PSI;
+ const lineDp=straight+fitting,grad=lineDp*100/n('length'),elev=rho*G*n('dz')*FT/PSI;
+ const fixed=n('fixedDp')??0,totalDp=lineDp+elev+fixed,pDown=n('inletP')-totalDp;
+ const vfps=vel/FT,vNormal=normal===null?null:normal/FT;
+ const erosionRatio=positive(n('erosion'))?vfps/n('erosion'):null;
+ const mach=ctx.isGas?vfps/n('sound'):null;
+ const pAbs=n('pAtm')===null?null:n('inletP')+n('pAtm'),pDownAbs=n('pAtm')===null?null:pDown+n('pAtm');
+ const gasFraction=ctx.isGas?Math.max(Math.abs(totalDp),lineDp+fixed)/pAbs:null;
+ const npsha=ctx.isSuction?((pDownAbs-n('pv'))*PSI/(rho*G)+vel*vel/(2*G))/FT+n('pumpDatum'):null;
+ const npshSurplus=npsha===null?null:npsha-n('npshr');
+ const m={actualID:c.id,actualIDSI:c.id*25.4,vel:vfps,velSI:vel,velNormal:vNormal,re,regime:ff.regime,relrough:rr,fDarcy:ff.f,fric:straight,fitLoss:fitting,lineDp,grad,elev,totalDp,totalDpSI:totalDp*PSI/1000,pDown,erosionRatio,mach,gasDpPct:gasFraction===null?null:gasFraction*100,npsha,npshSurplus,rhoV2:rho*vel*vel/(PSI/144),rhoV2SI:rho*vel*vel,froude:vel/Math.sqrt(G*D)};
+ for(const [key,x] of Object.entries(m))if(typeof x==='number'&&!Number.isFinite(x)){m[key]=null;if(!fails.includes('Numerical overflow / invalid input'))fails.push('Numerical overflow / invalid input');}
+ const tol=1e-9;const atMost=(x,limit)=>x<=limit+tol*Math.max(1,Math.abs(limit));const atLeast=(x,limit)=>x>=limit-tol*Math.max(1,Math.abs(limit));
+ check('Velocity limited',atMost(vfps,n('vMax')),vfps/n('vMax'));
+ if(n('vMin')!==null&&n('vMin')>0)check('Minimum velocity limited',vNormal!==null&&atLeast(vNormal,n('vMin')),vNormal===null?null:vNormal/n('vMin'));
+ if(n('dpMax')!==null)check('Pressure-drop limited (total)',atMost(totalDp,n('dpMax')),totalDp);
+ if(n('gradMax')!==null)check('Pressure-drop limited (gradient)',atMost(grad,n('gradMax')),grad);
+ if(n('pDownMin')!==null)check('Downstream pressure limited',atLeast(pDown,n('pDownMin')),pDown);
+ if(erosionRatio!==null)check('Erosion limited',atMost(erosionRatio,1),erosionRatio);
+ if(n('pDesign')!==null)check('Entered design pressure exceeded',atMost(pDown,n('pDesign')),pDown);
+ if(n('pAllow')!==null)check('Entered verified pressure rating exceeded',atMost(pDown,n('pAllow')),pDown);
+ if(n('pMax')!==null)check('Recorded maximum operating pressure exceeded',atMost(pDown,n('pMax')),pDown);
+ if(pDownAbs!==null)check('Nonpositive outlet absolute pressure',pDownAbs>0,pDownAbs);
+ if(ctx.isGas){
+  check('Mach-number limited',atMost(mach,n('machMax')),mach);
+  check('Constant-density Mach guard',atMost(mach,GAS_GUARD_MACH),mach);
+  check('Constant-density pressure-change guard',gasFraction!==null&&atMost(gasFraction,GAS_GUARD_FRAC),gasFraction);
+ }
+ if(ctx.isLiquid&&n('pv')!==null&&pAbs!==null){
+  check('Endpoint vaporization / cavitation',Math.min(pAbs,pDownAbs)>n('pv'),Math.min(pAbs,pDownAbs)-n('pv'));
+ }
+ if(ctx.isSuction)check('NPSH limited',npsha!==null&&atLeast(npshSurplus,n('npshMargin')),npshSurplus);
+ if(ff.regime.startsWith('Transition'))notes.push('Transitional Reynolds number; conservative estimated friction factor. Verify with detailed hydraulic model.');
+ return {candidate:c,metrics:m,fails:[...new Set(fails)],checks,notes};
+}
+function calculate(s){
+ const ctx=makeContext(s),catalog=candidateList(s),errors=[...ctx.errors,...catalog.errors],warnings=[...ctx.warnings],missing=[...ctx.missing],rows=[];
+ let out={...ctx.base,status:'',candidate:'',governing:'Not established — enter valid sizing inputs'};
+ if(ctx.unsupported){out.status='Detailed method required — no automatic sizing';out.governing=(val(s,'service')==='Slurry'||val(s,'phase')===phases[3])?'Slurry / solids — specialist review':val(s,'phase')===phases[4]?'Other fluid model — specialist review':'Two-phase-flow limited — specialist review';out.dReq=null;return {out,rows,errors,missing,warnings:[...warnings,'Constant-density single-phase model not applicable. Use independently validated specialist calculation.'],statusClass:'warn'};}
+ if(errors.length){out.status='Input conflict — review';return {out,rows,errors,missing,warnings,statusClass:'fail'};}
+ if(missing.length){out.status='Incomplete — enter sizing inputs';return {out,rows,errors,missing,warnings,statusClass:'warn'};}
+ for(const c of catalog.eligible)rows.push(evaluateCandidate(ctx,c));
+ const chosen=rows.find(r=>r.fails.length===0);
+ const trial=val(s,'pipeMode')===pipeModes[3];
+ const evaluated=chosen||(trial?rows[0]:null);
+ if(evaluated){
+  Object.assign(out,evaluated.metrics);
+  out.candidate=(trial?'Trial NPS ':'NPS ')+fmt(evaluated.candidate.nps)+(trial&&evaluated.fails.length?' — fails':'');
+  if(trial)out.governing=evaluated.fails.length?evaluated.fails.join('; '):'Single trial — no smaller size comparison';
+  else{const index=rows.indexOf(chosen),prior=index>0?rows[index-1]:null;
+   out.governing=prior&&prior.fails.length?prior.fails.join('; '):catalog.restricted?'Minimum / permitted pipe-size limited':'Smallest available reference / project candidate';
+  }
+  warnings.push(...evaluated.notes);
+ }
+ if(chosen)out.status=ctx.isGas?'Gas screen only — compressible review required':trial?'Trial meets entered hydraulic limits — review':'Hydraulic candidate — independent review required';
+ else if(trial){out.status='Trial fails entered constraints';out.governing=evaluated?.fails.join('; ')||'No valid trial result';}
+ else {out.status='No candidate meets entered constraints';out.governing='No feasible modeled candidate — see diagnostics';if(ctx.isGas&&rows.some(r=>r.fails.some(x=>x.includes('Constant-density'))))out.status='No candidate meets entered constraints — gas model review required';}
+ return {out,rows,chosen,errors,missing,warnings,statusClass:chosen?'warn':'fail'};
+}
+function ensureSuggestions(id,items){let d=document.getElementById(id);if(!d){d=el('datalist');d.id=id;for(const x of items)d.append(new Option(x,x));$('#sizing').append(d);}return id;}
+function selectOptions(node,choices,value){node.add(new Option('Select…',''));for(const x of choices)node.add(new Option(x,x));if(value&&!choices.includes(value))node.add(new Option(value,value));node.value=value;}
+function setValue(k,s,id,value){s.v[id]=value;saveSoon();updateDynamic(k);if(['name','lineNo','revision'].includes(id))updateHead(k);}
+function streamInput(k,s,header=false){
+ const n=el('input',header?'stream-title':'');n.type='text';n.placeholder='Choose or type…';n.value=val(s,'name');
+ n.setAttribute('list',ensureSuggestions('sizing-stream-'+k,streamOptions(k)));n.setAttribute('aria-label','Editable '+k+' stream name — '+name(s));n.title='Choose a suggested '+k+' service or type a custom name.';
+ n.dataset.streamName=s.id;n.dataset.field='name';n.dataset.stream=s.id;
+ n.onchange=()=>{setValue(k,s,'name',n.value.trim());persist();};
+ n.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();n.blur();}};
+ return n;
+}
+function fieldInput(k,s,field,result){
+ const label=field.label+' — '+name(s),id=field.id,v=get(s,id);let n;
+ if(field.type==='static')return el('span','read-only',k==='process'?'Process':'Utility');
+ if(field.type==='stream')return streamInput(k,s);
+ if(field.type==='result'){
+  n=el('output',id==='status'?'status-output '+result.statusClass:'output-value',fmt(result.out[id]));n.dataset.result=id;n.dataset.stream=s.id;n.title=field.tip;n.setAttribute('aria-label',label);return n;
+ }
+ if(field.type==='detail'){n=el('button','secondary candidate-button','View inputs / trials ↗');n.type='button';n.title=field.tip;n.setAttribute('aria-label',label);n.onclick=()=>candidateModal(k,s);return n;}
+ if(field.type==='guidance'){n=el('span','criteria-note',guidance[val(s,'service')]||'Select service');n.dataset.guide=s.id;n.title=field.tip;return n;}
+ if(field.type==='select'){n=el('select');selectOptions(n,field.options,v);}
+ else if(field.type==='area'){n=el('textarea');n.rows=id==='customCandidates'?4:2;n.value=v;if(id==='customCandidates')n.placeholder='4, 4.026\n6, 6.065\n8, 7.981';}
+ else {n=el('input');n.type=field.type==='num'?'number':field.type==='date'?'date':'text';n.value=v;if(field.type==='num')n.step='any';if(field.type==='combo')n.setAttribute('list',ensureSuggestions('sizing-opt-'+id,field.options));}
+ n.dataset.field=id;n.dataset.stream=s.id;n.title=field.tip;n.setAttribute('aria-label',label);
+ if(id==='criteriaRef')n.placeholder='Project specification / rev.';
+ if(id==='allowedNPS')n.placeholder='2, 3, 4, 6, 8';
+ if(id==='margin'||id==='fixedDp')n.placeholder='0 (if blank)';
+ n.addEventListener(n.tagName==='SELECT'?'change':'input',()=>setValue(k,s,id,n.value));n.addEventListener('change',persist);
+ return n;
+}
+function render(k){
+ const p=panel(k),scroll=$('.scroll',p),left=scroll.scrollLeft,top=scroll.scrollTop,t=$('table',p);t.replaceChildren();
+ const results=new Map(state[k].map(s=>[s.id,calculate(s)]));
+ const thead=el('thead'),tr=el('tr'),ph=el('th','param','Parameter');ph.scope='col';ph.append(el('span','stream-sub','Units / reference'));tr.append(ph);
+ for(const s of state[k]){
+  const th=el('th');th.scope='col';th.dataset.col=s.id;
+  const head=el('div','stream-head'),body=el('div'),title=streamInput(k,s,true),sub=el('span','stream-sub',[val(s,'lineNo')||'Line number not entered',val(s,'revision')].filter(Boolean).join(' · '));sub.dataset.subtitle=s.id;body.append(title,sub);
+  const rm=el('button','remove','×');rm.type='button';rm.title='Remove column: '+name(s);rm.setAttribute('aria-label',rm.title);rm.onclick=()=>removeModal(k,s);head.append(body,rm);th.append(head);tr.append(th);
+ }
+ thead.append(tr);t.append(thead);
+ const tbody=el('tbody');
+ for(let i=0;i<sections.length;i++){
+  if(view[k]!=='all'&&view[k]!==sections[i])continue;
+  const section=el('tr','section'),label=el('th','param',sections[i]);label.scope='row';section.append(label);for(const s of state[k])section.append(el('td'));tbody.append(section);
+  for(const field of fields.filter(f=>f.section===i)){
+   const r=el('tr'),h=el('th','param',field.label);h.scope='row';h.title=field.tip;if(field.unit)h.append(el('span','unit',field.unit));r.append(h);
+   for(const s of state[k]){const td=el('td');td.append(fieldInput(k,s,field,results.get(s.id)));r.append(td);}tbody.append(r);
+  }
+ }
+ t.append(tbody);scroll.scrollLeft=left;scroll.scrollTop=top;updateHead(k);
+}
+function updateHead(k){
+ const p=panel(k),jump=$('.jump-select',p),current=jump.value;jump.replaceChildren(new Option('Jump to line…',''));
+ state[k].forEach((s,i)=>{
+  for(const input of p.querySelectorAll('[data-stream-name="'+s.id+'"]')){if(document.activeElement!==input&&input.value!==val(s,'name'))input.value=val(s,'name');}
+  const sub=p.querySelector('[data-subtitle="'+s.id+'"]');if(sub)sub.textContent=[val(s,'lineNo')||'Line number not entered',val(s,'revision')].filter(Boolean).join(' · ');
+  jump.add(new Option((i+1)+'. '+name(s),s.id));
+ });
+ if([...jump.options].some(o=>o.value===current))jump.value=current;
+ $('.count',p).textContent=state[k].length+' line'+(state[k].length===1?'':'s');
+}
+function updateDynamic(k){
+ const p=panel(k);
+ for(const s of state[k]){
+  const result=calculate(s);
+  for(const n of p.querySelectorAll('[data-result][data-stream="'+s.id+'"]')){
+   n.textContent=fmt(result.out[n.dataset.result]);
+   if(n.dataset.result==='status')n.className='status-output '+result.statusClass;
+  }
+  const guide=p.querySelector('[data-guide="'+s.id+'"]');if(guide)guide.textContent=guidance[val(s,'service')]||'Select service';
+ }
+}
+const modal=$('#sizing-modal'),expanded=$('#sizing-expanded');
+function openModal(title,sub,wide=false){
+ modal.className=wide?'candidate-review':'';modal.replaceChildren();
+ const h=el('h2','',title);h.id='modal-title';modal.append(h);
+ if(sub)modal.append(el('p','note',sub));
+ if(!modal.open)modal.showModal();return modal;
+}
+function actions(root,buttons){const a=el('div','dialog-actions');for(const [label,cb,cls] of buttons){const b=el('button',cls||'',label);b.type='button';b.onclick=cb;a.append(b);}root.append(a);}
+function listBlock(root,title,items,kind){if(!items.length)return;const sec=el('section','alert-group '+kind);sec.append(el('h3','',title));const ul=el('ul','alert-list');for(const item of items)ul.append(el('li','',item));sec.append(ul);root.append(sec);}
+function candidateModal(k,s){
+ const result=calculate(s),d=openModal('Sizing diagnostics — '+name(s),[val(s,'lineNo'),val(s,'revision'),result.out.status].filter(Boolean).join(' · '),true);
+ listBlock(d,'Input conflicts',result.errors,'error');listBlock(d,'Required sizing inputs',result.missing,'warning');
+ const baseItems=[];
+ for(const [id,label,unit] of [['qDesign','Effective design flow','US gpm'],['dReq','Velocity-only bore','in'],['candidate','Candidate / trial',''],['vel','Design velocity','ft/s'],['totalDp','Total ΔP','psi'],['governing','Governing sizing constraint','']])if(fmt(result.out[id])!=='')baseItems.push(label+': '+fmt(result.out[id])+(unit?' '+unit:''));
+ listBlock(d,'Calculated summary',baseItems,'info');
+ if(result.rows.length){
+  d.append(el('h3','','Candidate comparison'));
+  const wrap=el('div','candidate-scroll'),t=el('table');t.setAttribute('aria-label','Pipe sizing candidate comparison');
+  const hdr=el('thead'),hr=el('tr');for(const label of ['NPS (in)','ID (in)','Design V (ft/s)','Min-check V (ft/s)','Line ΔP (psi)','Total ΔP (psi)','Gradient (psi/100 ft)','P out (psig)','NPSHA (ft)','Mach','Result / limiting constraints']){const h=el('th','',label);h.scope='col';hr.append(h);}hdr.append(hr);t.append(hdr);
+  const body=el('tbody');
+  for(const row of result.rows){const r=el('tr',row===result.chosen?'chosen':''),m=row.metrics;for(const x of [row.candidate.nps,row.candidate.id,m.vel,m.velNormal,m.lineDp,m.totalDp,m.grad,m.pDown,m.npsha,m.mach])r.append(el('td','',fmt(x)||'—'));const verdict=row.fails.length?row.fails.join('; '):row===result.chosen?'Smallest modeled candidate — review':'Meets entered modeled limits';const td=el('td','candidate-status '+(row.fails.length?'bad':'good'),verdict);if(row.notes.length)td.append(el('div','calc-note',row.notes.join('; ')));r.append(td);body.append(r);}
+  t.append(body);wrap.append(t);d.append(wrap);
+ }
+ listBlock(d,'Engineering review / model limitations',[...new Set(result.warnings)],'warning');
+ actions(d,[['Close',()=>d.close()]]);
+}
+function addModal(k){
+ const d=openModal('Add '+k+' line','Select a suggested stream or type a new service name.');
+ const l=el('label','','Stream name'),n=el('input');n.placeholder='Choose or type…';n.setAttribute('list',ensureSuggestions('sizing-stream-'+k,streamOptions(k)));l.append(n);d.append(l);
+ const a=el('label','','Line number (optional)'),ln=el('input');a.append(ln);d.append(a);
+ const b=el('label','','Revision # (optional)'),rev=el('input');rev.setAttribute('list',ensureSuggestions('sizing-opt-revision',revisions));b.append(rev);d.append(b);const msg=el('p','note');msg.setAttribute('role','alert');d.append(msg);
+ actions(d,[['Cancel',()=>d.close(),'secondary'],['Add column',()=>{if(!n.value.trim()){msg.textContent='Enter or select a stream name.';return;}const s=fresh(n.value.trim());s.v.lineNo=ln.value.trim();s.v.revision=rev.value.trim();state[k].push(s);persist();d.close();render(k);jumpTo(k,s.id);announce('Added '+name(s)+' line.');}]]);
+}
+function removeModal(k,s){
+ const d=openModal('Remove line column?',name(s)+' · All input values in this line will be deleted. Export CSV first if a record is required.');
+ actions(d,[['Cancel',()=>d.close(),'secondary'],['Remove column',()=>{state[k]=state[k].filter(x=>x.id!==s.id);if(!state[k].length)state[k].push(fresh());persist();d.close();render(k);announce('Line removed.');},'danger']]);
+}
+function jumpTo(k,id){const p=panel(k),scroll=$('.scroll',p),th=p.querySelector('[data-col="'+id+'"]'),param=$('thead .param',p);if(th){scroll.scrollLeft=Math.max(0,th.getBoundingClientRect().left-scroll.getBoundingClientRect().left+scroll.scrollLeft-param.offsetWidth);$('.jump-select',p).value=id;}}
+let moved=null,anchor=null;
+function toggleExpanded(k){const p=panel(k);if(expanded.open){expanded.close();return;}anchor=document.createComment('frame position');p.before(anchor);moved=p;expanded.append(p);const btn=$('.maximize',p);btn.textContent='⤡ Restore';btn.setAttribute('aria-label','Restore '+k+' worksheet');expanded.showModal();}
+expanded.addEventListener('close',()=>{if(!moved||!anchor)return;anchor.replaceWith(moved);const b=$('.maximize',moved);b.textContent='⤢ Maximize';b.setAttribute('aria-label','Maximize '+moved.dataset.kind+' worksheet');b.focus();moved=null;anchor=null;});
+function csvCell(value){let text=Array.isArray(value)?value.join('; '):String(value??'');if(/^[\s]*[=+@-]/.test(text)&&!/^[-+]?\d+(\.\d+)?([eE][-+]?\d+)?$/.test(text.trim()))text="'"+text;return '"'+text.replaceAll('"','""')+'"';}
+function csvRows(k){
+ const streams=state[k],result=streams.map(calculate),rows=[['Parameter','Unit',...streams.map(name)],['Worksheet category','',...streams.map(()=>k==='process'?'Process':'Utility')]];
+ for(const [id,label] of projectFields)rows.push([label,'',...streams.map(()=>state.project[id]||'')]);
+ for(let i=0;i<sections.length;i++){
+  rows.push([sections[i],'',...streams.map(()=>'')]);
+  for(const field of fields.filter(f=>f.section===i&&f.type!=='detail')){
+   rows.push([field.label,field.unit,...streams.map((s,j)=>field.type==='result'?fmt(result[j].out[field.id]):field.type==='static'?(k==='process'?'Process':'Utility'):field.type==='guidance'?(guidance[val(s,'service')]||''):get(s,field.id))]);
+  }
+ }
+ rows.push(['Missing sizing inputs','',...result.map(r=>r.missing.join('; '))],['Input conflicts','',...result.map(r=>r.errors.join('; '))],['Engineering review warnings','',...result.map(r=>r.warnings.join('; '))]);
+ rows.push(['Candidate trials summary','',...result.map(r=>r.rows.map(x=>'NPS '+x.candidate.nps+' (ID '+x.candidate.id+' in): '+(x.fails.length?x.fails.join(' / '):'meets entered modeled limits')+'; V='+fmt(x.metrics.vel)+' ft/s; total ΔP='+fmt(x.metrics.totalDp)+' psi').join('\n'))]);
+ rows.push(['Calculation limitation','',...streams.map(()=> 'Preliminary single-phase Newtonian screening. Gas constant-density screen only; specialist two-phase/slurry method, detailed hydraulic calculation and independent mechanical/engineering review required. Reference dimensional table does not approve piping class.')]);
+ return rows;
+}
+function exportCSV(k){const rows=csvRows(k),blob=new Blob(['\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='Sizing-'+(k==='process'?'Process':'Utility')+'-'+new Date().toISOString().slice(0,10)+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);announce(k+' line sizing CSV downloaded.');}
+for(const [id,label,type] of projectFields){const l=el('label','',label),n=el('input');n.type=type||'text';n.value=state.project[id]||'';n.oninput=()=>{state.project[id]=n.value;saveSoon();};n.onchange=persist;l.append(n);$('#project-fields').append(l);}
+for(const k of ['process','utility']){
+ const p=panel(k),section=$('.section-select',p);section.add(new Option('All parameters','all'));for(const name of sections)section.add(new Option(name,name));
+ section.onchange=()=>{view[k]=section.value;$('.scroll',p).scrollTop=0;render(k);};
+ $('.jump-select',p).onchange=e=>{if(e.target.value)jumpTo(k,e.target.value);};
+ $('[data-action=add]',p).onclick=()=>addModal(k);$('[data-action=csv]',p).onclick=()=>exportCSV(k);$('[data-action=maximize]',p).onclick=()=>toggleExpanded(k);render(k);
+}
+persist();
+})();
+</script>
+</body>
+</html>
