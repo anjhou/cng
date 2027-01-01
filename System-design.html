@@ -32,6 +32,25 @@ body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#0b1e39}.sd-
 #std1-panels #fd-chart-body svg .fd-emph{font-weight:bold;fill:white}
 #std1-panels #fd-chart-body svg [tabindex]:focus{outline:1px solid white}
 #std1-panels .fd-detail{font-size:8px;padding:2px 3px;background:#f5f9fc}
+#std1-panels #fd-chart-body{position:relative}
+#std1-panels #fd-chart-body .fd-chart-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+#std1-panels #fd-chart-body .fd-chart-stage svg{width:100%!important;height:100%!important;max-width:100%;display:block;min-height:0}
+#std1-panels #fd-chart-body .fd-chart-tools{display:flex;align-items:center;gap:3px;flex:none;height:15px;padding:1px 1px 0;border-top:1px solid #36516e;font-size:7.7px;color:#b9cade;white-space:nowrap}
+#std1-panels #fd-chart-body .fd-chart-tools span{flex:1}
+#std1-panels #fd-chart-body .fd-chart-tools button{font:700 7.7px Arial,sans-serif;background:#24455e;color:#f0f7ff;cursor:pointer;border:1px solid #6686a0;border-radius:3px;padding:1px 4px;height:13px;line-height:10px}
+#std1-panels #fd-chart-body .fd-chart-tools button:hover,#std1-panels #fd-chart-body .fd-chart-tools button:focus-visible{background:#d3e9ff;color:#163d61}
+#std1-panels #fd-chart-body .fd-chart-empty{font-size:10px;text-align:center;line-height:1.5;color:#bbd1e6}
+#std1-panels #fd-chart-body .fd-chart-tooltip{position:absolute;z-index:5;pointer-events:none;max-width:190px;padding:4px 5px;border-radius:4px;border:1px solid #82aacc;background:#f3f8ff;color:#102c48;box-shadow:0 1px 4px #0008;font:8.5px/1.3 Arial,sans-serif;overflow-wrap:anywhere}
+#std1-panels #fd-chart-body .fd-chart-tooltip[hidden]{display:none!important}
+#std1-panels #fd-chart-body svg .fd-legend{cursor:pointer;outline:none}
+#std1-panels #fd-chart-body svg .fd-legend:hover .fd-legend-hit,#std1-panels #fd-chart-body svg .fd-legend:focus-visible .fd-legend-hit{fill:#274b6b;stroke:#86b7e1;stroke-width:.7}
+#std1-panels #fd-chart-body svg .fd-series-hidden .fd-legend-label{opacity:.48}
+#std1-panels #fd-chart-body svg .fd-series-hidden text{text-decoration:line-through}
+#std1-panels #fd-chart-body svg .fd-mark,#std1-panels #fd-chart-body svg .fd-line-mark{cursor:crosshair;outline:none}
+#std1-panels #fd-chart-body svg .fd-mark:hover:not(g),#std1-panels #fd-chart-body svg .fd-mark:focus-visible:not(g){stroke:white;stroke-width:1}
+#std1-panels #fd-chart-body svg .fd-mark:hover .fd-dot,#std1-panels #fd-chart-body svg .fd-mark:focus-visible .fd-dot{stroke:white;stroke-width:1;r:3}
+#std1-panels #fd-chart-body svg .fd-line-mark:hover .fd-visible-line{stroke-width:2.5}
+#std1-panels #fd-chart-body svg .fd-empty-label{paint-order:stroke;stroke:#0b1e39;stroke-width:4;stroke-linejoin:round}
 </style></head><body class="hce-page"><a class="hce-skip" href="#main">Skip to content</a><div id="header"><header class="site-header hce-header"><div class="hce-top"><a class="hce-brand" href="/index.html"><img alt="" height="48" src="/static/images/logo.svg" width="48"/><span>Houston Chemical &amp; Energy<small>ENGINEERING · INTELLIGENCE · TECHNOLOGY</small></span></a><a class="hce-contact" href="/contact.html">Discuss your project ↗</a></div><style id="hce-mobile-navigation-style">
 .hce-header > .hce-mobile-toggle {display:none!important;}
 @media (max-width: 768px) {
@@ -294,74 +313,163 @@ function updateBenefit(){
  document.getElementById('fd-benefit-values').innerHTML=rows.map(([l,v])=>'<tr><td>'+l+'</td><td class="fd-v">'+money(v/feed,4)+'</td><td class="fd-v">'+money(v*24,0)+'</td><td class="fd-v">'+money(v*24*econ.days,0)+'</td></tr>').join('');
 }
 // Native SVG charts render entirely offline, with data titles on chart marks.
+// Per-tab chart visibility, independent of the table and input calculations.
+const hiddenSeries=[new Set(),new Set(),new Set(),new Set()];
+const hiddenCharts=[false,false,false,false];
+let hoverLines={};
+const isVisible=id=>!hiddenSeries[active].has(String(id));
+const noVisible=()=>'<text x="152" y="59" text-anchor="middle" class="fd-emph fd-empty-label">All series hidden · use legend or Show all</text>';
 const navy='#0b1e39',blue='#72b5ff',green='#64d7ad',orange='#ffbc67',muted='#aebfd0';
 function txt(x,y,t,extra=''){return '<text x="'+x+'" y="'+y+'" '+extra+'>'+esc(t)+'</text>'}
 function line(x1,y1,x2,y2,color=muted,extra=''){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" '+extra+'/>'}
-function rect(x,y,w,h,color,tip){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+Math.max(0,h)+'" fill="'+color+'" '+(tip?'tabindex="0" aria-label="'+esc(tip)+'"><title>'+esc(tip)+'</title></rect>':'/>')}
-function dot(x,y,color,tip,r=2){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'" tabindex="0" aria-label="'+esc(tip)+'"><title>'+esc(tip)+'</title></circle>'}
-function path(points,color,extra=''){return '<polyline points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="1.6" stroke-linejoin="round" '+extra+'/>'}
-function svg(title,description,content){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 304 123" role="img" aria-label="'+esc(title)+'"><title>'+esc(title)+'</title><desc>'+esc(description)+'</desc>'+content+'</svg>'}
-function key(x,y,color,label){return rect(x,y-6,7,6,color)+txt(x+10,y,label)}
+function markAttrs(tip,series){return 'class="fd-mark" tabindex="0" data-fd-tip="'+esc(tip)+'" data-fd-mark-series="'+esc(series)+'" aria-label="'+esc(tip)+'"'}
+function rect(x,y,w,h,color,tip,series){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+Math.max(0,h)+'" fill="'+color+'" '+(tip?markAttrs(tip,series):'')+'/>'}
+function dot(x,y,color,tip,r=2,series){
+ // A larger transparent target makes small monthly data points easier to select.
+ return '<g '+markAttrs(tip,series)+'><circle cx="'+x+'" cy="'+y+'" r="'+Math.max(4,r+2)+'" fill="transparent" stroke="none" class="fd-hit"/><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'" class="fd-dot"/></g>';
+}
+function path(points,color,extra,series,tips){
+ hoverLines[series]={points,tips};
+ const pts=points.map(p=>p.join(',')).join(' ');
+ return '<g data-fd-line="'+esc(series)+'" data-fd-mark-series="'+esc(series)+'" class="fd-line-mark"><polyline points="'+pts+'" fill="none" stroke="transparent" stroke-width="9" pointer-events="stroke"/><polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="1.6" stroke-linejoin="round" pointer-events="none" class="fd-visible-line" '+(extra||'')+'/></g>';
+}
+function svg(title,description,content){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 304 110" role="group" aria-label="'+esc(title)+'"><title>'+esc(title)+'</title><desc>'+esc(description)+'</desc>'+content+'</svg>'}
+function legend(id,x,y,w,content,label){
+ const on=isVisible(id);
+ return '<g class="fd-legend'+(on?'':' fd-series-hidden')+'" role="button" tabindex="0" aria-pressed="'+on+'" aria-label="'+esc((on?'Hide ':'Show ')+label)+'" data-fd-series="'+esc(id)+'"><rect class="fd-legend-hit" x="'+(x-2)+'" y="'+(y-9)+'" width="'+w+'" height="13" rx="2" fill="transparent"/><g class="fd-legend-label">'+content+'</g></g>';
+}
+function key(id,x,y,w,color,label){return legend(id,x,y,w,rect(x,y-6,7,6,color)+txt(x+10,y,label),label)}
 function hmbChart(){
  const l=34,r=299,t=24,b=96,max=Math.ceil(feed/10000)*10000, y=v=>b-(b-t)*v/max;
- let s=key(6,10,blue,'Feed')+key(54,10,green,'Vapor product')+key(141,10,orange,'Liquid product')+txt(300,10,'klb/hr','text-anchor="end" class="fd-muted"');
+ let s=key('feed',6,10,44,blue,'Feed')+key('vapor',54,10,84,green,'Vapor product')+key('liquid',141,10,88,orange,'Liquid product')+txt(300,10,'klb/hr','text-anchor="end" class="fd-muted"');
  for(let i=0;i<=4;i++){let v=i*max/4,yy=y(v);s+=line(l,yy,r,yy,'#3f556b','stroke-width=".65"')+txt(l-4,yy+2.6,num(v/1000,1),'text-anchor="end" class="fd-muted"')}
  const blocks=[['Unit',feed,gas,liq],['V-101',feed,gas,liq],['K-101',gas,gas,0],['P-101',liq,0,liq],['LV-101',liq,0,liq]];
- blocks.forEach(([tag,F,V,L],i)=>{const cx=l+(i+.5)*(r-l)/blocks.length,w=14;
- s+=rect(cx-w-2,y(F),w,b-y(F),blue,tag+' feed: '+num(F,1)+' lb/hr');
- if(V)s+=rect(cx+2,y(V),w,b-y(V),green,tag+' vapor product: '+num(V,1)+' lb/hr');
- if(L)s+=rect(cx+2,y(V+L),w,y(V)-y(V+L),orange,tag+' liquid product: '+num(L,1)+' lb/hr');
- s+=txt(cx,107,tag,'text-anchor="middle"')+txt(cx,y(F)-3,num(F/1000,1),'text-anchor="middle" class="fd-emph"');
+ blocks.forEach(([tag,F,V,L],i)=>{const cx=l+(i+.5)*(r-l)/blocks.length,w=14,shownV=isVisible('vapor')?V:0,shownL=isVisible('liquid')?L:0;
+ if(isVisible('feed'))s+=rect(cx-w-2,y(F),w,b-y(F),blue,tag+' feed: '+num(F,1)+' lb/hr','feed')+txt(cx-w/2-2,y(F)-3,num(F/1000,1),'text-anchor="middle" class="fd-emph"');
+ if(shownV)s+=rect(cx+2,y(shownV),w,b-y(shownV),green,tag+' vapor product: '+num(V,1)+' lb/hr','vapor');
+ if(shownL)s+=rect(cx+2,y(shownV+shownL),w,y(shownV)-y(shownV+shownL),orange,tag+' liquid product: '+num(L,1)+' lb/hr','liquid');
+ s+=txt(cx,106,tag,'text-anchor="middle"');
  });
- s+=txt(152,120,'Nominal steady state · stacked products · animation-independent','text-anchor="middle" class="fd-muted"');
- return svg('H&MB – mass flow by block','Feed and summed vapor/liquid product mass flows for entire unit, separator, compressor, pump and control valve; nominal steady-state basis.',s);
+ if(hiddenSeries[active].size===3)s+=noVisible();
+ return svg('H&MB – mass flow by block','Nominal steady state. Product bars stacked; toggle series using the legend. Hiding a series changes only its display, not the mass balance.',s);
 }
 function sensitivity(){
  const l=31,r=272,t=24,b=96,x=[l+12,l+85,l+158,l+230],yt=v=>b-(v-60)/140*(b-t),yp=v=>b-(v-80)/220*(b-t);
- let s=key(3,9,orange,'T vapor')+key(67,9,'#ffebaa','T liquid (dashed)')+key(180,9,blue,'P both paths')+
+ let s=key('vaporT',3,9,62,orange,'T vapor')+key('liquidT',67,9,110,'#ffebaa','T liquid (dashed)')+key('pressure',180,9,112,blue,'P both paths')+
  txt(2,20,'°F','class="fd-muted"')+txt(301,20,'psia','text-anchor="end" class="fd-muted"');
  for(let i=0;i<=4;i++){const yy=b-i*(b-t)/4;s+=line(l,yy,r,yy,'#3f556b','stroke-width=".65"')+txt(l-4,yy+2,num(60+35*i,0),'text-anchor="end" class="fd-muted"')+txt(r+4,yy+2,num(80+55*i,0),'class="fd-muted"');}
- let vT=[95,95,170],lT=[95,95,96],P=[114.7,114.7,264.7];
- s+=path(vT.map((v,i)=>[x[i],yt(v)]),orange)+path(lT.map((v,i)=>[x[i],yt(v)]),'#ffebaa','stroke-dasharray="3 2"')+path(P.map((v,i)=>[x[i],yp(v)]),blue);
- vT.forEach((v,i)=>{s+=dot(x[i],yt(v),orange,'Vapor path temperature: '+v+' °F')});
- lT.forEach((v,i)=>{s+=dot(x[i],yt(v),'#ffebaa','Liquid path temperature: '+v+' °F',1.6)});
- P.forEach((p,i)=>s+=dot(x[i],yp(p),blue,'Both paths pressure: '+p+' psia'));
- s+=txt(x[2]+4,yt(170)-3,'170 °F')+txt(x[2]+4,yt(96)-3,'96 °F')+txt(x[2]-3,yp(264.7)-4,'264.7','text-anchor="end"');
+ const profiles=[
+ {id:'vaporT',values:[95,95,170],scale:yt,color:orange,extra:'',labels:['Feed S-01','V-101 vapor S-02','K-101 discharge S-03'],unit:'°F',name:'Vapor temperature'},
+ {id:'liquidT',values:[95,95,96],scale:yt,color:'#ffebaa',extra:'stroke-dasharray="3 2"',labels:['Feed S-01','V-101 liquid S-04','P-101 discharge S-05'],unit:'°F',name:'Liquid temperature'},
+ {id:'pressure',values:[114.7,114.7,264.7],scale:yp,color:blue,extra:'',labels:['Feed S-01','V-101 vapor/liquid outlet','K-101 / P-101 discharge'],unit:'psia',name:'Pressure (both paths)'}];
+ for(const p of profiles)if(isVisible(p.id)){p.points=p.values.map((v,i)=>[x[i],p.scale(v)]);p.tips=p.values.map((v,i)=>p.labels[i]+' · '+p.name+': '+num(v,1)+' '+p.unit);s+=path(p.points,p.color,p.extra,p.id,p.tips)}
+ for(const p of profiles)if(isVisible(p.id))p.points.forEach(([px,py],i)=>s+=dot(px,py,p.color,p.tips[i],2,p.id));
+ if(isVisible('vaporT'))s+=txt(x[2]+4,yt(170)-3,'170 °F');
+ if(isVisible('liquidT'))s+=txt(x[2]+4,yt(96)-3,'96 °F');
+ if(isVisible('pressure'))s+=txt(x[2]-3,yp(264.7)-4,'264.7','text-anchor="end"');
  ['Feed','V-101 out','K/P out','LV out'].forEach((v,i)=>s+=txt(x[i],106,v,'text-anchor="middle"'));
- s+=txt(x[3],55,'T/P TBD','text-anchor="middle" class="fd-muted"')+txt(152,120,'Branch profiles · outlet after LV-101 not specified','text-anchor="middle" class="fd-muted"');
- return svg('Sensitivity – temperature and pressure along process paths','Vapor branch feed to separator to compressor: 95,95,170°F. Liquid branch feed to separator to pump: 95,95,96°F. Both have 114.7,114.7,264.7 psia. Control valve outlet conditions unknown.',s);
+ s+=txt(x[3],55,'T/P TBD','text-anchor="middle" class="fd-muted"');
+ if(hiddenSeries[active].size===3)s+=noVisible();
+ return svg('Sensitivity – temperature and pressure along process paths','Vapor and liquid temperature and pressure profiles. Control valve outlet conditions unknown. Select legend items to hide or restore an individual profile.',s);
 }
 function tic(){
- const totals=costTotals(),sum=totals.reduce((a,b)=>a+b.total,0),cx=57,cy=62,r=43;
+ const totals=costTotals(),sum=totals.reduce((a,b)=>a+b.total,0),cx=57,cy=60,r=43;
  let s=txt(5,10,'TIC · installed equipment cost','class="fd-emph"'),a=-Math.PI/2;
- if(sum>0)cost.forEach((c,i)=>{const v=totals[i].total,portion=v/sum;if(!portion)return;
+ if(sum>0){
+ s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#162e45" stroke="#45637f" stroke-width=".7"/>';
+ cost.forEach((c,i)=>{const v=totals[i].total,portion=v/sum;if(!portion)return;
  let end=a+portion*Math.PI*2,shape=portion>=.999999?'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'"': '<path d="M'+cx+' '+cy+' L'+(cx+r*Math.cos(a))+' '+(cy+r*Math.sin(a))+' A'+r+' '+r+' 0 '+(portion>.5?1:0)+' 1 '+(cx+r*Math.cos(end))+' '+(cy+r*Math.sin(end))+' Z"';
- s+=shape+' fill="'+c.color+'" tabindex="0" aria-label="'+esc(c.tag+' installed $'+money(v,3)+'MM; '+num(portion*100,1)+'%')+'"><title>'+esc(c.name+' — $'+money(v,3)+'MM, '+num(portion*100,1)+'%')+'</title>'+(portion>=.999999?'</circle>':'</path>');a=end;
- });else s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#aebfd0"/>'+txt(cx,cy,'No cost','text-anchor="middle"');
- cost.forEach((c,i)=>{let v=totals[i].total,yy=30+i*17;s+=rect(113,yy-7,8,8,c.color)+txt(125,yy,c.tag+' '+(i===3?'controls':c.name))+txt(299,yy,'$'+money(v,3)+'MM · '+num(sum?v/sum*100:0,1)+'%','text-anchor="end"')});
- s+=txt(114,102,'Total installed: $'+money(sum,3)+'MM','class="fd-emph"')+txt(152,120,'Screening assumptions · not full project capital','text-anchor="middle" class="fd-muted"');
- return svg('TIC – installed equipment cost shares','Pie shows each equipment package share of installed equipment subtotal. Purchased and installation inputs are editable in the TIC table.',s);
+ if(isVisible(c.tag))s+=shape+' fill="'+c.color+'" '+markAttrs(c.tag+' '+c.name+' · purchase $'+money(c.purchase,3)+'MM · installation $'+money(totals[i].install,3)+'MM · installed $'+money(v,3)+'MM · '+num(portion*100,1)+'% of total',c.tag)+'/>';
+ a=end; // Keep each wedge at its true share of total cost, even when hidden.
+ });
+ if(cost.every((c,i)=>!isVisible(c.tag)||!totals[i].total))s+=txt(cx,cy,'Hidden','text-anchor="middle" class="fd-muted"');
+ }else s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#aebfd0"/>'+txt(cx,cy,'No cost','text-anchor="middle"');
+ cost.forEach((c,i)=>{let v=totals[i].total,yy=29+i*17;
+ s+=legend(c.tag,113,yy,190,rect(113,yy-7,8,8,c.color)+txt(125,yy,c.tag+' '+(i===3?'controls':c.name))+txt(299,yy,'$'+money(v,3)+'MM · '+num(sum?v/sum*100:0,1)+'%','text-anchor="end"'),c.tag+' '+c.name);
+ });
+ s+=txt(114,100,'Total installed: $'+money(sum,3)+'MM','class="fd-emph"');
+ return svg('TIC – installed equipment cost shares','Each slice is the equipment share of the full installed equipment subtotal. Hidden wedges leave a gap; total installed cost remains unchanged. Select individual legend rows to hide or restore slices.',s);
 }
 function benefitChart(){
  const years=Math.round(econ.years),monthDays=[31,28,31,30,31,30,31,31,30,31,30,31],monthly=[],annual=[];
  for(let y=0;y<years;y++){const a=model(y).annual;annual.push(a/1e6);monthDays.forEach(d=>monthly.push(a*d/365/1000))}
- // Monthly in $k, annual in $MM. Axes share zero using an equivalent scaling factor.
+ // Keep shared zero and original scale when hiding a series.
  const equivalent=1000/12,all=[...monthly,...annual.map(v=>v*equivalent)];
  let hi=Math.max(0,...all),lo=Math.min(0,...all);
  if(hi===lo)hi=1;
  const step=Math.pow(10,Math.floor(Math.log10((hi-lo)/3)))*.5;
  hi=Math.ceil(hi/step)*step;lo=Math.floor(lo/step)*step;if(hi===lo)hi=lo+step;
  const l=37,r=267,t=24,b=96,yy=v=>b-(v-lo)/(hi-lo)*(b-t),zero=yy(0),width=r-l;
- let s=key(5,9,orange,'Monthly margin (L)')+key(145,9,blue,'Annual margin (R)')+txt(2,20,'$k/mo','class="fd-muted"')+txt(302,20,'$MM/yr','text-anchor="end" class="fd-muted"');
+ let s=key('monthly',5,9,138,orange,'Monthly margin (L)')+key('annual',145,9,152,blue,'Annual margin (R)')+txt(2,20,'$k/mo','class="fd-muted"')+txt(302,20,'$MM/yr','text-anchor="end" class="fd-muted"');
  for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4,y=yy(v);s+=line(l,y,r,y,'#3f556b','stroke-width=".65"')+txt(l-3,y+2.5,num(v,1),'text-anchor="end" class="fd-muted"')+txt(r+3,y+2.5,num(v/equivalent,2),'class="fd-muted"');}
- annual.forEach((v,i)=>{const cx=l+(i+.5)*width/years,w=Math.min(28,width/years*.68),y=yy(v*equivalent);s+=rect(cx-w/2,Math.min(zero,y),w,Math.abs(y-zero),blue,'Year '+(i+1)+' annual margin: $'+money(v,4)+'MM')+txt(cx,107,'Y'+(i+1),'text-anchor="middle"')});
+ annual.forEach((v,i)=>{const cx=l+(i+.5)*width/years,w=Math.min(28,width/years*.68),y=yy(v*equivalent);
+ if(isVisible('annual'))s+=Math.abs(y-zero)<.5?rect(cx-w/2,zero-.5,w,1,blue,'Year '+(i+1)+' annual margin: $'+money(v,4)+'MM','annual'):rect(cx-w/2,Math.min(zero,y),w,Math.abs(y-zero),blue,'Year '+(i+1)+' annual margin: $'+money(v,4)+'MM','annual');
+ s+=txt(cx,106,'Y'+(i+1),'text-anchor="middle"')});
  s+=line(l,zero,r,zero,'#c0d0df','stroke-width=".8"');
- const points=monthly.map((v,i)=>[l+(i+.5)*width/monthly.length,yy(v)]);
- s+=path(points,orange,'stroke-width="2"');points.forEach(([x,y],i)=>s+=dot(x,y,orange,'Year '+(Math.floor(i/12)+1)+' / month '+(i%12+1)+': $'+money(monthly[i],2)+'k',1.5));
- s+=txt(152,120,'Monthly left axis · annual columns right axis','text-anchor="middle" class="fd-muted"');
- return svg('Benefits – monthly and annual operating margins','Monthly margin line uses primary left axis in thousands of dollars. Yearly columns use right axis in millions of dollars, for '+years+' years.',s);
+ if(isVisible('monthly')){
+ const points=monthly.map((v,i)=>[l+(i+.5)*width/monthly.length,yy(v)]),tips=monthly.map((v,i)=>'Year '+(Math.floor(i/12)+1)+' / month '+(i%12+1)+': $'+money(v,2)+'k margin');
+ s+=path(points,orange,'stroke-width="2"','monthly',tips);points.forEach(([x,y],i)=>s+=dot(x,y,orange,tips[i],1.5,'monthly'));
+ }
+ if(hiddenSeries[active].size===2)s+=noVisible();
+ return svg('Benefits – monthly and annual operating margins','Monthly margin line uses primary left axis in thousands of dollars. Yearly columns use right axis in millions of dollars, for '+years+' years. Legend allows independent series visibility.',s);
 }
-function renderChart(){chart.innerHTML=[hmbChart,sensitivity,tic,benefitChart][active]();}
+function renderChart(){
+ hoverLines={};
+ chart.innerHTML='<div class="fd-chart-stage">'+(hiddenCharts[active]?'<div class="fd-chart-empty">Chart hidden.<br/>Select Show chart to restore it.</div>':[hmbChart,sensitivity,tic,benefitChart][active]())+'</div>'+
+ '<div class="fd-chart-tools"><span>Legend: show/hide series</span><button type="button" data-fd-chart-action="reset" title="Show all series and restore chart">Show all</button><button type="button" data-fd-chart-action="toggle" aria-pressed="'+hiddenCharts[active]+'">'+(hiddenCharts[active]?'Show chart':'Hide chart')+'</button></div><div id="fd-chart-tooltip" role="tooltip" class="fd-chart-tooltip" hidden></div>';
+}
+function hideTooltip(){const el=document.getElementById('fd-chart-tooltip');if(el)el.hidden=true;}
+function showTooltip(text,clientX,clientY){
+ const el=document.getElementById('fd-chart-tooltip');if(!el||!text)return;
+ el.textContent=text;el.hidden=false;
+ const r=chart.getBoundingClientRect(),sx=chart.clientWidth/r.width,sy=chart.clientHeight/r.height;
+ if(!Number.isFinite(sx)||!Number.isFinite(sy)||!sx||!sy){hideTooltip();return;}
+ const x=(clientX-r.left)*sx,y=(clientY-r.top)*sy,w=el.offsetWidth,h=el.offsetHeight;
+ let left=x+9,top=y-h-6;
+ if(left+w>chart.clientWidth-2)left=x-w-7;
+ if(top<2)top=y+8;
+ el.style.left=Math.max(2,Math.min(chart.clientWidth-w-2,left))+'px';
+ el.style.top=Math.max(2,Math.min(chart.clientHeight-h-2,top))+'px';
+}
+function showMark(mark,event){
+ const tip=mark.dataset.fdTip,r=mark.getBoundingClientRect();
+ showTooltip(tip,event&&Number.isFinite(event.clientX)?event.clientX:(r.left+r.right)/2,event&&Number.isFinite(event.clientY)?event.clientY:(r.top+r.bottom)/2);
+}
+function showLine(lineMark,event){
+ const info=hoverLines[lineMark.dataset.fdLine];if(!info)return;
+ const sv=lineMark.ownerSVGElement,pt=sv.createSVGPoint();pt.x=event.clientX;pt.y=event.clientY;
+ const matrix=sv.getScreenCTM();if(!matrix)return;
+ const x=pt.matrixTransform(matrix.inverse()).x;
+ let idx=0;info.points.forEach((p,i)=>{if(Math.abs(p[0]-x)<Math.abs(info.points[idx][0]-x))idx=i;});
+ showTooltip(info.tips[idx],event.clientX,event.clientY);
+}
+function onChartPointer(e){
+ const mark=e.target.closest?.('[data-fd-tip]');if(mark){showMark(mark,e);return;}
+ const series=e.target.closest?.('[data-fd-line]');if(series){showLine(series,e);return;}
+ hideTooltip();
+}
+function changeChart(control){
+ const id=control.dataset.fdSeries,action=control.dataset.fdChartAction;
+ let selector;
+ if(id!==undefined){const set=hiddenSeries[active];set.has(id)?set.delete(id):set.add(id);selector='[data-fd-series="'+id+'"]';}
+ else if(action==='reset'){hiddenSeries[active].clear();hiddenCharts[active]=false;selector='[data-fd-chart-action="reset"]';}
+ else if(action==='toggle'){hiddenCharts[active]=!hiddenCharts[active];selector='[data-fd-chart-action="toggle"]';}
+ else return;
+ renderChart();chart.querySelector(selector)?.focus();
+}
+chart.addEventListener('pointermove',onChartPointer);
+chart.addEventListener('pointerleave',hideTooltip);
+chart.addEventListener('focusin',e=>{const mark=e.target.closest?.('[data-fd-tip]');if(mark)showMark(mark);else hideTooltip();});
+chart.addEventListener('focusout',hideTooltip);
+chart.addEventListener('click',e=>{
+ const control=e.target.closest?.('[data-fd-series],[data-fd-chart-action]');if(control){changeChart(control);return;}
+ const mark=e.target.closest?.('[data-fd-tip]');if(mark)showMark(mark,e);
+});
+chart.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){hideTooltip();return;}
+ const legend=e.target.closest?.('[data-fd-series]');
+ if(legend&&(e.key==='Enter'||e.key===' ')){e.preventDefault();changeChart(legend);}
+});
 function render(){
  tabs.forEach(b=>{const on=Number(b.dataset.fdTab)===active;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;});
  table.setAttribute('aria-labelledby','fd-table-'+active);chart.setAttribute('aria-labelledby','fd-chart-'+active);
