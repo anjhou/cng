@@ -112,7 +112,68 @@ body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#0b1e39}.sd-
 .fd-multi-panels .fd-panel .fd-v input{max-width:90px}
 .fd-multi-panels .fd-chart-body .fd-chart-tooltip{white-space:normal}
 </style>
-</head><body class="hce-page"><a class="hce-skip" href="#main">Skip to content</a><div id="header"><header class="site-header hce-header"><div class="hce-top"><a class="hce-brand" href="/index.html"><img alt="" height="48" src="/static/images/logo.svg" width="48"/><span>Houston Chemical &amp; Energy<small>ENGINEERING · INTELLIGENCE · TECHNOLOGY</small></span></a><a class="hce-contact" href="/contact.html">Discuss your project ↗</a></div><style id="hce-mobile-navigation-style">
+<style id="native-process-chart-css">
+/* Native SVG chart plots: avoids nested foreignObject paint failures on mobile.
+   Logical 640×380 frame and 304×108 chart plotting region remain unchanged. */
+.sd-frame .fd-native-plot{width:304px!important;height:108px!important;max-width:none!important;max-height:none!important;overflow:visible!important}
+.sd-frame .fd-native-plot text{font-family:Arial,sans-serif;fill:#e7f1fa;font-size:8px}
+.sd-frame .fd-native-plot text.fd-muted{fill:#aebfd0}
+.sd-frame .fd-native-plot text.fd-emph{font-weight:bold;fill:white}
+.sd-frame .fd-native-plot .fd-legend{cursor:pointer;outline:none}
+.sd-frame .fd-native-plot .fd-legend:hover .fd-legend-hit,.sd-frame .fd-native-plot .fd-legend:focus-visible .fd-legend-hit{fill:#274b6b;stroke:#86b7e1;stroke-width:.7}
+.sd-frame .fd-native-plot .fd-series-hidden .fd-legend-label{opacity:.48}
+.sd-frame .fd-native-plot .fd-series-hidden text{text-decoration:line-through;opacity:.6}
+.sd-frame .fd-native-plot .fd-mark,.sd-frame .fd-native-plot .fd-line-mark{cursor:crosshair;outline:none}
+.sd-frame .fd-native-plot .fd-mark:hover:not(g),.sd-frame .fd-native-plot .fd-mark:focus-visible:not(g){stroke:white;stroke-width:1}
+.sd-frame .fd-native-plot .fd-mark:hover .fd-dot,.sd-frame .fd-native-plot .fd-mark:focus-visible .fd-dot{stroke:white;stroke-width:1;r:3}
+.sd-frame .fd-native-plot .fd-line-mark:hover .fd-visible-line{stroke-width:2.5}
+.sd-frame .fd-native-plot .fd-empty-label{paint-order:stroke;stroke:#0b1e39;stroke-width:4;stroke-linejoin:round}
+.sd-frame .fd-native-tooltip{pointer-events:none}
+.sd-frame .fd-native-tooltip text{font:8px Arial,sans-serif;fill:#102c48}
+</style><script id="native-process-chart-helper">// Render generated plots as native SVG siblings, not SVG inside XHTML foreignObject.
+// All chart state, legends, and event metadata remain in the existing dashboard.
+(function(){
+ const NS='http://www.w3.org/2000/svg';
+ const el=(name,attrs={})=>{const n=document.createElementNS(NS,name);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));return n;};
+ function remove(root,selector){const obj=root?.querySelector?.(selector);if(obj)obj.remove();}
+ function mount(root,body){
+  if(!root||!body||typeof document.createElementNS!=='function')return false;
+  remove(root,'.fd-native-plot');remove(root,'.fd-native-tooltip');
+  const stage=body.querySelector('.fd-chart-stage');
+  const plot=stage?.querySelector('svg');
+  if(!plot)return false; // Keep the existing HTML empty-state message.
+  plot.classList.add('fd-native-plot');
+  // Exact original 304 × 108 chart stage: x=326, y=226+21 tab strip.
+  for(const [k,v] of Object.entries({x:326,y:247,width:304,height:108,preserveAspectRatio:'xMidYMid meet'}))plot.setAttribute(k,String(v));
+  root.appendChild(plot);
+  return true;
+ }
+ function hide(root){remove(root,'.fd-native-tooltip');}
+ function tooltip(root,value,clientX,clientY){
+  const plot=root?.querySelector?.('.fd-native-plot');
+  if(!plot||!value||!root.ownerSVGElement)return false;
+  const matrix=root.getScreenCTM?.();if(!matrix)return false;
+  let p=root.ownerSVGElement.createSVGPoint();p.x=clientX;p.y=clientY;
+  try{p=p.matrixTransform(matrix.inverse());}catch{return false;}
+  if(!Number.isFinite(p.x)||!Number.isFinite(p.y))return false;
+  hide(root);
+  const words=String(value).split(/\s+/),lines=[];let line='';
+  for(const word of words){
+   if(line&&((line+' '+word).length>44)){lines.push(line);line=word;}else line+=(line?' ':'')+word;
+   if(lines.length===7){line='…';break;}
+  }
+  if(line)lines.push(line);
+  const width=Math.min(280,Math.max(80,...lines.map(v=>v.length*4.6+12))),height=10+lines.length*10;
+  const x=Math.max(327,Math.min(629-width,p.x+7)),y=Math.max(247,Math.min(355-height,p.y-height-6>=247?p.y-height-6:p.y+8));
+  const g=el('g',{class:'fd-native-tooltip','pointer-events':'none','aria-hidden':'true'});
+  const title=el('title');title.textContent=value;g.appendChild(title);
+  g.appendChild(el('rect',{x,y,width,height,rx:4,fill:'#f3f8ff',stroke:'#82aacc','stroke-width':.8}));
+  lines.forEach((v,i)=>{const t=el('text',{x:x+5,y:y+9+i*10,fill:'#102c48','font-size':8,'font-family':'Arial,sans-serif'});t.textContent=v;g.appendChild(t);});
+  root.appendChild(g);return true;
+ }
+ window.fdNativeChart={mount,tooltip,hide};
+})();
+</script></head><body class="hce-page"><a class="hce-skip" href="#main">Skip to content</a><div id="header"><header class="site-header hce-header"><div class="hce-top"><a class="hce-brand" href="/index.html"><img alt="" height="48" src="/static/images/logo.svg" width="48"/><span>Houston Chemical &amp; Energy<small>ENGINEERING · INTELLIGENCE · TECHNOLOGY</small></span></a><a class="hce-contact" href="/contact.html">Discuss your project ↗</a></div><style id="hce-mobile-navigation-style">
 .hce-header > .hce-mobile-toggle {display:none!important;}
 @media (max-width: 768px) {
 .hce-header > .hce-mobile-toggle {display:block!important; width:100%; box-sizing:border-box; background:#0b1e39; color:#fff; margin:0;}
@@ -315,6 +376,7 @@ frames.forEach(f=>{const b=document.createElement('button');b.type='button';b.cl
 'use strict';
 const ref={"properties":[["Basic Process Stream Properties",[["Temperature","T","°F"],["Pressure","P","psia or psig"],["Mass flow rate","ṁ","lb/hr"],["Molar flow rate","ṅ","lbmol/hr"],["Actual volumetric flow rate","Q","ft³/hr, ACFM"],["Standard gas volumetric flow rate","Qstd","SCFM, MMSCFD"],["Liquid volumetric flow rate","QL","gal/min, bbl/day"],["Molecular weight","MW","lb/lbmol"],["Mass density","ρ","lb/ft³"],["Specific gravity","SG","Dimensionless"],["API gravity","°API","°API"],["Compressibility factor","Z","Dimensionless"]]],["Thermodynamic Properties",[["Specific enthalpy","h","BTU/lb"],["Molar enthalpy","H","BTU/lbmol"],["Enthalpy flow","Ĥ","BTU/hr"],["Specific entropy","s","BTU/(lb·°R)"],["Molar entropy","S","BTU/(lbmol·°R)"],["Specific internal energy","u","BTU/lb"],["Gibbs free energy","g","BTU/lb"],["Helmholtz free energy","a","BTU/lb"],["Specific heat at constant pressure","Cp","BTU/(lb·°F)"],["Specific heat at constant volume","Cv","BTU/(lb·°F)"],["Heat capacity ratio","γ = Cp/Cv","Dimensionless"],["Latent heat of vaporization","ΔHvap","BTU/lb"],["Heat of formation","ΔHf","BTU/lbmol"],["Heat of combustion","ΔHc","BTU/lbmol"],["Joule-Thomson coefficient","μJT","°F/psi"],["Isentropic exponent","k","Dimensionless"]]],["Transport Properties",[["Dynamic viscosity","μ","cP (LBC est.)"],["Kinematic viscosity","ν","cSt (LBC est.)"],["Thermal conductivity","λ","BTU/(hr·ft·°F)"],["Thermal diffusivity","α","ft²/hr"],["Mass diffusivity","D","ft²/s"],["Surface tension","σ","lbf/ft or dyn/cm"],["Prandtl number","Pr","Dimensionless"],["Schmidt number","Sc","Dimensionless"],["Speed of sound","c","ft/s"]]],["Phase Equilibrium Properties",[["Vapor fraction","VF","Dimensionless"],["Liquid fraction","LF","Dimensionless"],["Vapor pressure","Pv","psia"],["Bubble point temperature","Tb","°F"],["Dew point temperature","Td","°F"],["Bubble point pressure","Pb","psia"],["Dew point pressure","Pd","psia"],["Critical temperature","Tc","°F"],["Critical pressure","Pc","psia"],["Critical compressibility factor","Zc","Dimensionless"],["Acentric factor","ω","Dimensionless"],["Fugacity","f","psia"],["Fugacity coefficient","φ","Dimensionless"],["Activity coefficient","γi","Dimensionless"],["Vapor-liquid equilibrium ratio","Ki","Dimensionless"],["Heat of condensation","ΔHcond","BTU/lb"]]],["Stream Composition Properties",[["Component mole fraction","zi","Dimensionless"],["Component mass fraction","wi","Dimensionless"],["Vapor-phase mole fraction","yi","Dimensionless"],["Liquid-phase mole fraction","xi","Dimensionless"],["Component molar flow rate","ni","lbmol/hr"],["Component mass flow rate","mi","lb/hr"],["Average molecular weight","MWavg","lb/lbmol"],["Water content","H₂O","ppmv or ppmw"],["Hydrogen sulfide concentration","H₂S","ppmv"],["Carbon dioxide concentration","CO₂","mol%"],["Total sulfur","S","ppmw"]]],["Petroleum and Natural Gas Properties",[["Higher heating value","HHV","BTU/lb (phase reference)"],["Lower heating value","LHV","BTU/lb (phase reference)"],["Wobbe index","WI","BTU/scf (gross, ideal)"],["Reid vapor pressure","RVP","psi"],["True vapor pressure","TVP","psia"],["Flash point","FP","°F"],["Pour point","PP","°F"],["Cloud point","CP","°F"],["Freezing point","Tf","°F"],["Boiling point","Tb","°F"],["Gas-oil ratio","GOR","scf/STB"],["Formation volume factor","Bo","reservoir bbl/STB"],["Gas formation volume factor","Bg","reservoir ft³/scf"],["Gas compressibility","cg","psi⁻¹"],["Liquid compressibility","cl","psi⁻¹"]]]],"common":[["Equipment Identification",[["Equipment Tag","P-101, E-101, V-101, C-101"],["Equipment Name","Pump, exchanger, vessel, compressor"],["Equipment Type","Centrifugal, shell-and-tube, separator, etc."],["Process Unit","CDU, FCC, hydrotreater, gas processing"],["Equipment Service","Process function"],["PFD Reference","Process Flow Diagram"],["P&ID Reference","Piping and Instrumentation Diagram"],["Simulation Reference","Process simulation case"],["Operating Mode","Continuous, intermittent, standby"],["Number of Units","Operating and spare equipment"]]],["Operating and Design Conditions",[["Minimum Operating Pressure","psig"],["Normal Operating Pressure","psig"],["Maximum Operating Pressure","psig"],["Design Pressure","psig"],["Minimum Operating Temperature","°F"],["Normal Operating Temperature","°F"],["Maximum Operating Temperature","°F"],["Design Temperature","°F"],["Minimum Design Metal Temperature","°F"],["Operating Pressure Drop","psi"],["Allowable Pressure Drop","psi"],["Vacuum Design Condition","psia"],["Ambient Design Temperature","°F"],["Operating Cases","Minimum, normal, maximum, startup, shutdown"]]],["Process Stream and Fluid Properties",[["Fluid Name","Text"],["Fluid Composition","mol%"],["Fluid Phase","Vapor/Liquid/Two-phase"],["Minimum Mass Flow","lb/hr"],["Normal Mass Flow","lb/hr"],["Maximum Mass Flow","lb/hr"],["Design Mass Flow","lb/hr"],["Molar Flow","lbmol/hr"],["Actual Volumetric Flow","ft³/hr or GPM"],["Standard Gas Flow","MMSCFD"],["Molecular Weight","lb/lbmol"],["Density","lb/ft³"],["Specific Gravity","Dimensionless"],["Dynamic Viscosity","cP"],["Kinematic Viscosity","cSt"],["Vapor Fraction","Dimensionless"],["Compressibility Factor","Dimensionless"],["Vapor Pressure","psia"],["Surface Tension","dyn/cm"],["Water Content","ppmw"],["H₂S Concentration","ppmv"],["CO₂ Concentration","mol%"],["Solids Content","ppmw or wt%"]]],["Thermodynamic and Heat Transfer Properties",[["Specific Enthalpy","BTU/lb"],["Enthalpy Flow","BTU/hr"],["Specific Entropy","BTU/(lb·°R)"],["Specific Heat at Constant Pressure","BTU/(lb·°F)"],["Specific Heat at Constant Volume","BTU/(lb·°F)"],["Thermal Conductivity","BTU/(hr·ft·°F)"],["Heat Capacity Ratio","Dimensionless"],["Latent Heat of Vaporization","BTU/lb"],["Bubble Point Temperature","°F"],["Dew Point Temperature","°F"],["Critical Temperature","°F"],["Critical Pressure","psia"],["Prandtl Number","Dimensionless"]]]],"specific":{"A":[["Pump Type","Centrifugal / Positive Displacement"],["Rated Flow","GPM"],["Minimum Continuous Flow","GPM"],["Suction Pressure","psig"],["Discharge Pressure","psig"],["Differential Pressure","psi"],["Differential Head","ft"],["NPSH Available","ft"],["NPSH Required","ft"],["Pump Efficiency","%"],["Hydraulic Power","HP"],["Brake Horsepower","HP"],["Motor Rated Power","HP"],["Pump Speed","RPM"],["Liquid Density","lb/ft³"],["Liquid Viscosity","cP"],["Vapor Pressure","psia"],["Operating Temperature","°F"],["Shutoff Head","ft"],["Maximum Allowable Working Pressure","psig"],["Minimum Flow Protection","GPM"]],"B":[["Exchanger Type","Shell-and-Tube / Plate / Air-Cooled"],["Hot-Side Fluid","Text"],["Cold-Side Fluid","Text"],["Hot-Side Flow","lb/hr"],["Cold-Side Flow","lb/hr"],["Hot-Side Inlet Temperature","°F"],["Hot-Side Outlet Temperature","°F"],["Cold-Side Inlet Temperature","°F"],["Cold-Side Outlet Temperature","°F"],["Hot-Side Operating Pressure","psig"],["Cold-Side Operating Pressure","psig"],["Allowable Pressure Drop, Each Side","psi"],["Heat Duty","MMBTU/hr"],["Heat Transfer Area","ft²"],["Overall Heat Transfer Coefficient","BTU/(hr·ft²·°F)"],["Log Mean Temperature Difference","°F"],["Fouling Resistance","hr·ft²·°F/BTU"],["Number of Shell Passes","Number"],["Number of Tube Passes","Number"],["Vapor Fraction, Inlet/Outlet","Fraction"],["Design Pressure, Each Side","psig"],["Design Temperature, Each Side","°F"]],"C":[["Vessel Type","Horizontal / Vertical"],["Vessel Service","Separator / Drum / KO Drum"],["Operating Pressure","psig"],["Operating Temperature","°F"],["Design Pressure","psig"],["Design Temperature","°F"],["Vapor Flow Rate","lb/hr"],["Liquid Flow Rate","lb/hr"],["Vapor Density","lb/ft³"],["Liquid Density","lb/ft³"],["Vapor Viscosity","cP"],["Liquid Viscosity","cP"],["Surface Tension","dyn/cm"],["Liquid Residence Time","min"],["Liquid Holdup Volume","ft³"],["Surge Volume","ft³"],["Normal Liquid Level","% or in"],["High Liquid Level","% or in"],["Low Liquid Level","% or in"],["Vessel Inside Diameter","in"],["Vessel Length","ft"],["Mist Eliminator Type","Mesh / Vane"],["Allowable Vapor Velocity","ft/s"],["Separation Efficiency","%"],["Corrosion Allowance","in"]],"D":[["Compressor Type","Centrifugal / Reciprocating / Screw"],["Gas Composition","mol%"],["Molecular Weight","lb/lbmol"],["Suction Pressure","psia"],["Discharge Pressure","psia"],["Suction Temperature","°F"],["Discharge Temperature","°F"],["Gas Flow Rate","MMSCFD"],["Actual Suction Flow","ACFM"],["Mass Flow Rate","lb/hr"],["Pressure Ratio","Dimensionless"],["Compressibility Factor","Dimensionless"],["Heat Capacity Ratio","Dimensionless"],["Polytropic Head","ft·lbf/lb"],["Polytropic Efficiency","%"],["Isentropic Efficiency","%"],["Compressor Power","HP"],["Driver Rated Power","HP"],["Operating Speed","RPM"],["Maximum Operating Speed","RPM"],["Surge Flow","ACFM"],["Maximum Continuous Flow","ACFM"],["Intercooler Duty","MMBTU/hr"],["Cooling Requirement","GPM"]],"E":[["Column Type","Distillation / Absorber / Stripper"],["Feed Flow Rate","lb/hr"],["Feed Temperature","°F"],["Feed Pressure","psig"],["Feed Vapor Fraction","Fraction"],["Overhead Product Flow","lb/hr"],["Bottom Product Flow","lb/hr"],["Reflux Flow","lb/hr"],["Reflux Ratio","Dimensionless"],["Top Operating Pressure","psig"],["Bottom Operating Pressure","psig"],["Top Temperature","°F"],["Bottom Temperature","°F"],["Column Pressure Drop","psi"],["Condenser Duty","MMBTU/hr"],["Reboiler Duty","MMBTU/hr"],["Number of Theoretical Stages","Number"],["Number of Actual Trays","Number"],["Tray Spacing","in"],["Column Diameter","ft"],["Packed Height","ft"],["Flooding Percentage","%"],["Weeping Limit","% of design vapor rate"],["Liquid Holdup","ft³"],["Product Purity","mol% or wt%"]],"F":[["Tank Service","Crude / Product / Chemical"],["Stored Fluid","Text"],["Storage Capacity","bbl"],["Working Capacity","bbl"],["Maximum Liquid Level","ft"],["Normal Liquid Level","ft"],["Minimum Liquid Level","ft"],["Tank Diameter","ft"],["Tank Height","ft"],["Operating Temperature","°F"],["Design Temperature","°F"],["Design Pressure","in. H₂O or psig"],["Design Vacuum","in. H₂O"],["Liquid Density","lb/ft³"],["Vapor Pressure","psia"],["Filling Rate","GPM"],["Emptying Rate","GPM"],["Venting Requirement","SCFH"],["Heating Duty","MMBTU/hr"],["Nitrogen Blanketing Requirement","SCFH"]]},"safety":[["Maximum Allowable Working Pressure","psig"],["Minimum Design Metal Temperature","°F"],["Pressure Relief Requirement","Yes/No"],["Relief Set Pressure","psig"],["Required Relief Capacity","lb/hr"],["Governing Relief Scenario","Fire, blocked outlet, etc."],["Emergency Depressurization","Yes/No"],["Hazardous Fluid Classification","Service-specific"],["Corrosion Allowance","in"],["Materials of Construction","Material grade"],["Sour Service Requirement","Applicable specification"],["Insulation Requirement","Type and thickness"],["Heat Tracing Requirement","Steam / Electric"],["Applicable Design Code","ASME / API / TEMA, as applicable"]]};
 const table=document.getElementById('fd-table-body'), chart=document.getElementById('fd-chart-body');
+const nativeChartRoot=document.getElementById('std1-panels')||chart;
 if(!table||!chart)return;
 const tabs=[...document.querySelectorAll('#std1-panels [data-fd-tab]')];
 const esc=v=>String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1054,10 +1116,12 @@ function renderChart(){
  hoverLines={};
  chart.innerHTML='<div class="fd-chart-stage">'+(hiddenCharts[active]?'<div class="fd-chart-empty">Chart hidden.<br/>Select Show chart to restore it.</div>':[hmbChart,sensitivity,tic,benefitChart][active]())+'</div>'+
  '<div class="fd-chart-tools"><span>Legend: show/hide series</span><button type="button" data-fd-chart-action="reset" title="Show all series and restore chart">Show all</button><button type="button" data-fd-chart-action="toggle" aria-pressed="'+hiddenCharts[active]+'">'+(hiddenCharts[active]?'Show chart':'Hide chart')+'</button></div><div id="fd-chart-tooltip" role="tooltip" class="fd-chart-tooltip" hidden></div>';
+ if(typeof window!=='undefined'&&window.fdNativeChart)window.fdNativeChart.mount(nativeChartRoot,chart);
 }
-function hideTooltip(){const el=document.getElementById('fd-chart-tooltip');if(el)el.hidden=true;}
+function hideTooltip(){if(typeof window!=='undefined')window.fdNativeChart?.hide(nativeChartRoot);const el=document.getElementById('fd-chart-tooltip');if(el)el.hidden=true;}
 function showTooltip(text,clientX,clientY){
  const el=document.getElementById('fd-chart-tooltip');if(!el||!text)return;
+ if(typeof window!=='undefined'&&window.fdNativeChart?.tooltip(nativeChartRoot,text,clientX,clientY)){el.hidden=true;return;}
  el.textContent=text;el.hidden=false;
  const r=chart.getBoundingClientRect(),sx=chart.clientWidth/r.width,sy=chart.clientHeight/r.height;
  if(!Number.isFinite(sx)||!Number.isFinite(sy)||!sx||!sy){hideTooltip();return;}
@@ -1092,17 +1156,18 @@ function changeChart(control){
  else if(action==='reset'){hiddenSeries[active].clear();hiddenCharts[active]=false;selector='[data-fd-chart-action="reset"]';}
  else if(action==='toggle'){hiddenCharts[active]=!hiddenCharts[active];selector='[data-fd-chart-action="toggle"]';}
  else return;
- renderChart();chart.querySelector(selector)?.focus();
+ renderChart();nativeChartRoot.querySelector(selector)?.focus();
 }
-chart.addEventListener('pointermove',onChartPointer);
-chart.addEventListener('pointerleave',hideTooltip);
-chart.addEventListener('focusin',e=>{const mark=e.target.closest?.('[data-fd-tip]');if(mark)showMark(mark);else hideTooltip();});
-chart.addEventListener('focusout',hideTooltip);
-chart.addEventListener('click',e=>{
+nativeChartRoot.addEventListener('pointermove',onChartPointer);
+nativeChartRoot.addEventListener('pointerdown',onChartPointer);
+nativeChartRoot.addEventListener('pointerleave',hideTooltip);
+nativeChartRoot.addEventListener('focusin',e=>{const mark=e.target.closest?.('[data-fd-tip]');if(mark)showMark(mark);else hideTooltip();});
+nativeChartRoot.addEventListener('focusout',hideTooltip);
+nativeChartRoot.addEventListener('click',e=>{
  const control=e.target.closest?.('[data-fd-series],[data-fd-chart-action]');if(control){changeChart(control);return;}
  const mark=e.target.closest?.('[data-fd-tip]');if(mark)showMark(mark,e);
 });
-chart.addEventListener('keydown',e=>{
+nativeChartRoot.addEventListener('keydown',e=>{
  if(e.key==='Escape'){hideTooltip();return;}
  const legend=e.target.closest?.('[data-fd-series]');
  if(legend&&(e.key==='Enter'||e.key===' ')){e.preventDefault();changeChart(legend);}
@@ -1343,6 +1408,7 @@ function setup(cfg){
   let control=state.tab===0?'<select data-chart-basis aria-label="Flow basis">'+[...units.map(u=>[u,u]),['mass','Unit mass lb/hr'],['block','Block mass lb/hr']].map(([v,l])=>option(v,l,state.basis)).join('')+'</select>':'';
   if(state.tab===0&&result.pages>1)control+='<button data-action="prev" title="Previous flow series" '+(state.page===0?'disabled':'')+'>‹</button><button data-action="next" title="Next flow series" '+(state.page>=result.pages-1?'disabled':'')+'>›</button>';
   chartBody.innerHTML='<div class="fd-chart-stage">'+(hidden?empty('Chart hidden — select Show chart.'):result.plot)+'</div><div class="fd-chart-tools">'+(control||'<span title="'+esc(result.status)+'">'+esc(result.status)+'</span>')+'<button data-action="all" title="Show all series">Show all</button><button data-action="hide">'+(hidden?'Show chart':'Hide chart')+'</button></div><div class="fd-chart-tooltip" hidden></div>';
+  if(typeof window!=='undefined'&&window.fdNativeChart)window.fdNativeChart.mount(root,chartBody);
  }
  function switchTab(i){
   state.tab=i;state.search='';
@@ -1353,12 +1419,13 @@ function setup(cfg){
  root.addEventListener('click',event=>{
   const b=event.target.closest('[data-fd-tab]');if(b){switchTab(Number(b.dataset.fdTab));return;}
   const a=event.target.closest('[data-action]');if(a){switch(a.dataset.action){case'all':state.hidden[state.tab].clear();state.chartHidden[state.tab]=false;break;case'hide':state.chartHidden[state.tab]=!state.chartHidden[state.tab];break;case'prev':state.page=Math.max(0,state.page-1);break;case'next':state.page++;break;}renderChart();return;}
-  const l=event.target.closest('[data-series]');if(l){const set=state.hidden[state.tab],k=l.dataset.series;set.has(k)?set.delete(k):set.add(k);renderChart();}
+  const l=event.target.closest('[data-series]');if(l){const set=state.hidden[state.tab],k=l.dataset.series;set.has(k)?set.delete(k):set.add(k);renderChart();return;}
+  if(event.target.closest('[data-tooltip]'))tip(event);
  });
  root.addEventListener('keydown',event=>{
   const b=event.target.closest('[data-fd-tab]');
   if(b&&['ArrowLeft','ArrowRight','Home','End'].includes(event.key)){event.preventDefault();const i=event.key==='Home'?0:event.key==='End'?3:(Number(b.dataset.fdTab)+(event.key==='ArrowLeft'?3:1))%4;const tabs=b.parentElement;switchTab(i);$(tabs,'[data-fd-tab="'+i+'"]').focus();return;}
-  const l=event.target.closest('[data-series]');if(l&&['Enter',' '].includes(event.key)){event.preventDefault();const k=l.dataset.series,set=state.hidden[state.tab];set.has(k)?set.delete(k):set.add(k);renderChart();const newL=[...chartBody.querySelectorAll('[data-series]')].find(x=>x.dataset.series===k);newL?.focus();}
+  const l=event.target.closest('[data-series]');if(l&&['Enter',' '].includes(event.key)){event.preventDefault();const k=l.dataset.series,set=state.hidden[state.tab];set.has(k)?set.delete(k):set.add(k);renderChart();const newL=[...root.querySelectorAll('[data-series]')].find(x=>x.dataset.series===k);newL?.focus();}
  });
  root.addEventListener('change',event=>{
   const t=event.target;if(t.dataset.select){state[t.dataset.select==='equipment'?'equip':'stream']=t.value;state.search='';renderTable();return;}
@@ -1372,13 +1439,15 @@ function setup(cfg){
  root.addEventListener('input',event=>{const t=event.target;if('search' in t.dataset){const v=t.value,pos=t.selectionStart;state.search=v;renderTable();const f=$(tableBody,'[data-search]');f.focus();f.setSelectionRange(pos,pos);}});
  function tip(event){
   const mark=event.target.closest('[data-tooltip]'),tooltip=$(chartBody,'.fd-chart-tooltip');if(!mark||!tooltip)return;
+  const r=mark.getBoundingClientRect(),px=Number.isFinite(event.clientX)?event.clientX:r.left+r.width/2,py=Number.isFinite(event.clientY)?event.clientY:r.top+r.height/2;
+  if(typeof window!=='undefined'&&window.fdNativeChart?.tooltip(root,mark.dataset.tooltip,px,py)){tooltip.hidden=true;return;}
   tooltip.textContent=mark.dataset.tooltip;tooltip.hidden=false;
   const bounds=chartBody.getBoundingClientRect(),mr=mark.getBoundingClientRect(),sx=chartBody.clientWidth/(bounds.width||1),sy=chartBody.clientHeight/(bounds.height||1);
   const x=(event.clientX??(mr.left+mr.width/2))-bounds.left,y=(event.clientY??mr.top)-bounds.top;
   tooltip.style.left=Math.max(1,Math.min(x*sx+5,chartBody.clientWidth-tooltip.offsetWidth-2))+'px';tooltip.style.top=Math.max(1,Math.min(y*sy+4,chartBody.clientHeight-tooltip.offsetHeight-2))+'px';
  }
- root.addEventListener('pointerover',tip);root.addEventListener('pointermove',tip);root.addEventListener('focusin',tip);
- root.addEventListener('pointerout',()=>{const t=$(chartBody,'.fd-chart-tooltip');if(t)t.hidden=true;});root.addEventListener('focusout',()=>{const t=$(chartBody,'.fd-chart-tooltip');if(t)t.hidden=true;});
+ root.addEventListener('pointerdown',tip);root.addEventListener('pointerover',tip);root.addEventListener('pointermove',tip);root.addEventListener('focusin',tip);
+ root.addEventListener('pointerout',()=>{if(typeof window!=='undefined')window.fdNativeChart?.hide(root);const t=$(chartBody,'.fd-chart-tooltip');if(t)t.hidden=true;});root.addEventListener('focusout',()=>{if(typeof window!=='undefined')window.fdNativeChart?.hide(root);const t=$(chartBody,'.fd-chart-tooltip');if(t)t.hidden=true;});
  switchTab(0);
 }
 configs.forEach(setup);

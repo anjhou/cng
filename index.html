@@ -20,6 +20,17 @@ html.hp-expanded body > #hpRotation{width:100vw!important;height:100dvh!importan
 #hpFrameSource{white-space:nowrap;font-weight:700;text-decoration:underline;color:#1f3b5c}
 @media(max-width:768px){#hpFrameToolbar button{min-width:34px;height:34px}#hpFrameToolbar{font-size:10px;gap:4px}}
 html.hp-expanded #hpFrameToolbar{display:none!important}
+</style><style id="hp-mobile-chart-fix">
+#hpPricePane .hp-price-canvas{position:relative!important;flex:1 1 0!important;min-width:0!important;min-height:0!important;width:100%!important;overflow:hidden!important}
+#hpPricePane #hpPriceChart,#hpPricePane #hpPriceSvg{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;display:block!important}
+#hpPricePane #hpPriceChart[hidden],#hpPricePane #hpPriceSvg[hidden]{display:none!important}
+#hpPricePane #hpPriceSvg svg{display:block!important;width:100%!important;height:100%!important;max-width:none!important;overflow:visible!important}
+#hpPriceSvg .hp-price-notice{display:grid;place-items:center;text-align:center;height:100%;padding:12px;box-sizing:border-box;color:#52667e;font:12px Arial,sans-serif}
+#hpPriceSvg .hp-price-legend{cursor:pointer}
+#hpPriceSvg .hp-price-legend:focus-visible{outline:1px solid #173b5c}
+#hpPriceReading{font:9px/1.2 Arial,sans-serif;color:#173b5c;white-space:nowrap;overflow:auto;max-width:100%;text-align:center;scrollbar-width:none}
+#hpPriceReading:empty{display:none}
+@media(max-width:768px){#hpPricePane{padding:2px 3px!important}#hpPricePane .hp-price-source,#hpPricePane .hp-price-link,#hpPriceStatus{font-size:9px!important}}
 </style></head><body class="hce-page"><a class="hce-skip" href="#main">Skip to content</a><div id="header"><header class="site-header hce-header"><div class="hce-top"><a class="hce-brand" href="/index.html"><img alt="" height="48" src="/static/images/logo.svg" width="48"/><span>Houston Chemical &amp; Energy<small>ENGINEERING · INTELLIGENCE · TECHNOLOGY</small></span></a><a class="hce-contact" href="/contact.html">Discuss your project ↗</a></div><style id="hce-mobile-navigation-style">
 .hce-header > .hce-mobile-toggle {display:none!important;}
 @media (max-width: 768px) {
@@ -44,7 +55,7 @@ html.hp-expanded #hpFrameToolbar{display:none!important}
 <iframe id="hpSystemFrame" title="System Design process frame" style="border:0;width:100%;height:100%;display:block;visibility:hidden"></iframe>
 <div id="hpSystemStatus" role="status">Loading System Design… <a href="./System-design.html">Open System Design</a></div>
 <noscript><a href="./System-design.html">Open System Design frames</a></noscript>
-</div><div id="hpPricePane" class="hp-rot-pane" inert aria-hidden="true"><div class="hp-price-canvas"><canvas id="hpPriceChart" aria-label="Historical energy prices"></canvas></div><div id="hpPriceStatus" role="status">Loading EIA prices…</div><div class="hp-price-source">Source: EIA &amp; <a href="https://houstoncng.com/index.html"><strong>Houston Chemical &amp; Energy.</strong></a></div><a class="hp-price-link" href="/eia-prices">EIA Prices · Full dashboard</a></div></div><div id="hpFrameToolbar" aria-label="Homepage frame controls">
+</div><div id="hpPricePane" class="hp-rot-pane" inert aria-hidden="true"><div class="hp-price-canvas"><canvas id="hpPriceChart" aria-label="Historical energy prices" hidden></canvas><div id="hpPriceSvg"><div class="hp-price-notice">Loading energy price history…</div></div></div><div id="hpPriceStatus" role="status">Loading EIA prices…</div><div id="hpPriceReading" aria-live="polite"></div><div class="hp-price-source">Source: EIA &amp; <a href="https://houstoncng.com/index.html"><strong>Houston Chemical &amp; Energy.</strong></a></div><a class="hp-price-link" href="/eia-prices">EIA Prices · Full dashboard</a></div></div><div id="hpFrameToolbar" aria-label="Homepage frame controls">
 <button type="button" id="hpFramePrev" aria-label="Previous frame" title="Previous frame">‹</button>
 <button type="button" id="hpFrameToggle" aria-label="Pause automatic rotation" title="Pause automatic rotation" aria-pressed="false">Ⅱ</button>
 <button type="button" id="hpFrameNext" aria-label="Next frame" title="Next frame">›</button>
@@ -73,7 +84,9 @@ const defaultSeriesIds = ["PET.RWTC.D","PET.RBRTE.D","NG.RNGWHHD.D","PET.EMM_EPM
 let selectedSeries=seriesLibrary.filter(s=>defaultSeriesIds.includes(s.seriesId)).map(s=>({...s,plot:true}));let rawData={},alignedLabels=[],priceChart=null;
 let nativeCache = {};
 async function loadSnapshot(){
- const r=await fetch('/static/data/eia-prices.csv',{cache:'no-cache',signal:AbortSignal.timeout(10000)});
+ const controller=typeof AbortController==='function'?new AbortController():null;
+ const timeout=controller?setTimeout(()=>controller.abort(),10000):null;
+ let r;try{r=await fetch('/static/data/eia-prices.csv',{cache:'no-cache',...(controller?{signal:controller.signal}:{})});}finally{if(timeout!==null)clearTimeout(timeout);}
  if(!r.ok)throw Error('Snapshot HTTP '+r.status);
  const lines=(await r.text()).trim().split(/\r?\n/);
  if(!/^series_id,period,value,retrieved_at(,source)?$/.test(lines.shift()))throw Error('Invalid snapshot header');
@@ -118,9 +131,101 @@ function renderPriceChart(){
   });
 }
 
+// The rotating price pane is display:none while a system frame is selected.
+// Render only after a real layout exists; native SVG is used on smaller screens
+// and whenever Chart.js is unavailable. The source data are identical.
+let priceReady=false,pricePaintPending=false,priceMode='',priceSize='',priceHidden=new Set();
+const hpPriceColors=['#1279b3','#d97706','#14805d','#8954b6','#c43b53','#147d92','#697b1b','#a34b22','#315eb5','#884b8e','#29833a','#576477','#bd4678','#526d83'];
+const hpPriceEsc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hpPriceShort={'WTI Crude Oil':'WTI','Brent Crude Oil':'Brent','Henry Hub Natural Gas':'Henry Hub','Waha Natural Gas':'Waha','Gasoline Retail US':'US gasoline','Diesel Retail US':'US diesel','Jet Fuel Spot US Gulf Coast':'USGC jet','Propane Mont Belvieu':'MB propane','Ethane Mont Belvieu':'MB ethane','Normal Butane Mont Belvieu':'MB n-butane','Isobutane Mont Belvieu':'MB i-butane','Natural Gasoline Mont Belvieu':'MB naphtha','USGC conventional gasoline spot':'USGC gasoline','USGC ULSD spot':'USGC ULSD'};
+function renderPriceSvg(width,height){
+ const target=document.getElementById('hpPriceSvg');
+ if(!target)return;
+ const series=selectedSeries.filter(s=>s.plot&&rawData[s.seriesId]?.length).map((s,i)=>({...s,color:hpPriceColors[i%hpPriceColors.length],short:hpPriceShort[s.label]||s.label,values:new Map(rawData[s.seriesId].map(r=>[r.date,r.value]))}));
+ // Responsive dimensions use measured CSS pixels, never the zero-size hidden pane.
+ const W=Math.max(280,Math.round(width)),H=Math.max(130,Math.round(height)),mobile=W<500;
+ const columns=mobile?3:4,legendRows=Math.ceil(series.length/columns),legendStep=mobile?11.5:15,fs=mobile?8.6:11;
+ const left=mobile?36:49,right=W-(mobile?62:79),top=mobile?18:24,bottom=Math.max(top+38,H-legendRows*legendStep-(mobile?16:19));
+ const tabs=['$/bbl','$/gal','$/MMBtu'];
+ const maxFor=unit=>{
+  const v=series.filter(s=>s.unit===unit).flatMap(s=>[...s.values.values()]).filter(Number.isFinite);
+  if(!v.length)return 1;const hi=Math.max(0,...v),lo=Math.min(0,...v);const step=10**Math.floor(Math.log10(Math.max(hi-lo,.01)/3));return Math.max(step,Math.ceil(hi/step)*step);
+ };
+ const bounds=Object.fromEntries(tabs.map(u=>[u,{min:Math.min(0,...series.filter(s=>s.unit===u).flatMap(s=>[...s.values.values()])),max:maxFor(u)}]));
+ const y=(v,u)=>bottom-(v-bounds[u].min)/(bounds[u].max-bounds[u].min||1)*(bottom-top);
+ const x=i=>left+(right-left)*i/Math.max(alignedLabels.length-1,1);
+ const tx=(x,y,t,a='')=>'<text x="'+x+'" y="'+y+'" '+a+'>'+hpPriceEsc(t)+'</text>';
+ const fmt=v=>Number(v.toFixed(Math.abs(v)>=10?0:2)).toString();
+ let body='<rect width="'+W+'" height="'+H+'" fill="white"/>'+tx(W/2,fs+2,'Feedstock and product prices — 12 months','text-anchor="middle" font-weight="700"');
+ for(let k=0;k<=3;k++){
+  const yy=top+(bottom-top)*k/3;
+  body+='<line x1="'+left+'" x2="'+right+'" y1="'+yy+'" y2="'+yy+'" stroke="#d2dce5" stroke-width=".7"/>';
+  tabs.forEach((u,i)=>{const b=bounds[u],v=b.max-(b.max-b.min)*k/3;body+=tx(i===0?left-3:i===1?right+3:W-3,yy+2.5,fmt(v),'text-anchor="'+(i===1?'start':'end')+'" fill="'+(i===0?'#1f3b5c':i===1?'#8b3707':'#147d92')+'"');});
+ }
+ body+=tx(left-2,top-4,'$/bbl','text-anchor="end"')+tx(right+2,top-4,'$/gal','fill="#8b3707"')+tx(W-2,top-4,'$/MMBtu','text-anchor="end" fill="#147d92"');
+ const dates=[...new Set(alignedLabels.map(d=>d.slice(0,7)))],tickN=Math.min(mobile?4:6,alignedLabels.length);
+ for(let j=0;j<tickN;j++){let idx=Math.round(j*(alignedLabels.length-1)/Math.max(tickN-1,1)),date=alignedLabels[idx];if(date)body+=tx(x(idx),bottom+fs+2,date.slice(0,7),'text-anchor="'+(j===0?'start':j===tickN-1?'end':'middle')+'"');}
+ // Use a clip path to keep every line inside the actual plot.
+ body+='<defs><clipPath id="hp-price-clip"><rect x="'+left+'" y="'+top+'" width="'+Math.max(1,right-left)+'" height="'+Math.max(1,bottom-top)+'"/></clipPath></defs><g clip-path="url(#hp-price-clip)">';
+ for(const s of series){
+  if(priceHidden.has(s.seriesId))continue;
+  const pts=alignedLabels.map((d,i)=>s.values.has(d)?[x(i),y(s.values.get(d),s.unit)]:null).filter(Boolean);
+  if(pts.length>1)body+='<polyline points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="'+s.color+'" stroke-width="'+(mobile?1.65:2)+'" stroke-linejoin="round" stroke-linecap="round"><title>'+hpPriceEsc(s.label+' ('+s.unit+')')+'</title></polyline>';
+  if(pts.length===1)body+='<circle cx="'+pts[0][0]+'" cy="'+pts[0][1]+'" r="2.5" fill="'+s.color+'"/>';
+ }
+ body+='</g>';
+ const cell=(W-8)/columns,legendStart=H-legendRows*legendStep+fs;
+ series.forEach((s,i)=>{
+  const lx=4+i%columns*cell,ly=legendStart+Math.floor(i/columns)*legendStep,on=!priceHidden.has(s.seriesId);
+  body+='<g class="hp-price-legend" role="button" tabindex="0" aria-pressed="'+on+'" aria-label="'+hpPriceEsc((on?'Hide ':'Show ')+s.label)+'" data-price-series="'+hpPriceEsc(s.seriesId)+'"><title>'+hpPriceEsc(s.label+' ('+s.unit+')')+'</title><rect x="'+lx+'" y="'+(ly-fs)+'" width="'+(cell-1)+'" height="'+legendStep+'" fill="transparent"/><line x1="'+(lx+1)+'" x2="'+(lx+10)+'" y1="'+(ly-3)+'" y2="'+(ly-3)+'" stroke="'+s.color+'" stroke-width="2.5" opacity="'+(on?1:.35)+'"/>'+tx(lx+13,ly,s.short,'opacity="'+(on?1:.45)+'" '+(on?'':'text-decoration="line-through"'))+'</g>';
+ });
+ body+='<rect data-price-hit="1" x="'+left+'" y="'+top+'" width="'+(right-left)+'" height="'+(bottom-top)+'" fill="transparent" tabindex="0" aria-label="Tap chart to inspect prices"/>';
+ target.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" role="group" aria-label="12-month history of energy prices; tap legend to toggle series" style="font:'+fs+'px Arial,sans-serif;color:#1f3b5c" fill="#1f3b5c">'+body+'</svg>';
+ target._plot={series,x,left,right,W,H,bottom,top};
+}
+function paintPriceChart(){
+ const pane=document.getElementById('hpPricePane'),box=document.querySelector('#hpPricePane .hp-price-canvas'),svg=document.getElementById('hpPriceSvg'),canvas=document.getElementById('hpPriceChart');
+ if(!priceReady||!pane||pane.hidden||pane.getAttribute('aria-hidden')==='true'||!box||!svg||!canvas)return;
+ const w=Math.floor(box.clientWidth),h=Math.floor(box.clientHeight);if(w<20||h<30)return;
+ const useSvg=w<500||matchMedia('(pointer: coarse)').matches||typeof Chart==='undefined';
+ const mode=useSvg?'svg':'canvas',size=w+'x'+h;
+ if(mode!==priceMode){if(priceChart){priceChart.destroy();priceChart=null;}priceSize='';priceMode=mode;}
+ canvas.hidden=useSvg;svg.hidden=!useSvg;
+ if(useSvg){if(priceSize!==size||!svg.firstElementChild)renderPriceSvg(w,h);}
+ else{try{if(!priceChart)renderPriceChart();if(priceChart){priceChart.resize(w,h);priceChart.update('none');priceChart.draw();}}catch(error){console.warn('Price canvas render:',error);if(priceChart){priceChart.destroy();priceChart=null;}canvas.hidden=true;svg.hidden=false;priceMode='svg';renderPriceSvg(w,h);}}
+ priceSize=size;
+}
+function queuePricePaint(){
+ if(pricePaintPending)return;pricePaintPending=true;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{pricePaintPending=false;paintPriceChart();}));
+}
+function setupPriceRendering(){
+ const target=document.getElementById('hpPriceSvg'),box=document.querySelector('#hpPricePane .hp-price-canvas');
+ if(!target||!box)return;
+ function toggle(e){
+  const item=e.target.closest?.('[data-price-series]');if(!item)return;
+  if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;
+  e.preventDefault();const id=item.dataset.priceSeries;priceHidden.has(id)?priceHidden.delete(id):priceHidden.add(id);priceSize='';paintPriceChart();
+  if(e.type==='keydown')Array.from(target.querySelectorAll('[data-price-series]')).find(el=>el.dataset.priceSeries===id)?.focus();
+ }
+ target.addEventListener('click',toggle);target.addEventListener('keydown',toggle);
+ target.addEventListener('pointerdown',e=>{
+  if(!e.target.closest?.('[data-price-hit]')||!target._plot)return;
+  const p=target._plot,plot=target.querySelector('svg'),rect=plot.getBoundingClientRect();
+  const scale=Math.min(rect.width/p.W,rect.height/p.H),dx=(rect.width-p.W*scale)/2;
+  const v=(e.clientX-rect.left-dx)/scale;
+  const idx=Math.max(0,Math.min(alignedLabels.length-1,Math.round((v-p.left)/(p.right-p.left)*Math.max(1,alignedLabels.length-1))));
+  const date=alignedLabels[idx],values=p.series.filter(s=>!priceHidden.has(s.seriesId)&&s.values.has(date)).map(s=>s.short+': '+s.values.get(date).toFixed(2)+' '+s.unit);
+  const output=document.getElementById('hpPriceReading');if(output)output.textContent=values.length?date+' · '+values.join(' · '):date;
+ });
+ if(typeof ResizeObserver==='function')new ResizeObserver(queuePricePaint).observe(box);
+ window.addEventListener('resize',queuePricePaint);window.addEventListener('orientationchange',queuePricePaint);document.addEventListener('visibilitychange',()=>{if(!document.hidden)queuePricePaint();});
+}
+
 async function init(){
  const host=document.getElementById('hpRotation'),systems=document.getElementById('hpSystemPane'),prices=document.getElementById('hpPricePane'),status=document.getElementById('hpPriceStatus'),frame=document.getElementById('hpSystemFrame'),sourceStatus=document.getElementById('hpSystemStatus'),toolbar=document.getElementById('hpFrameToolbar'),indicator=document.getElementById('hpFrameIndicator'),toggle=document.getElementById('hpFrameToggle'),prev=document.getElementById('hpFramePrev'),next=document.getElementById('hpFrameNext'),sourceLink=document.getElementById('hpFrameSource');
  if(!host||!systems||!prices||!frame)return;
+ setupPriceRendering();
  const sourceURL=new URL('./System-design.html',location.href);
  const requested=new URLSearchParams(location.search).get('hp-frame');
  // Preserve old numeric deep links (0 was the old PFD, 1 prices, 2+ system frame numbers).
@@ -143,7 +248,7 @@ async function init(){
    articles.forEach(a=>{const selected=a===active;a.classList.toggle('hp-embed-selected',selected);a.hidden=!selected;a.inert=!selected;a.setAttribute('aria-hidden',String(!selected));});
    frame.title=entry.label;
   }
-  if(isPrice&&priceChart)requestAnimationFrame(()=>priceChart.resize());
+  if(isPrice)queuePricePaint();
   indicator.textContent=entry.kind==='price'?'Energy prices':failed?'System Design unavailable':loading?'Loading System Design…':entry.label;
   indicator.title=entry.label;
   sourceLink.href=entry.kind==='price'?'/eia-prices':sourceURL.href+'#'+entry.id;
@@ -160,6 +265,7 @@ async function init(){
  }
  function select(offset){if(loading)return;manualPaused=true;index=(index+offset+entries.length)%entries.length;show();schedule();}
  function pauseForInteraction(){manualPaused=true;show();schedule();}
+ prices.addEventListener('pointerdown',pauseForInteraction);
  prev.addEventListener('click',()=>select(-1));next.addEventListener('click',()=>select(1));
  toggle.addEventListener('click',()=>{manualPaused=!manualPaused;show();schedule();});
  host.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'){hovered=true;schedule();}});
@@ -210,4 +316,4 @@ html.hp-embedded,html.hp-embedded body{margin:0!important;padding:0!important;wi
  else{frame.addEventListener('load',prepareSource);frame.addEventListener('error',unavailable);loadTimer=setTimeout(unavailable,20000);frame.src=sourceURL.href;}
  schedule();
  if(expanded&&requestedFrame!=='prices')return;
-try{if(typeof Chart==='undefined')throw Error('Chart.js unavailable');await loadSnapshot();const start=new Date();start.setUTCFullYear(start.getUTCFullYear()-1);const cutoff=start.toISOString().slice(0,10);let latestRefresh=0;for(const s of selectedSeries){const groups=new Map();for(const r of (nativeCache[s.seriesId]?.values()||[])){if(r.period<cutoff)continue;const stamp=Date.parse(r.stamp);if(Number.isFinite(stamp))latestRefresh=Math.max(latestRefresh,stamp);const d=new Date(r.period+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+(5-d.getUTCDay()+7)%7);const k=d.toISOString().slice(0,10),g=groups.get(k)||[0,0];g[0]+=r.value;g[1]++;groups.set(k,g);}if(groups.size)rawData[s.seriesId]=[...groups].map(([date,g])=>({date,value:g[0]/g[1]}));}alignedLabels=[...new Set(Object.values(rawData).flatMap(a=>a.map(r=>r.date)))].sort();if(!alignedLabels.length)throw Error('No recent price observations');renderPriceChart();status.textContent='Last updated on: '+(latestRefresh?new Intl.DateTimeFormat('en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(latestRefresh))+' (UTC)':'Unavailable');if(current().kind==='price'&&priceChart)priceChart.resize();}catch(e){console.warn('Homepage prices:',e);status.textContent='Prices unavailable';}}window.addEventListener('DOMContentLoaded',init);})();</script></body></html>
+try{await loadSnapshot();const start=new Date();start.setUTCFullYear(start.getUTCFullYear()-1);const cutoff=start.toISOString().slice(0,10);let latestRefresh=0;for(const s of selectedSeries){const groups=new Map();for(const r of (nativeCache[s.seriesId]?.values()||[])){if(r.period<cutoff)continue;const stamp=Date.parse(r.stamp);if(Number.isFinite(stamp))latestRefresh=Math.max(latestRefresh,stamp);const d=new Date(r.period+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+(5-d.getUTCDay()+7)%7);const k=d.toISOString().slice(0,10),g=groups.get(k)||[0,0];g[0]+=r.value;g[1]++;groups.set(k,g);}if(groups.size)rawData[s.seriesId]=[...groups].map(([date,g])=>({date,value:g[0]/g[1]}));}alignedLabels=[...new Set(Object.values(rawData).flatMap(a=>a.map(r=>r.date)))].sort();if(!alignedLabels.length)throw Error('No recent price observations');priceReady=true;status.textContent='Last updated on: '+(latestRefresh?new Intl.DateTimeFormat('en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(latestRefresh))+' (UTC)':'Unavailable');if(current().kind==='price')queuePricePaint();}catch(e){console.warn('Homepage prices:',e);status.textContent='Prices unavailable';const target=document.getElementById('hpPriceSvg');if(target){target.hidden=false;target.innerHTML='<div class="hp-price-notice">Price history unavailable. Use the full EIA prices dashboard.</div>';}}}window.addEventListener('DOMContentLoaded',init);})();</script></body></html>
