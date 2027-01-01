@@ -208,7 +208,7 @@ if(id){const frame=frames.find(f=>f.id===id);if(!frame)return;
 frames.forEach(f=>{const b=document.createElement('button');b.type='button';b.className='sd-popout-button';b.textContent='↗';b.title='Open frame in resizable window';b.setAttribute('aria-label','Open '+f.getAttribute('aria-label')+' in new window');b.onclick=()=>{const u=new URL(location.href);u.hash='';u.searchParams.set('sdFrame',f.id);const w=window.open(u.href,'sd_'+f.id,'popup=yes,resizable=yes,scrollbars=yes,width=1000,height=700');if(w)w.focus();else alert('Please allow pop-up windows for HoustonCNG.');};f.append(b)});
 })();</script><script>(function(){
 'use strict';
-const ref={"properties":[["Basic Process Stream Properties",[["Temperature","T","°F"],["Pressure","P","psia or psig"],["Mass flow rate","ṁ","lb/hr"],["Molar flow rate","ṅ","lbmol/hr"],["Actual volumetric flow rate","Q","ft³/hr, ACFM"],["Standard gas volumetric flow rate","Qstd","SCFM, MMSCFD"],["Liquid volumetric flow rate","QL","gal/min, bbl/day"],["Molecular weight","MW","lb/lbmol"],["Mass density","ρ","lb/ft³"],["Specific gravity","SG","Dimensionless"],["API gravity","°API","°API"],["Compressibility factor","Z","Dimensionless"]]],["Thermodynamic Properties",[["Specific enthalpy","h","BTU/lb"],["Molar enthalpy","H","BTU/lbmol"],["Enthalpy flow","Ĥ","BTU/hr"],["Specific entropy","s","BTU/(lb·°R)"],["Molar entropy","S","BTU/(lbmol·°R)"],["Specific internal energy","u","BTU/lb"],["Gibbs free energy","g","BTU/lb"],["Helmholtz free energy","a","BTU/lb"],["Specific heat at constant pressure","Cp","BTU/(lb·°F)"],["Specific heat at constant volume","Cv","BTU/(lb·°F)"],["Heat capacity ratio","γ = Cp/Cv","Dimensionless"],["Latent heat of vaporization","ΔHvap","BTU/lb"],["Heat of formation","ΔHf","BTU/lbmol"],["Heat of combustion","ΔHc","BTU/lbmol"],["Joule-Thomson coefficient","μJT","°F/psi"],["Isentropic exponent","k","Dimensionless"]]],["Transport Properties",[["Dynamic viscosity","μ","cP or lb/(ft·s)"],["Kinematic viscosity","ν","cSt or ft²/s"],["Thermal conductivity","λ","BTU/(hr·ft·°F)"],["Thermal diffusivity","α","ft²/hr"],["Mass diffusivity","D","ft²/s"],["Surface tension","σ","lbf/ft or dyn/cm"],["Prandtl number","Pr","Dimensionless"],["Schmidt number","Sc","Dimensionless"],["Speed of sound","c","ft/s"]]],["Phase Equilibrium Properties",[["Vapor fraction","VF","Dimensionless"],["Liquid fraction","LF","Dimensionless"],["Vapor pressure","Pv","psia"],["Bubble point temperature","Tb","°F"],["Dew point temperature","Td","°F"],["Bubble point pressure","Pb","psia"],["Dew point pressure","Pd","psia"],["Critical temperature","Tc","°F"],["Critical pressure","Pc","psia"],["Critical compressibility factor","Zc","Dimensionless"],["Acentric factor","ω","Dimensionless"],["Fugacity","f","psia"],["Fugacity coefficient","φ","Dimensionless"],["Activity coefficient","γi","Dimensionless"],["Vapor-liquid equilibrium ratio","Ki","Dimensionless"],["Heat of condensation","ΔHcond","BTU/lb"]]],["Stream Composition Properties",[["Component mole fraction","zi","Dimensionless"],["Component mass fraction","wi","Dimensionless"],["Vapor-phase mole fraction","yi","Dimensionless"],["Liquid-phase mole fraction","xi","Dimensionless"],["Component molar flow rate","ni","lbmol/hr"],["Component mass flow rate","mi","lb/hr"],["Average molecular weight","MWavg","lb/lbmol"],["Water content","H₂O","ppmv or ppmw"],["Hydrogen sulfide concentration","H₂S","ppmv"],["Carbon dioxide concentration","CO₂","mol%"],["Total sulfur","S","ppmw"]]],["Petroleum and Natural Gas Properties",[["Higher heating value","HHV","BTU/scf or BTU/lb"],["Lower heating value","LHV","BTU/scf or BTU/lb"],["Wobbe index","WI","BTU/scf"],["Reid vapor pressure","RVP","psi"],["True vapor pressure","TVP","psia"],["Flash point","FP","°F"],["Pour point","PP","°F"],["Cloud point","CP","°F"],["Freezing point","Tf","°F"],["Boiling point","Tb","°F"],["Gas-oil ratio","GOR","scf/STB"],["Formation volume factor","Bo","reservoir bbl/STB"],["Gas formation volume factor","Bg","reservoir ft³/scf"],["Gas compressibility","cg","psi⁻¹"],["Liquid compressibility","cl","psi⁻¹"]]]],"common":[["Equipment Identification",[["Equipment Tag","P-101, E-101, V-101, C-101"],["Equipment Name","Pump, exchanger, vessel, compressor"],["Equipment Type","Centrifugal, shell-and-tube, separator, etc."],["Process Unit","CDU, FCC, hydrotreater, gas processing"],["Equipment Service","Process function"],["PFD Reference","Process Flow Diagram"],["P&ID Reference","Piping and Instrumentation Diagram"],["Simulation Reference","Process simulation case"],["Operating Mode","Continuous, intermittent, standby"],["Number of Units","Operating and spare equipment"]]],["Operating and Design Conditions",[["Minimum Operating Pressure","psig"],["Normal Operating Pressure","psig"],["Maximum Operating Pressure","psig"],["Design Pressure","psig"],["Minimum Operating Temperature","°F"],["Normal Operating Temperature","°F"],["Maximum Operating Temperature","°F"],["Design Temperature","°F"],["Minimum Design Metal Temperature","°F"],["Operating Pressure Drop","psi"],["Allowable Pressure Drop","psi"],["Vacuum Design Condition","psia"],["Ambient Design Temperature","°F"],["Operating Cases","Minimum, normal, maximum, startup, shutdown"]]],["Process Stream and Fluid Properties",[["Fluid Name","Text"],["Fluid Composition","mol%"],["Fluid Phase","Vapor/Liquid/Two-phase"],["Minimum Mass Flow","lb/hr"],["Normal Mass Flow","lb/hr"],["Maximum Mass Flow","lb/hr"],["Design Mass Flow","lb/hr"],["Molar Flow","lbmol/hr"],["Actual Volumetric Flow","ft³/hr or GPM"],["Standard Gas Flow","MMSCFD"],["Molecular Weight","lb/lbmol"],["Density","lb/ft³"],["Specific Gravity","Dimensionless"],["Dynamic Viscosity","cP"],["Kinematic Viscosity","cSt"],["Vapor Fraction","Dimensionless"],["Compressibility Factor","Dimensionless"],["Vapor Pressure","psia"],["Surface Tension","dyn/cm"],["Water Content","ppmw"],["H₂S Concentration","ppmv"],["CO₂ Concentration","mol%"],["Solids Content","ppmw or wt%"]]],["Thermodynamic and Heat Transfer Properties",[["Specific Enthalpy","BTU/lb"],["Enthalpy Flow","BTU/hr"],["Specific Entropy","BTU/(lb·°R)"],["Specific Heat at Constant Pressure","BTU/(lb·°F)"],["Specific Heat at Constant Volume","BTU/(lb·°F)"],["Thermal Conductivity","BTU/(hr·ft·°F)"],["Heat Capacity Ratio","Dimensionless"],["Latent Heat of Vaporization","BTU/lb"],["Bubble Point Temperature","°F"],["Dew Point Temperature","°F"],["Critical Temperature","°F"],["Critical Pressure","psia"],["Prandtl Number","Dimensionless"]]]],"specific":{"A":[["Pump Type","Centrifugal / Positive Displacement"],["Rated Flow","GPM"],["Minimum Continuous Flow","GPM"],["Suction Pressure","psig"],["Discharge Pressure","psig"],["Differential Pressure","psi"],["Differential Head","ft"],["NPSH Available","ft"],["NPSH Required","ft"],["Pump Efficiency","%"],["Hydraulic Power","HP"],["Brake Horsepower","HP"],["Motor Rated Power","HP"],["Pump Speed","RPM"],["Liquid Density","lb/ft³"],["Liquid Viscosity","cP"],["Vapor Pressure","psia"],["Operating Temperature","°F"],["Shutoff Head","ft"],["Maximum Allowable Working Pressure","psig"],["Minimum Flow Protection","GPM"]],"B":[["Exchanger Type","Shell-and-Tube / Plate / Air-Cooled"],["Hot-Side Fluid","Text"],["Cold-Side Fluid","Text"],["Hot-Side Flow","lb/hr"],["Cold-Side Flow","lb/hr"],["Hot-Side Inlet Temperature","°F"],["Hot-Side Outlet Temperature","°F"],["Cold-Side Inlet Temperature","°F"],["Cold-Side Outlet Temperature","°F"],["Hot-Side Operating Pressure","psig"],["Cold-Side Operating Pressure","psig"],["Allowable Pressure Drop, Each Side","psi"],["Heat Duty","MMBTU/hr"],["Heat Transfer Area","ft²"],["Overall Heat Transfer Coefficient","BTU/(hr·ft²·°F)"],["Log Mean Temperature Difference","°F"],["Fouling Resistance","hr·ft²·°F/BTU"],["Number of Shell Passes","Number"],["Number of Tube Passes","Number"],["Vapor Fraction, Inlet/Outlet","Fraction"],["Design Pressure, Each Side","psig"],["Design Temperature, Each Side","°F"]],"C":[["Vessel Type","Horizontal / Vertical"],["Vessel Service","Separator / Drum / KO Drum"],["Operating Pressure","psig"],["Operating Temperature","°F"],["Design Pressure","psig"],["Design Temperature","°F"],["Vapor Flow Rate","lb/hr"],["Liquid Flow Rate","lb/hr"],["Vapor Density","lb/ft³"],["Liquid Density","lb/ft³"],["Vapor Viscosity","cP"],["Liquid Viscosity","cP"],["Surface Tension","dyn/cm"],["Liquid Residence Time","min"],["Liquid Holdup Volume","ft³"],["Surge Volume","ft³"],["Normal Liquid Level","% or in"],["High Liquid Level","% or in"],["Low Liquid Level","% or in"],["Vessel Inside Diameter","in"],["Vessel Length","ft"],["Mist Eliminator Type","Mesh / Vane"],["Allowable Vapor Velocity","ft/s"],["Separation Efficiency","%"],["Corrosion Allowance","in"]],"D":[["Compressor Type","Centrifugal / Reciprocating / Screw"],["Gas Composition","mol%"],["Molecular Weight","lb/lbmol"],["Suction Pressure","psia"],["Discharge Pressure","psia"],["Suction Temperature","°F"],["Discharge Temperature","°F"],["Gas Flow Rate","MMSCFD"],["Actual Suction Flow","ACFM"],["Mass Flow Rate","lb/hr"],["Pressure Ratio","Dimensionless"],["Compressibility Factor","Dimensionless"],["Heat Capacity Ratio","Dimensionless"],["Polytropic Head","ft·lbf/lb"],["Polytropic Efficiency","%"],["Isentropic Efficiency","%"],["Compressor Power","HP"],["Driver Rated Power","HP"],["Operating Speed","RPM"],["Maximum Operating Speed","RPM"],["Surge Flow","ACFM"],["Maximum Continuous Flow","ACFM"],["Intercooler Duty","MMBTU/hr"],["Cooling Requirement","GPM"]],"E":[["Column Type","Distillation / Absorber / Stripper"],["Feed Flow Rate","lb/hr"],["Feed Temperature","°F"],["Feed Pressure","psig"],["Feed Vapor Fraction","Fraction"],["Overhead Product Flow","lb/hr"],["Bottom Product Flow","lb/hr"],["Reflux Flow","lb/hr"],["Reflux Ratio","Dimensionless"],["Top Operating Pressure","psig"],["Bottom Operating Pressure","psig"],["Top Temperature","°F"],["Bottom Temperature","°F"],["Column Pressure Drop","psi"],["Condenser Duty","MMBTU/hr"],["Reboiler Duty","MMBTU/hr"],["Number of Theoretical Stages","Number"],["Number of Actual Trays","Number"],["Tray Spacing","in"],["Column Diameter","ft"],["Packed Height","ft"],["Flooding Percentage","%"],["Weeping Limit","% of design vapor rate"],["Liquid Holdup","ft³"],["Product Purity","mol% or wt%"]],"F":[["Tank Service","Crude / Product / Chemical"],["Stored Fluid","Text"],["Storage Capacity","bbl"],["Working Capacity","bbl"],["Maximum Liquid Level","ft"],["Normal Liquid Level","ft"],["Minimum Liquid Level","ft"],["Tank Diameter","ft"],["Tank Height","ft"],["Operating Temperature","°F"],["Design Temperature","°F"],["Design Pressure","in. H₂O or psig"],["Design Vacuum","in. H₂O"],["Liquid Density","lb/ft³"],["Vapor Pressure","psia"],["Filling Rate","GPM"],["Emptying Rate","GPM"],["Venting Requirement","SCFH"],["Heating Duty","MMBTU/hr"],["Nitrogen Blanketing Requirement","SCFH"]]},"safety":[["Maximum Allowable Working Pressure","psig"],["Minimum Design Metal Temperature","°F"],["Pressure Relief Requirement","Yes/No"],["Relief Set Pressure","psig"],["Required Relief Capacity","lb/hr"],["Governing Relief Scenario","Fire, blocked outlet, etc."],["Emergency Depressurization","Yes/No"],["Hazardous Fluid Classification","Service-specific"],["Corrosion Allowance","in"],["Materials of Construction","Material grade"],["Sour Service Requirement","Applicable specification"],["Insulation Requirement","Type and thickness"],["Heat Tracing Requirement","Steam / Electric"],["Applicable Design Code","ASME / API / TEMA, as applicable"]]};
+const ref={"properties":[["Basic Process Stream Properties",[["Temperature","T","°F"],["Pressure","P","psia or psig"],["Mass flow rate","ṁ","lb/hr"],["Molar flow rate","ṅ","lbmol/hr"],["Actual volumetric flow rate","Q","ft³/hr, ACFM"],["Standard gas volumetric flow rate","Qstd","SCFM, MMSCFD"],["Liquid volumetric flow rate","QL","gal/min, bbl/day"],["Molecular weight","MW","lb/lbmol"],["Mass density","ρ","lb/ft³"],["Specific gravity","SG","Dimensionless"],["API gravity","°API","°API"],["Compressibility factor","Z","Dimensionless"]]],["Thermodynamic Properties",[["Specific enthalpy","h","BTU/lb"],["Molar enthalpy","H","BTU/lbmol"],["Enthalpy flow","Ĥ","BTU/hr"],["Specific entropy","s","BTU/(lb·°R)"],["Molar entropy","S","BTU/(lbmol·°R)"],["Specific internal energy","u","BTU/lb"],["Gibbs free energy","g","BTU/lb"],["Helmholtz free energy","a","BTU/lb"],["Specific heat at constant pressure","Cp","BTU/(lb·°F)"],["Specific heat at constant volume","Cv","BTU/(lb·°F)"],["Heat capacity ratio","γ = Cp/Cv","Dimensionless"],["Latent heat of vaporization","ΔHvap","BTU/lb"],["Heat of formation","ΔHf","BTU/lbmol"],["Heat of combustion","ΔHc","BTU/lbmol"],["Joule-Thomson coefficient","μJT","°F/psi"],["Isentropic exponent","k","Dimensionless"]]],["Transport Properties",[["Dynamic viscosity","μ","cP (LBC est.)"],["Kinematic viscosity","ν","cSt (LBC est.)"],["Thermal conductivity","λ","BTU/(hr·ft·°F)"],["Thermal diffusivity","α","ft²/hr"],["Mass diffusivity","D","ft²/s"],["Surface tension","σ","lbf/ft or dyn/cm"],["Prandtl number","Pr","Dimensionless"],["Schmidt number","Sc","Dimensionless"],["Speed of sound","c","ft/s"]]],["Phase Equilibrium Properties",[["Vapor fraction","VF","Dimensionless"],["Liquid fraction","LF","Dimensionless"],["Vapor pressure","Pv","psia"],["Bubble point temperature","Tb","°F"],["Dew point temperature","Td","°F"],["Bubble point pressure","Pb","psia"],["Dew point pressure","Pd","psia"],["Critical temperature","Tc","°F"],["Critical pressure","Pc","psia"],["Critical compressibility factor","Zc","Dimensionless"],["Acentric factor","ω","Dimensionless"],["Fugacity","f","psia"],["Fugacity coefficient","φ","Dimensionless"],["Activity coefficient","γi","Dimensionless"],["Vapor-liquid equilibrium ratio","Ki","Dimensionless"],["Heat of condensation","ΔHcond","BTU/lb"]]],["Stream Composition Properties",[["Component mole fraction","zi","Dimensionless"],["Component mass fraction","wi","Dimensionless"],["Vapor-phase mole fraction","yi","Dimensionless"],["Liquid-phase mole fraction","xi","Dimensionless"],["Component molar flow rate","ni","lbmol/hr"],["Component mass flow rate","mi","lb/hr"],["Average molecular weight","MWavg","lb/lbmol"],["Water content","H₂O","ppmv or ppmw"],["Hydrogen sulfide concentration","H₂S","ppmv"],["Carbon dioxide concentration","CO₂","mol%"],["Total sulfur","S","ppmw"]]],["Petroleum and Natural Gas Properties",[["Higher heating value","HHV","BTU/scf or BTU/lb"],["Lower heating value","LHV","BTU/scf or BTU/lb"],["Wobbe index","WI","BTU/scf"],["Reid vapor pressure","RVP","psi"],["True vapor pressure","TVP","psia"],["Flash point","FP","°F"],["Pour point","PP","°F"],["Cloud point","CP","°F"],["Freezing point","Tf","°F"],["Boiling point","Tb","°F"],["Gas-oil ratio","GOR","scf/STB"],["Formation volume factor","Bo","reservoir bbl/STB"],["Gas formation volume factor","Bg","reservoir ft³/scf"],["Gas compressibility","cg","psi⁻¹"],["Liquid compressibility","cl","psi⁻¹"]]]],"common":[["Equipment Identification",[["Equipment Tag","P-101, E-101, V-101, C-101"],["Equipment Name","Pump, exchanger, vessel, compressor"],["Equipment Type","Centrifugal, shell-and-tube, separator, etc."],["Process Unit","CDU, FCC, hydrotreater, gas processing"],["Equipment Service","Process function"],["PFD Reference","Process Flow Diagram"],["P&ID Reference","Piping and Instrumentation Diagram"],["Simulation Reference","Process simulation case"],["Operating Mode","Continuous, intermittent, standby"],["Number of Units","Operating and spare equipment"]]],["Operating and Design Conditions",[["Minimum Operating Pressure","psig"],["Normal Operating Pressure","psig"],["Maximum Operating Pressure","psig"],["Design Pressure","psig"],["Minimum Operating Temperature","°F"],["Normal Operating Temperature","°F"],["Maximum Operating Temperature","°F"],["Design Temperature","°F"],["Minimum Design Metal Temperature","°F"],["Operating Pressure Drop","psi"],["Allowable Pressure Drop","psi"],["Vacuum Design Condition","psia"],["Ambient Design Temperature","°F"],["Operating Cases","Minimum, normal, maximum, startup, shutdown"]]],["Process Stream and Fluid Properties",[["Fluid Name","Text"],["Fluid Composition","mol%"],["Fluid Phase","Vapor/Liquid/Two-phase"],["Minimum Mass Flow","lb/hr"],["Normal Mass Flow","lb/hr"],["Maximum Mass Flow","lb/hr"],["Design Mass Flow","lb/hr"],["Molar Flow","lbmol/hr"],["Actual Volumetric Flow","ft³/hr or GPM"],["Standard Gas Flow","MMSCFD"],["Molecular Weight","lb/lbmol"],["Density","lb/ft³"],["Specific Gravity","Dimensionless"],["Dynamic Viscosity","cP"],["Kinematic Viscosity","cSt"],["Vapor Fraction","Dimensionless"],["Compressibility Factor","Dimensionless"],["Vapor Pressure","psia"],["Surface Tension","dyn/cm"],["Water Content","ppmw"],["H₂S Concentration","ppmv"],["CO₂ Concentration","mol%"],["Solids Content","ppmw or wt%"]]],["Thermodynamic and Heat Transfer Properties",[["Specific Enthalpy","BTU/lb"],["Enthalpy Flow","BTU/hr"],["Specific Entropy","BTU/(lb·°R)"],["Specific Heat at Constant Pressure","BTU/(lb·°F)"],["Specific Heat at Constant Volume","BTU/(lb·°F)"],["Thermal Conductivity","BTU/(hr·ft·°F)"],["Heat Capacity Ratio","Dimensionless"],["Latent Heat of Vaporization","BTU/lb"],["Bubble Point Temperature","°F"],["Dew Point Temperature","°F"],["Critical Temperature","°F"],["Critical Pressure","psia"],["Prandtl Number","Dimensionless"]]]],"specific":{"A":[["Pump Type","Centrifugal / Positive Displacement"],["Rated Flow","GPM"],["Minimum Continuous Flow","GPM"],["Suction Pressure","psig"],["Discharge Pressure","psig"],["Differential Pressure","psi"],["Differential Head","ft"],["NPSH Available","ft"],["NPSH Required","ft"],["Pump Efficiency","%"],["Hydraulic Power","HP"],["Brake Horsepower","HP"],["Motor Rated Power","HP"],["Pump Speed","RPM"],["Liquid Density","lb/ft³"],["Liquid Viscosity","cP"],["Vapor Pressure","psia"],["Operating Temperature","°F"],["Shutoff Head","ft"],["Maximum Allowable Working Pressure","psig"],["Minimum Flow Protection","GPM"]],"B":[["Exchanger Type","Shell-and-Tube / Plate / Air-Cooled"],["Hot-Side Fluid","Text"],["Cold-Side Fluid","Text"],["Hot-Side Flow","lb/hr"],["Cold-Side Flow","lb/hr"],["Hot-Side Inlet Temperature","°F"],["Hot-Side Outlet Temperature","°F"],["Cold-Side Inlet Temperature","°F"],["Cold-Side Outlet Temperature","°F"],["Hot-Side Operating Pressure","psig"],["Cold-Side Operating Pressure","psig"],["Allowable Pressure Drop, Each Side","psi"],["Heat Duty","MMBTU/hr"],["Heat Transfer Area","ft²"],["Overall Heat Transfer Coefficient","BTU/(hr·ft²·°F)"],["Log Mean Temperature Difference","°F"],["Fouling Resistance","hr·ft²·°F/BTU"],["Number of Shell Passes","Number"],["Number of Tube Passes","Number"],["Vapor Fraction, Inlet/Outlet","Fraction"],["Design Pressure, Each Side","psig"],["Design Temperature, Each Side","°F"]],"C":[["Vessel Type","Horizontal / Vertical"],["Vessel Service","Separator / Drum / KO Drum"],["Operating Pressure","psig"],["Operating Temperature","°F"],["Design Pressure","psig"],["Design Temperature","°F"],["Vapor Flow Rate","lb/hr"],["Liquid Flow Rate","lb/hr"],["Vapor Density","lb/ft³"],["Liquid Density","lb/ft³"],["Vapor Viscosity","cP"],["Liquid Viscosity","cP"],["Surface Tension","dyn/cm"],["Liquid Residence Time","min"],["Liquid Holdup Volume","ft³"],["Surge Volume","ft³"],["Normal Liquid Level","% or in"],["High Liquid Level","% or in"],["Low Liquid Level","% or in"],["Vessel Inside Diameter","in"],["Vessel Length","ft"],["Mist Eliminator Type","Mesh / Vane"],["Allowable Vapor Velocity","ft/s"],["Separation Efficiency","%"],["Corrosion Allowance","in"]],"D":[["Compressor Type","Centrifugal / Reciprocating / Screw"],["Gas Composition","mol%"],["Molecular Weight","lb/lbmol"],["Suction Pressure","psia"],["Discharge Pressure","psia"],["Suction Temperature","°F"],["Discharge Temperature","°F"],["Gas Flow Rate","MMSCFD"],["Actual Suction Flow","ACFM"],["Mass Flow Rate","lb/hr"],["Pressure Ratio","Dimensionless"],["Compressibility Factor","Dimensionless"],["Heat Capacity Ratio","Dimensionless"],["Polytropic Head","ft·lbf/lb"],["Polytropic Efficiency","%"],["Isentropic Efficiency","%"],["Compressor Power","HP"],["Driver Rated Power","HP"],["Operating Speed","RPM"],["Maximum Operating Speed","RPM"],["Surge Flow","ACFM"],["Maximum Continuous Flow","ACFM"],["Intercooler Duty","MMBTU/hr"],["Cooling Requirement","GPM"]],"E":[["Column Type","Distillation / Absorber / Stripper"],["Feed Flow Rate","lb/hr"],["Feed Temperature","°F"],["Feed Pressure","psig"],["Feed Vapor Fraction","Fraction"],["Overhead Product Flow","lb/hr"],["Bottom Product Flow","lb/hr"],["Reflux Flow","lb/hr"],["Reflux Ratio","Dimensionless"],["Top Operating Pressure","psig"],["Bottom Operating Pressure","psig"],["Top Temperature","°F"],["Bottom Temperature","°F"],["Column Pressure Drop","psi"],["Condenser Duty","MMBTU/hr"],["Reboiler Duty","MMBTU/hr"],["Number of Theoretical Stages","Number"],["Number of Actual Trays","Number"],["Tray Spacing","in"],["Column Diameter","ft"],["Packed Height","ft"],["Flooding Percentage","%"],["Weeping Limit","% of design vapor rate"],["Liquid Holdup","ft³"],["Product Purity","mol% or wt%"]],"F":[["Tank Service","Crude / Product / Chemical"],["Stored Fluid","Text"],["Storage Capacity","bbl"],["Working Capacity","bbl"],["Maximum Liquid Level","ft"],["Normal Liquid Level","ft"],["Minimum Liquid Level","ft"],["Tank Diameter","ft"],["Tank Height","ft"],["Operating Temperature","°F"],["Design Temperature","°F"],["Design Pressure","in. H₂O or psig"],["Design Vacuum","in. H₂O"],["Liquid Density","lb/ft³"],["Vapor Pressure","psia"],["Filling Rate","GPM"],["Emptying Rate","GPM"],["Venting Requirement","SCFH"],["Heating Duty","MMBTU/hr"],["Nitrogen Blanketing Requirement","SCFH"]]},"safety":[["Maximum Allowable Working Pressure","psig"],["Minimum Design Metal Temperature","°F"],["Pressure Relief Requirement","Yes/No"],["Relief Set Pressure","psig"],["Required Relief Capacity","lb/hr"],["Governing Relief Scenario","Fire, blocked outlet, etc."],["Emergency Depressurization","Yes/No"],["Hazardous Fluid Classification","Service-specific"],["Corrosion Allowance","in"],["Materials of Construction","Material grade"],["Sour Service Requirement","Applicable specification"],["Insulation Requirement","Type and thickness"],["Heat Tracing Requirement","Steam / Electric"],["Applicable Design Code","ASME / API / TEMA, as applicable"]]};
 const table=document.getElementById('fd-table-body'), chart=document.getElementById('fd-chart-body');
 if(!table||!chart)return;
 const tabs=[...document.querySelectorAll('#std1-panels [data-fd-tab]')];
@@ -264,16 +264,122 @@ function cubicReal(a,b,c){
  const theta=Math.acos(Math.max(-1,Math.min(1,-q/(2*Math.sqrt(-(p*p*p)/27)))))/3,m=2*Math.sqrt(-p/3);
  return [0,1,2].map(k=>m*Math.cos(theta-2*k*Math.PI/3)-a/3).sort((x,y)=>x-y);
 }
-function prPhase(TF,Ppsi,z,phase){
+// Transport properties from the attached Viscosity Correlations.txt: LBC for hydrocarbon phases.
+// Stiel-Thodos dilute viscosities (cP); Kay pseudo-critical properties and Herning-Zipperer mixing.
+// Tc in K, Pc in atm, MW in g/mol; vc/v uses the same m³/kmol basis. Uses untuned universal coefficients.
+function phaseViscosity(T,z,ps,mw,v,rho){
+ const xi=(tc,pc,m)=>Math.pow(tc,1/6)/(Math.sqrt(m)*Math.pow(pc/101.325,2/3));
+ const mu0=ps.map(c=>{
+  const tr=T/c.tc;
+  return (tr>1.5?17.78e-5*Math.pow(4.58*tr-1.67,.625):34e-5*Math.pow(tr,.94))/xi(c.tc,c.pc,c.mw);
+ });
+ const weights=z.map((x,i)=>x*Math.sqrt(ps[i].mw));
+ const dilute=dotp(weights,mu0)/weights.reduce((a,b)=>a+b,0);
+ const tc=dotp(z,ps.map(c=>c.tc)),pc=dotp(z,ps.map(c=>c.pc)),vc=dotp(z,ps.map(c=>c.vc));
+ const rr=vc/v;
+ const poly=.1023+rr*(.023364+rr*(.058533+rr*(-.040758+rr*.0093324)));
+ const dynamic=dilute+(Math.pow(poly,4)-1e-4)/xi(tc,pc,mw);
+ const kinematic=dynamic/(rho/kgM3ToLbFt3/1000);
+ return Number.isFinite(dynamic)&&dynamic>0&&Number.isFinite(kinematic)&&kinematic>0?{dynamic,kinematic,dilute,reducedDensity:rr}:null;
+}
+// Supplemental ideal-gas Cp [J/mol/K = kJ/kmol/K], keyed to existing master CSV.
+// NIST Chemistry WebBook SRD 69, selected gas-phase data (Chao 1973; Chen 1975; Scott 1974).
+// https://webbook.nist.gov/cgi/cbook.cgi?ID=C74986&Mask=1
+// https://webbook.nist.gov/cgi/cbook.cgi?ID=C106978&Mask=1
+// https://webbook.nist.gov/cgi/cbook.cgi?ID=C109660&Mask=1
+const cpGrid=[273.15,298.15,300,400];
+const cpLibrary={
+ LIBRARY_000003:[68.74,73.60,73.93,94.01],
+ LIBRARY_000005:[92.30,98.49,98.95,124.77],
+ LIBRARY_000007:[112.55,120.0,120.62,152.55]
+};
+const refT=298.15,refP=100,wmKToBtuHftF=.577789318, m2sToFt2s=10.7639104167;
+// Cp is piecewise linear, integrated analytically for ideal H and S.
+function idealCaloric(T,P,z,ps){
+ if(T<cpGrid[0]||T>cpGrid.at(-1)||!(P>0))return null;
+ const y=ps.map(c=>cpLibrary[c.key]);if(y.some(a=>!a))return null;
+ const cp=cpGrid.map((_,i)=>dotp(z,y.map(a=>a[i])));
+ const lo=Math.min(T,refT),hi=Math.max(T,refT),sign=T>=refT?1:-1;
+ let h=0,s=0,cpt=null;
+ for(let i=0;i<cpGrid.length-1;i++){
+  const t1=cpGrid[i],t2=cpGrid[i+1],b=(cp[i+1]-cp[i])/(t2-t1),a=cp[i]-b*t1;
+  if(T>=t1&&T<=t2)cpt=a+b*T;
+  const l=Math.max(t1,lo),r=Math.min(t2,hi);
+  if(r>l){h+=a*(r-l)+b*(r*r-l*l)/2;s+=a*Math.log(r/l)+b*(r-l);}
+ }
+ const mixing=-R*z.reduce((a,x)=>a+(x>0?x*Math.log(x):0),0);
+ return {cp:cpt,h:sign*h,s:sign*s-R*Math.log(P/refP)+mixing};
+}
+// Chapman-Enskog dilute binary diffusion; Stiel-Thodos critical-property LJ parameters,
+// Lorentz-Berthelot mixing and Neufeld diffusion collision integral. Not dense-gas validated.
+function gasBinaryDiffusion(T,P,z,ps){
+ const ids=z.map((x,i)=>x>1e-12?i:-1).filter(i=>i>=0);if(ids.length!==2)return null;
+ const a=ps[ids[0]],b=ps[ids[1]];
+ const sig=c=>.1866*Math.cbrt(c.vc*1000)*Math.pow(c.zc,-1.2);
+ const eps=c=>65.3*c.tc*Math.pow(c.zc,3.6);
+ const sigma=(sig(a)+sig(b))/2,tr=T/Math.sqrt(eps(a)*eps(b));
+ const om=1.06036*Math.pow(tr,-.15610)+.19300*Math.exp(-.47635*tr)+1.03587*Math.exp(-1.52996*tr)+1.76474*Math.exp(-3.89411*tr);
+ const D=1.858e-7*Math.pow(T,1.5)*Math.sqrt(1/a.mw+1/b.mw)/((P/101.325)*sigma*sigma*om);
+ return Number.isFinite(D)&&D>0?{D,pair:comps[ids[0]]+' / '+comps[ids[1]]}:null;
+}
+function phaseThermo(T,P,z,ps,phase,mw,v,rho,hdep,sdep,visc,dpdv,dpdt,d2a,b,lr){
+ const ideal=idealCaloric(T,P,z,ps);if(!ideal||!Number.isFinite(ideal.cp))return null;
+ // All internal caloric units kJ/kmol, K, kPa, m³/kmol.
+ const h=ideal.h+hdep/kJkmolToBtuLbmol,s=ideal.s+sdep*1.8/kJkmolToBtuLbmol;
+ const u=h-P*v,g=h-T*s,helm=u-T*s;
+ const cv=ideal.cp-R+T*d2a*lr/(2*Math.SQRT2*b);
+ const cp=cv-T*dpdt*dpdt/dpdv;
+ const valid=dpdv<0&&cp>0&&cv>0,cpCv=valid?cp/cv:null;
+ const aSound=valid?Math.sqrt(-v*v*dpdv*cpCv*1000/mw)*3.280839895:null;
+ const alpha=dpdv<0?-dpdt/(v*dpdv):null;
+ const jt=valid?(T*(-dpdt/dpdv)-v)/cp*psiToKpa*1.8:null;
+ const isoExp=valid?-v*dpdv/P*cpCv:null;
+ // Conductivity: modified Eucken dilute gas using dilute LBC viscosity with
+ // Stiel-Thodos dense-gas correction at rho_r < 0.5 (Kay pseudocritical mixture).
+ // Liquid n-pentane: Sato-Riedel corresponding states, temperature only, no pressure correction.
+ let k=null,sigma=null,D=null;
+ const pure=z.findIndex(x=>x>1-1e-10);
+ if(phase==='vapor'&&visc&&visc.reducedDensity>=0&&visc.reducedDensity<.5){
+  const tc=dotp(z,ps.map(c=>c.tc)),pc=dotp(z,ps.map(c=>c.pc)),vc=dotp(z,ps.map(c=>c.vc)),zc=pc*vc/(R*tc);
+  const cvig=ideal.cp-R;
+  const k0=visc.dilute*1e-3*(1.32*cvig+1.77*R)/(mw/1000);
+  const gamma=210*Math.pow(tc*mw**3*Math.pow(pc/100,-4),1/6);
+  k=k0+.0122*Math.expm1(.535*visc.reducedDensity)/(gamma*zc**5);
+  D=gasBinaryDiffusion(T,P,z,ps);
+ }else if(phase==='liquid'&&pure>=0&&T<ps[pure].tc){
+  const c=ps[pure],tr=T/c.tc,tbr=(c.nbpc+273.15)/c.tc;
+  k=1.1053/Math.sqrt(mw)*(3+20*Math.pow(1-tr,2/3))/(3+20*Math.pow(1-tbr,2/3));
+  // Pitzer pure-liquid air/liquid surface tension reference; not actual mixture IFT.
+  sigma=1e-3*(c.pc/100)**(2/3)*c.tc**(1/3)*(1.86+1.18*c.omega)/19.05*
+   Math.pow((3.75+.91*c.omega)/(.291-.08*c.omega),2/3)*Math.pow(1-tr,11/9);
+ }
+ if(!(k>0&&Number.isFinite(k)))k=null;
+ const rhoSI=rho/kgM3ToLbFt3,cpSI=valid?cp/mw*1000:null;
+ const nu=visc?visc.kinematic*1e-6:null;
+ return {h:h*kJkmolToBtuLbmol,s:s*kJkmolToBtuLbmol/1.8,
+  u:u*kJkmolToBtuLbmol,g:g*kJkmolToBtuLbmol,helm:helm*kJkmolToBtuLbmol,
+  cp:valid?cp*kJkmolToBtuLbmol/1.8:null,cv:valid?cv*kJkmolToBtuLbmol/1.8:null,
+  cpIdeal:ideal.cp*kJkmolToBtuLbmol/1.8,cpCv,isoExp,jt,aSound,
+  expansion:alpha==null?null:alpha/1.8,
+  conductivity:k==null?null:k*wmKToBtuHftF,
+  diffusivity:k&&cpSI?k/(rhoSI*cpSI)*m2sToFt2s*3600:null,
+  massDiffusivity:D?D.D*m2sToFt2s:null,diffusionPair:D?.pair||null,
+  surfaceTension:sigma==null?null:sigma*.0685217659, surfaceDyn:sigma==null?null:sigma*1000,
+  prandtl:k&&cpSI&&visc?cpSI*visc.dynamic*1e-3/k:null,
+  schmidt:nu&&D?nu/D.D:null,valid};
+}
+
+function prPhase(TF,Ppsi,z,phase,details=true){
  const T=KfromF(TF),P=Ppsi*psiToKpa;if(!(T>0&&P>0))return null;
  const ps=lib.slice(0,3),mw=dotp(z,mws);
- const ai=[],dai=[],bi=[];
+ const ai=[],dai=[],d2sqrt=[],bi=[];
  for(const c of ps){
   const k=.37464+1.54226*c.omega-.26992*c.omega*c.omega;
   const rt=Math.sqrt(T/c.tc),g=1+k*(1-rt),base=.45724*R*R*c.tc*c.tc/c.pc;
-  ai.push(base*g*g);dai.push(-base*g*k/Math.sqrt(T*c.tc));bi.push(.07780*R*c.tc/c.pc);
+  ai.push(base*g*g);dai.push(-base*g*k/Math.sqrt(T*c.tc));d2sqrt.push(Math.sqrt(base)*k/(4*Math.sqrt(c.tc)*T**1.5));bi.push(.07780*R*c.tc/c.pc);
  }
  const sq=ai.map(Math.sqrt),mix=dotp(z,sq),a=mix*mix,b=dotp(z,bi),da=2*mix*dotp(z,dai.map((v,i)=>v/(2*sq[i])));
+ const d2a=2*(dotp(z,dai.map((v,i)=>v/(2*sq[i])))**2+mix*dotp(z,d2sqrt));
  const A=a*P/(R*R*T*T),B=b*P/(R*T);
  const roots=cubicReal(B-1,A-3*B*B-2*B,B*B*B+B*B-A*B).filter(v=>Number.isFinite(v)&&v>B+1e-10).sort((x,y)=>x-y);
  if(!roots.length)return null;
@@ -290,7 +396,10 @@ function prPhase(TF,Ppsi,z,phase){
  const hdep=(R*T*(Z-1)+(T*da-a)/(2*sqrt2*b)*lr)*kJkmolToBtuLbmol;
  const sdep=(R*Math.log(Z-B)+da/(2*sqrt2*b)*lr)*kJkmolToBtuLbmol/1.8;
  const g=dotp(z,lnphi),lowest=Math.min(...roots.map(r=>dotp(z,coefficients(r))));
- return {Z,mw,rho:mw/v*kgM3ToLbFt3,vol:v*m3KmolToFt3Lbmol,kappa,phi,f:phi.map((p,i)=>p*z[i]*Ppsi),hdep,sdep,
+ const rho=mw/v*kgM3ToLbFt3,dpdt=R/(v-b)-da/den;
+ const viscosity=details?phaseViscosity(T,z,ps,mw,v,rho):null;
+ const thermo=details?phaseThermo(T,P,z,ps,phase,mw,v,rho,hdep,sdep,viscosity,dpdv,dpdt,d2a,b,lr):null;
+ return {Z,mw,rho,viscosity,thermo,vol:v*m3KmolToFt3Lbmol,kappa,phi,f:phi.map((p,i)=>p*z[i]*Ppsi),hdep,sdep,
    rootCount:roots.length,rootScreen:roots.length===1?'Single real PR root; phase imposed':g>lowest+1e-7?'Higher-Gibbs root at fixed composition; metastability possible':'Lowest Gibbs root at fixed composition; split not validated'};
 }
 function wilsonPressure(TK,z){
@@ -303,6 +412,60 @@ function wilsonTemp(P,z,type){
  for(let i=0;i<75;i++){const m=(l+h)/2;if(wilsonPressure(m,z)[type]>P)h=m;else l=m;}
  return FfromK((l+h)/2);
 }
+// Pure-component saturation from equality of liquid and vapor fugacities at T.
+// Use a logarithmic pressure scan about Wilson, followed by bisection on the nontrivial roots.
+function pureSaturation(TF,z,index){
+ const T=KfromF(TF),c=lib[index];if(!(T<c.tc))return null;
+ const guess=wilsonPressure(T,z).bubble;
+ function evaluate(p){
+  const l=prPhase(TF,p,z,'liquid',false),v=prPhase(TF,p,z,'vapor',false);
+  if(!l||!v||l.rootCount<2||v.Z-l.Z<1e-6)return null;
+  return {p,f:Math.log(l.phi[index]/v.phi[index]),latent:(v.hdep-l.hdep)/c.mw};
+ }
+ let prev=null;
+ for(let i=0;i<=100;i++){
+  const p=guess*Math.exp(-2.5+5*i/100),now=evaluate(p);
+  if(!now){prev=null;continue;}
+  if(Math.abs(now.f)<1e-10)return now.latent>0?now:null;
+  if(prev&&now.f*prev.f<0){
+   let a=prev,b=now;
+   for(let j=0;j<65;j++){
+    const m=evaluate((a.p+b.p)/2);if(!m)return null;
+    if(Math.abs(m.f)<1e-10)return m.latent>0?m:null;
+    if(m.f*a.f>0)a=m;else b=m;
+   }
+   return Math.abs(a.f)<1e-7&&a.latent>0?a:null;
+  }
+  prev=now;
+ }
+ return null;
+}
+// Independent isothermal PR/Rachford-Rice screen, never applied to the imposed PFD.
+// Endpoint candidates use an incipient phase; no rigorous global stability test is performed.
+function flashScreen(TF,P,z,sat){
+ const nz=z.filter(x=>x>1e-12).length;
+ if(nz===1){if(!sat)return null;return {phase:P>sat.p?'Liquid candidate':'Vapor candidate',beta:P>sat.p?0:1,iterations:0};}
+ let K=wilsonPressure(KfromF(TF),z).sat.map(v=>v/P);
+ function rr(beta){return z.reduce((sum,x,i)=>sum+x*(K[i]-1)/(1+beta*(K[i]-1)),0);}
+ function norm(a){const n=a.reduce((v,x)=>v+x,0);return a.map(x=>x/n);}
+ for(let iter=1;iter<=100;iter++){
+  let beta=0;
+  if(rr(0)>0){if(rr(1)>=0)beta=1;else{let a=0,b=1;for(let j=0;j<65;j++){const m=(a+b)/2;if(rr(m)>0)a=m;else b=m;}beta=(a+b)/2;}}
+  const x=norm(z.map((v,i)=>v/(1+beta*(K[i]-1)))),y=norm(x.map((v,i)=>v*K[i]));
+  const l=prPhase(TF,P,x,'liquid',false),v=prPhase(TF,P,y,'vapor',false);if(!l||!v)return null;
+  const next=K.map((k,i)=>l.phi[i]/v.phi[i]);
+  const err=Math.max(...next.map((k,i)=>z[i]>1e-12?Math.abs(Math.log(k/K[i])):0));
+  if(err<1e-8){
+   const split=Math.max(...x.map((a,i)=>Math.abs(a-y[i])));
+   if(split<1e-6&&Math.abs(l.Z-v.Z)<1e-6)return {phase:'Trivial solution — inconclusive',beta:null,iterations:iter};
+   if(beta>0&&beta<1&&Math.max(...z.map((a,i)=>Math.abs(a-(1-beta)*x[i]-beta*y[i])))>1e-7)return null;
+   return {phase:beta===0?'Liquid candidate':beta===1?'Vapor candidate':'Two-phase candidate',beta,iterations:iter,x,y};
+  }
+  K=K.map((k,i)=>Math.sqrt(k*next[i]));
+ }
+ return {phase:'No convergence — inconclusive',beta:null,iterations:100};
+}
+
 function calcStream(spec){
  const s={...spec,mw:dotp(spec.comp,mws)};s.m=s.n*s.mw;
  const wt=s.comp.map((x,i)=>x*mws[i]/s.mw);s.wt=wt;s.refDensity=1/dotp(wt,lib.slice(0,3).map(c=>1/c.refDensity));
@@ -323,6 +486,12 @@ function calcStream(spec){
  s.wilsonPhase=s.p<s.phaseCase.dew?'Vapor':s.p>s.phaseCase.bubble?'Liquid':'Two-phase / saturation region';
  s.hdep=(s.vap?s.vf*s.vap.hdep:0)+(s.liq?s.lf*s.liq.hdep:0);
  s.sdep=(s.vap?s.vf*s.vap.sdep:0)+(s.liq?s.lf*s.liq.sdep:0);
+ if((!s.vap||s.vap.thermo)&&(!s.liq||s.liq.thermo)){
+  s.bulk={};for(const k of ['h','s','u','g','helm'])s.bulk[k]=(s.vap?s.vf*s.vap.thermo[k]:0)+(s.liq?s.lf*s.liq.thermo[k]:0);
+  s.hflow=s.bulk.h*s.n;
+ }
+ if(s.pureIndex>=0)s.saturation=pureSaturation(s.t,s.comp,s.pureIndex);
+ s.flash=flashScreen(s.t,s.p,s.comp,s.saturation);
  return s;
 }
 function buildNominal(payload){
@@ -348,6 +517,17 @@ function prPhaseText(s,fn){
  if(s.vap&&s.liq)return 'V: '+fn(s.vap,vaporComp)+' | L: '+fn(s.liq,liquidComp);
  return s.vap?fn(s.vap,s.comp):fn(s.liq,s.comp);
 }
+function viscosityText(s,property){
+ return prPhaseText(s,p=>p.viscosity?num(p.viscosity[property],5):'—');
+}
+function thermoText(s,k,perMass=false,d=5){
+ return prPhaseText(s,p=>{
+  const v=p.thermo?.[k];return Number.isFinite(v)?num(perMass?v/p.mw:v,d):'—';
+ });
+}
+function thermoScientific(s,k){
+ return prPhaseText(s,p=>sci(p.thermo?.[k])??'—');
+}
 function sci(v){return Number.isFinite(v)?v.toExponential(4):null;}
 function streamValues(s){
  const wt=s.wt,isL=s.vf===0,isV=s.vf===1,known=s.t!=null&&s.p!=null,phase=s.phaseCase;
@@ -357,10 +537,37 @@ function streamValues(s){
  return {'Temperature':s.t,'Pressure':s.p,'Mass flow rate':s.m,'Molar flow rate':s.n,
  'Actual volumetric flow rate':known?num(s.q,2)+' ft³/hr; '+num(s.q/60,2)+' ACFM':null,
  'Standard gas volumetric flow rate':vstd,'Liquid volumetric flow rate':s.gpm!=null?num(s.gpm,2)+' gpm; '+num(s.gpm*1440/42,2)+' bbl/day':null,
- 'Molecular weight':s.mw,'Mass density':s.rho,'Specific gravity':sg,
+  'Molecular weight':s.mw,'Mass density':s.rho,'Specific gravity':sg,
+  'Dynamic viscosity':viscosityText(s,'dynamic'),'Kinematic viscosity':viscosityText(s,'kinematic'),
+ 'Specific enthalpy':thermoText(s,'h',true,3),'Molar enthalpy':thermoText(s,'h',false,3),'Enthalpy flow':s.hflow,
+ 'Specific entropy':thermoText(s,'s',true),'Molar entropy':thermoText(s,'s'),
+ 'Specific internal energy':thermoText(s,'u',true,3),'Gibbs free energy':thermoText(s,'g',true,3),
+ 'Helmholtz free energy':thermoText(s,'helm',true,3),
+ 'Specific heat at constant pressure':thermoText(s,'cp',true),'Specific heat at constant volume':thermoText(s,'cv',true),
+ 'Heat capacity ratio':thermoText(s,'cpCv'),'Isentropic exponent':thermoText(s,'isoExp'),
+ 'Joule-Thomson coefficient':thermoText(s,'jt'),'Speed of sound':thermoText(s,'aSound',false,2),
+ 'Thermal conductivity':thermoText(s,'conductivity'),'Thermal diffusivity':thermoScientific(s,'diffusivity'),
+ 'Mass diffusivity':s.vap?.thermo?.massDiffusivity?sci(s.vap.thermo.massDiffusivity)+' ('+s.vap.thermo.diffusionPair+', vapor; dilute est.)':null,
+ 'Surface tension':s.liq?.thermo?.surfaceDyn?num(s.liq.thermo.surfaceDyn,4)+' dyn/cm (pure C5 ref.)':null,
+ 'Prandtl number':thermoText(s,'prandtl'),
+ 'Schmidt number':s.vap?.thermo?.schmidt?num(s.vap.thermo.schmidt,5)+' (vapor; dilute D)':null,
+ 'Latent heat of vaporization':s.saturation?num(s.saturation.latent,3)+' (PR saturation)':null,
+ 'Heat of condensation':s.saturation?num(-s.saturation.latent,3)+' (PR saturation, signed)':null,
+ 'Molar density':prPhaseText(s,p=>sci(1/p.vol)),'Specific volume':prPhaseText(s,p=>num(1/p.rho,5)),
+ 'Thermal expansion coefficient':thermoScientific(s,'expansion'),
+ 'Isothermal compressibility':prPhaseText(s,p=>sci(p.kappa)??'—'),
+ 'Reynolds number':null,
+ 'PR flash screen':s.flash?s.flash.phase+(s.flash.beta!=null?'; β '+num(s.flash.beta,6):'')+'; diagnostic only':'—',
+ 'PR flash convergence':s.flash?String(s.flash.iterations)+' iterations; not stability-certified':null,
+ 'Overall specific enthalpy':s.bulk?s.bulk.h/s.mw:null,'Overall specific entropy':s.bulk?num(s.bulk.s/s.mw,6):null,
+ 'Unit enthalpy-flow change':!Number.isFinite(s.hflow)?null:s.id==='S-01'?'V-101: '+num(streams[1].hflow+streams[3].hflow-s.hflow,2):
+  s.id==='S-03'?'K-101: '+num(s.hflow-streams[1].hflow,2):
+  s.id==='S-05'?'P-101: '+num(s.hflow-streams[3].hflow,2):null,
+ 'Ideal-gas Cp':thermoText(s,'cpIdeal',true),
+ 'Heat-capacity input basis':'NIST gas Cp table, linear interpolation (273.15–400 K)', 
  'Compressibility factor':prPhaseText(s,p=>num(p.Z,5)+' (PR)'),
  'Vapor fraction':s.vf,'Liquid fraction':s.lf,
- 'Vapor pressure':isL&&phase?estimated(phase.bubble):null,
+ 'Vapor pressure':s.saturation?num(s.saturation.p,4)+' (PR saturation)':isL&&phase?estimated(phase.bubble):null,
  'Bubble point temperature':estimated(s.bubbleT),'Dew point temperature':estimated(s.dewT),
  'Bubble point pressure':phase?estimated(phase.bubble):null,'Dew point pressure':phase?estimated(phase.dew):null,
  'Critical temperature':s.pureIndex>=0?s.pseudoTc:num(s.pseudoTc,3)+' (Kay pseudo)',
@@ -373,7 +580,7 @@ function streamValues(s){
  'Vapor-phase mole fraction':isV||s.id==='S-01'?componentText(vaporComp):null,'Liquid-phase mole fraction':isL||s.id==='S-01'?componentText(liquidComp):null,
  'Component molar flow rate':componentText(s.comp.map(z=>z*s.n),2),'Component mass flow rate':componentText(wt.map(w=>w*s.m),2),
  'Average molecular weight':s.mw,'Water content':'0 (modeled composition)','Hydrogen sulfide concentration':'0 (modeled composition)','Carbon dioxide concentration':'0 (modeled composition)','Total sulfur':'0 (modeled composition)',
- 'True vapor pressure':isL&&phase?estimated(phase.bubble):null,
+ 'True vapor pressure':s.saturation?num(s.saturation.p,4)+' (PR saturation)':isL&&phase?estimated(phase.bubble):null,
  'Boiling point':s.nbp!=null?num(s.nbp,3)+' (normal, library)':null,
  'Gas formation volume factor':s.vap?num(s.vap.vol/standardFt3PerLbmol,6)+' (vapor only)':null,
  'Gas compressibility':s.vap?sci(s.vap.kappa):null,'Liquid compressibility':s.liq?sci(s.liq.kappa):null,
@@ -389,7 +596,14 @@ function streamValues(s){
  'Propane library key':lib[0].key,'n-Butane library key':lib[1].key,'n-Pentane library key':lib[2].key
  };
 }
-const supplementaryGroups=[['Library / EOS calculation diagnostics',[
+const supplementaryGroups=[['Additional thermodynamic and engineering properties',[
+ ['Molar density','ρm','lbmol/ft³'],['Specific volume','v','ft³/lb'],
+ ['Thermal expansion coefficient','αv','1/°R'],['Isothermal compressibility','κT','psi⁻¹'],
+ ['Reynolds number','Re','Dimensionless (requires pipe ID/velocity)'],
+ ['Overall specific enthalpy','h','BTU/lb (additive)'],['Overall specific entropy','s','BTU/(lb·°R) (additive)'],
+ ['Ideal-gas Cp','Cpᶦᵍ','BTU/(lb·°R)'],['Heat-capacity input basis','—','text'],['Unit enthalpy-flow change','ΔḢ','BTU/hr (out − in; not shaft duty)'],
+ ['PR flash screen','β','text'],['PR flash convergence','—','text']
+]],['Library / EOS calculation diagnostics',[
  ['Model / phase basis','—','text'],['Wilson phase screen','—','text'],['PR root screen','—','text'],
  ['Vapor actual volume','Qv','ft³/hr'],['Liquid actual volume','Ql','ft³/hr'],
  ['Vapor phase density','ρv','lb/ft³'],['Liquid phase density','ρl','lb/ft³'],
@@ -404,8 +618,12 @@ function hmbBasisNote(s){
  return '<div class="fd-detail"><strong>'+esc(librarySource)+'</strong> · '+librarySize+' records. '+esc(librarySourceNote)+'<br/>'+
   (warning?'<strong style="color:#9f4319">Phase warning: Wilson screen '+esc(phase)+'; the PFD phase split is imposed, not a validated flash.</strong><br/>':'')+
  'Basis: C3/C4/C5 = propane/n-butane/n-pentane, 40/30/30 mol%; 70/30 mol% sharp split; 8 MMSCFD vapor at 379.49 scf/lbmol (~60 °F, 14.7 psia). PR EOS uses kᵢⱼ = 0 and prescribed phase roots; Wilson K/bubble/dew are screening estimates, not equilibrium results. Temperature and pressure after LV-101 are unavailable. Operating densities and actual volumes are EOS estimates; PFD animation retains its original independent reference density (610 kg/m³).<br/>'+
- 'Library reference densities have unspecified temperature/pressure. Mixture critical values are Kay pseudocritical estimates; mixture acentric factor is mole-weighted. EOS departures are relative to an ideal gas at the same T/P/composition; they are not absolute enthalpy or entropy. Heat balance, Cp/Cv, viscosity, conductivity, heating values, API gravity and other unavailable properties require additional correlations or references and are left TBD.<br/>'+
- '<strong>Component basis:</strong> '+esc(list)+'. Water library reference (SG denominator) '+esc(num(lib[3].refDensity,3))+' kg/m³; temperature/pressure unspecified.</div>';
+ 'Library reference densities have unspecified temperature/pressure. Mixture critical values are Kay pseudocritical estimates; mixture acentric factor is mole-weighted. EOS departures are relative to an ideal gas at the same T/P/composition; they are not absolute enthalpy or entropy. Heating values, standard formation properties, API gravity and other unavailable properties are left TBD.<br/>'+
+ '<strong>Viscosity:</strong> Lohrenz–Bray–Clark (LBC), as listed in Viscosity Correlations.txt, with Stiel–Thodos dilute-gas estimates, Herning–Zipperer mixing and PR phase density. Critical properties and MW from the component library; ν = μ / phase density (g/cm³). Untuned screening estimates only; no measured viscosity data or validated phase split. V/L values are reported separately, not as a single two-phase viscosity. LV outlet is TBD pending T/P and phase. Validate before detailed hydraulic, pump or heat-transfer design.<br/>'+
+ '<strong>Thermodynamic and transport basis (Calculation of Transport and Thermo.txt):</strong> PR EOS with analytic derivatives; ideal-gas Cp from NIST Chemistry WebBook SRD 69 (propane CAS 74-98-6, n-butane 106-97-8, n-pentane 109-66-0; 273.15–400 K), linearly interpolated and integrated. Pure-component ideal-gas H/S zero at 298.15 K and 1 bar; entropy includes pressure and ideal mixing. These are reference-relative, not standard formation or absolute entropy values. H flow is additive; other reported V/L properties are separate. Unit enthalpy-flow change is an out-minus-in check, not a reconciled shaft duty; heat/work terms and equilibrium case remain unvalidated. Real isentropic exponent is distinct from Cp/Cv. Saturation latent heat is positive; condensation is signed negative.<br/>'+
+ '<strong>Transport:</strong> Gas modified Eucken with Stiel–Thodos dense-gas correction (Kay mixing; reduced density &lt;0.5); liquid Sato–Riedel temperature correlation without pressure correction. Chapman–Enskog with estimated Lennard-Jones parameters (C3/nC4 gas only; dilute-model extrapolation at operating pressure). Pitzer surface tension is a pure-liquid reference, not the actual mixed-feed interfacial tension. Reynolds needs geometry; liquid mutual diffusion needs specified solute/solvent. Derived Pr, Sc and diffusivity use consistent SI units before conversion.<br/>'+
+ '<strong>Flash:</strong> independent PR/Rachford–Rice candidate screen, with no global stability certification. It does not overwrite the prescribed PFD split or its flow balance. Pure n-pentane saturation from PR fugacity equality. Validate models and phase conditions against measured data before detailed design.<br/>'+
+ '<strong>Component basis:</strong> '  +esc(list)+'. Water library reference (SG denominator) '+esc(num(lib[3].refDensity,3))+' kg/m³; temperature/pressure unspecified.</div>';
 }
 function buildEquipment(){return [
  {id:'V-101',name:'Vapor–liquid separator',kind:'C',type:'Vertical pressure vessel',service:'KO / vapor-liquid separation',fluid:'C3/C4/C5 feed',phase:'Two-phase',normalP:100,normalT:95,flow:feed,stream:0,details:{'Design Pressure':150,'Design Temperature':250,'Minimum Design Metal Temperature':null,'Vacuum Design Condition':'Full vacuum (FV)','Vessel Type':'Vertical','Vessel Service':'KO separator','Operating Pressure':100,'Operating Temperature':95,'Vapor Flow Rate':gas,'Liquid Flow Rate':liq,'Liquid Density':density,'Vapor Density':streams[1].rho,'Normal Liquid Level':50,'Vessel Inside Diameter':72,'Vessel Length':'12 ft TT','Materials of Construction':'Carbon steel'}},
@@ -415,8 +633,11 @@ function buildEquipment(){return [
 ];}
 equipment=buildEquipment();
 function equipmentValues(e){
- const s=streams[e.stream];
- return {'Equipment Tag':e.id,'Equipment Name':e.name,'Equipment Type':e.type,'Process Unit':'Compressor KO Pot','Equipment Service':e.service,'PFD Reference':'Frame #1','Operating Mode':'Continuous (nominal)','Number of Units':'1 shown; spares TBD','Normal Operating Pressure':e.normalP,'Normal Operating Temperature':e.normalT,'Operating Cases':'Nominal reference','Fluid Name':e.fluid,'Fluid Composition':componentText(s.comp.map(x=>x*100),2),'Fluid Phase':e.phase,'Normal Mass Flow':e.flow,'Molar Flow':s.n,'Actual Volumetric Flow':s.vf===0?num(s.gpm,2)+' GPM':num(s.q,2)+' ft³/hr','Standard Gas Flow':s.vstd,'Molecular Weight':s.mw,'Density':s.rho,'Specific Gravity':streamValues(s)['Specific gravity'],'Compressibility Factor':streamValues(s)['Compressibility factor'],'Vapor Fraction':s.vf,...e.details}
+ const s=streams[e.stream],sv=streamValues(s);
+ return {'Equipment Tag':e.id,'Equipment Name':e.name,'Equipment Type':e.type,'Process Unit':'Compressor KO Pot','Equipment Service':e.service,'PFD Reference':'Frame #1','Operating Mode':'Continuous (nominal)','Number of Units':'1 shown; spares TBD','Normal Operating Pressure':e.normalP,'Normal Operating Temperature':e.normalT,'Operating Cases':'Nominal reference','Fluid Name':e.fluid,'Fluid Composition':componentText(s.comp.map(x=>x*100),2),'Fluid Phase':e.phase,'Normal Mass Flow':e.flow,'Molar Flow':s.n,'Actual Volumetric Flow':s.vf===0?num(s.gpm,2)+' GPM':num(s.q,2)+' ft³/hr','Standard Gas Flow':s.vstd,'Molecular Weight':s.mw,'Density':s.rho,'Specific Gravity':streamValues(s)['Specific gravity'],'Compressibility Factor':streamValues(s)['Compressibility factor'], 'Vapor Fraction':s.vf,'Specific Enthalpy':sv['Specific enthalpy'],'Specific Entropy':sv['Specific entropy'],'Enthalpy Flow':sv['Enthalpy flow'],
+ 'Specific Heat at Constant Pressure':sv['Specific heat at constant pressure'],'Specific Heat at Constant Volume':sv['Specific heat at constant volume'],
+ 'Thermal Conductivity':sv['Thermal conductivity'],'Heat Capacity Ratio':sv['Heat capacity ratio'],'Prandtl Number':sv['Prandtl number'],
+ 'Surface Tension':sv['Surface tension'],'Dynamic Viscosity':viscosityText(s,'dynamic'),'Kinematic Viscosity':viscosityText(s,'kinematic'),'Vapor Viscosity':s.vap?.viscosity?num(s.vap.viscosity.dynamic,5):null,'Liquid Viscosity':s.liq?.viscosity?num(s.liq.viscosity.dynamic,5):null,...e.details}
 }
 const cost=[
  {tag:'V-101',name:'Separator',purchase:.15,factor:1.8,color:'#70aef8'},
@@ -455,13 +676,14 @@ function updateRows(){
  results.innerHTML=groupTable([...ref.properties,...supplementaryGroups],streamValues(s),search,['Property','US unit','Value'])+hmbBasisNote(s);
  const note=document.getElementById('fd-hmb-note');
  if(note){
-  const mismatch=s.wilsonPhase&&((s.vf===1&&s.wilsonPhase!=='Vapor')||(s.vf===0&&s.wilsonPhase!=='Liquid')||(s.id==='S-01'&&s.wilsonPhase!=='Two-phase / saturation region'));
-  note.textContent=mismatch?'Phase warning: Wilson '+(s.wilsonPhase==='Liquid'?'liquid':'two-phase')+' vs imposed '+(s.vf===1?'vapor':'split')+'; screening only.':'Library + PR/Wilson; imposed phase; — = TBD / N/A.';
-  note.style.color=mismatch?'#9f4319':'#52667e';
+  const mismatch=s.flash?.beta!=null&&s.vf!=null&&Math.abs(s.flash.beta-s.vf)>1e-3;
+  const wilsonMismatch=s.wilsonPhase&&((s.vf===1&&s.wilsonPhase!=='Vapor')||(s.vf===0&&s.wilsonPhase!=='Liquid')||(s.id==='S-01'&&s.wilsonPhase!=='Two-phase / saturation region'));
+  note.textContent=mismatch?'Phase warning: PR flash screen '+num(100*s.flash.beta,1)+'% vapor vs imposed '+num(100*s.vf,1)+'%; not applied.':wilsonMismatch?'Phase warning: Wilson screen differs from imposed phase.':'Library + PR; prescribed phase; — = TBD / N/A.';
+  note.style.color=mismatch||wilsonMismatch?'#9f4319':'#52667e';
  }
  }else{
  const e=equipment[eqIdx];const data=[...ref.common];if(e.kind)data.push(['Equipment-specific performance — '+e.name,ref.specific[e.kind]]);data.push(['Process safety and design',ref.safety]);
- results.innerHTML=groupTable(data,equipmentValues(e),search)+'<p class="fd-note">— = TBD / not applicable. Minimum, maximum and design cases require engineering confirmation. LT-101 and LIC-101 are controls; included with valve package in TIC, not mass-flow equipment.</p>';
+ results.innerHTML=groupTable(data,equipmentValues(e),search)+'<p class="fd-note">— = TBD / not applicable. Viscosities and thermal/thermodynamic values are preliminary correlation/PR estimates at the selected nominal feed/inlet conditions (phase-specific for V-101). Enthalpy and entropy are relative to pure ideal gases at 298.15 K, 1 bar. Minimum, maximum and design cases require engineering confirmation. LT-101 and LIC-101 are controls; included with valve package in TIC, not mass-flow equipment.</p>';
  } results.scrollTop=0;
 }
 function costTotals(){return cost.map(c=>({install:c.purchase*(c.factor-1),total:c.purchase*c.factor}));}
