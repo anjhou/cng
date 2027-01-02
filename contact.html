@@ -1,73 +1,277 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Contact | Houston Chemical and Energy AI Consulting</title>
-    <style>
-        body { margin:0; font-family:Arial; background:#f5f7fa; color:#1a1a1a; }
-        section { max-width:700px; margin:auto; padding:60px 40px; }
-        h2 { color:#0a1a3c; font-size:32px; margin-bottom:20px; }
-        .contact-box { background:white; padding:30px; border-radius:8px; box-shadow:0 4px 10px rgba(0,0,0,0.08); }
-		
-		p, strong {
-		font-family: 'Inter', 'Roboto', 'Open Sans', sans-serif;
-		font-size: 18px;        /* Comfortable reading size */
-		font-weight: 500;       /* Slightly stronger for crispness */
-		line-height: 1.4;       /* Improves readability */
-		letter-spacing: 0.2px;  /* Adds clarity on screens */
-		}
-		strong {
-		font-weight: 600;
-		}
-	</style>
-	
-	<link rel="stylesheet" href="static/css/global-styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Us | Houston Chemical &amp; Energy AI Consulting</title>
+<meta name="description" content="Contact Houston Chemical &amp; Energy LLC for engineering consulting, AI solutions, process optimization, energy market intelligence, and technical advisory services in Houston and the U.S. Gulf Coast.">
+<link rel="canonical" href="https://houstoncng.com/contact.html">
+<link rel="stylesheet" href="static/css/global-styles.css">
+<style>
+body{margin:0;background:#f5f8fc}
+#hce-contact{--navy:#102a43;--blue:#146da7;--teal:#087f83;--ink:#334155;--muted:#526579;--border:#d4e0e9;--surface:#f5f8fc;display:block;box-sizing:border-box;width:100%;max-width:1400px;margin:0 auto;padding:24px;color:var(--ink);font:16px/1.55 Inter,Arial,Helvetica,sans-serif;text-align:left;float:none}
+#hce-contact *,#hce-contact *::before,#hce-contact *::after{box-sizing:border-box}
+#hce-contact section,#hce-contact article,#hce-contact aside,#hce-contact form{width:auto;max-width:none;margin:0;min-width:0;float:none;text-align:left}
+#hce-contact h1,#hce-contact h2,#hce-contact h3{font-family:inherit;color:var(--navy);text-align:left;margin:0;line-height:1.23;letter-spacing:normal;font-weight:700}
+#hce-contact h1{font-size:clamp(1.95rem,3.8vw,3.25rem)}
+#hce-contact h2{font-size:1.55rem}
+#hce-contact h3{font-size:1.05rem}
+#hce-contact p{margin:0;color:var(--ink);font:inherit;max-width:none;text-align:left}
+#hce-contact a{color:var(--blue);text-decoration:none;overflow-wrap:anywhere}
+#hce-contact a:hover{text-decoration:underline}
+#hce-contact a:focus-visible,#hce-contact button:focus-visible,#hce-contact summary:focus-visible{outline:3px solid #078f98;outline-offset:3px}
+#hce-contact .breadcrumb{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+#hce-contact .hero{background:linear-gradient(118deg,#102a43 0%,#174d72 100%);border-radius:12px;padding:36px 40px;border:1px solid #173c59;margin-bottom:18px}
+#hce-contact .hero h1{color:#fff;max-width:900px;margin-bottom:12px}
+#hce-contact .hero p{color:#e5f0f7;max-width:860px;font-size:1.06rem}
+#hce-contact .hero .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
+#hce-contact .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px solid transparent;border-radius:7px;padding:10px 17px;cursor:pointer;font:600 .97rem/1.4 Inter,Arial,sans-serif;text-align:center;text-decoration:none;transition:background .15s,border-color .15s}
+#hce-contact .btn-primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+#hce-contact .btn-primary:hover{background:#0c5689;border-color:#0c5689;text-decoration:none}
+#hce-contact .hero .btn-primary{background:#fff;color:var(--navy);border-color:#fff}
+#hce-contact .hero .btn-primary:hover{background:#e4f1f5}
+#hce-contact .btn-outline{color:#fff;border:1px solid #b0d0dd;background:transparent}
+#hce-contact .btn-outline:hover{background:rgba(255,255,255,.09);text-decoration:none}
+#hce-contact .quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}
+#hce-contact .quick-card{background:white;border:1px solid var(--border);border-radius:12px;padding:17px;display:flex;gap:13px;align-items:flex-start;box-shadow:0 2px 7px rgba(16,42,67,.04);transition:transform .15s,box-shadow .15s}
+#hce-contact .quick-card:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(16,42,67,.07)}
+#hce-contact .quick-card svg{width:24px;height:24px;flex:0 0 24px;stroke:var(--teal);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#hce-contact .quick-card h3{margin-bottom:5px}
+#hce-contact .quick-card p{color:var(--muted);font-size:.93rem}
+#hce-contact .contact-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start;margin-bottom:20px}
+#hce-contact .panel{background:#fff;border:1px solid var(--border);border-radius:12px;padding:25px;box-shadow:0 2px 7px rgba(16,42,67,.04)}
+#hce-contact .section-heading{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+#hce-contact .section-heading::before{content:"";background:var(--teal);width:5px;height:1.3em;border-radius:3px;flex:0 0 5px}
+#hce-contact .intro{color:var(--muted);margin-bottom:15px}
+#hce-contact .form-panel{scroll-margin-top:100px}
+#hce-contact .required-note{font-size:.85rem;color:var(--muted);margin-bottom:16px}
+#hce-contact .required{font-weight:700;color:#a12020}
+#hce-contact .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}
+#hce-contact .field{min-width:0;display:flex;flex-direction:column;gap:5px}
+#hce-contact .field.full{grid-column:1/-1}
+#hce-contact label{display:block;float:none;width:auto;max-width:none;margin:0;color:var(--navy);font-size:.92rem;font-weight:600;line-height:1.4;text-align:left}
+#hce-contact input:not([type="checkbox"]),#hce-contact select,#hce-contact textarea{margin:0;width:100%;min-width:0;max-width:none;min-height:44px;display:block;border:1px solid #b9cedc;border-radius:6px;padding:10px 11px;background:#fff;color:var(--ink);font:inherit;font-size:16px;line-height:1.35;box-shadow:none;float:none}
+#hce-contact textarea{min-height:140px;resize:vertical}
+#hce-contact input:focus,#hce-contact textarea:focus,#hce-contact select:focus{outline:2px solid #16898d;outline-offset:1px;border-color:#16898d}
+#hce-contact [aria-invalid="true"]{border-color:#b32626!important}
+#hce-contact .field-error{color:#a12020;font-size:.82rem;line-height:1.35}
+#hce-contact .field-error:empty{display:none}
+#hce-contact .field-help{font-size:.82rem;color:var(--muted)}
+#hce-contact .privacy{background:#f1f7fa;border:1px solid var(--border);border-radius:7px;padding:13px;margin-top:17px}
+#hce-contact .privacy p{font-size:.88rem;color:var(--muted);margin-bottom:9px}
+#hce-contact .consent{display:flex;gap:9px;align-items:flex-start}
+#hce-contact .consent input{width:19px;height:19px;flex:none;margin:1px 0 0;accent-color:var(--blue)}
+#hce-contact .consent label{font-size:.88rem;font-weight:500;line-height:1.45}
+#hce-contact .spam-trap{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}
+#hce-contact .submit-row{display:flex;flex-wrap:wrap;align-items:center;gap:13px;margin-top:18px}
+#hce-contact .submit-row .btn{min-width:170px}
+#hce-contact button[disabled]{cursor:wait;opacity:.72}
+#hce-contact .status{display:none;margin-top:14px;padding:12px 13px;border:1px solid var(--border);border-radius:6px;font-size:.93rem;line-height:1.45}
+#hce-contact .status:not(:empty){display:block}
+#hce-contact .status.pending{background:#edf5fc;color:#16496f}
+#hce-contact .status.success{background:#ecf9f1;border-color:#a1d9b4;color:#22633a}
+#hce-contact .status.error{background:#fff1f1;border-color:#e5b2b2;color:#8a1b1b}
+#hce-contact .side-stack{display:grid;gap:18px}
+#hce-contact .company-details{border-bottom:1px solid var(--border);padding-bottom:13px;margin-bottom:14px}
+#hce-contact .company-details h3{margin-bottom:5px}
+#hce-contact .company-details p{font-size:.94rem;color:var(--muted)}
+#hce-contact .directory{display:grid;gap:0;margin:0}
+#hce-contact .directory div{display:block;padding:11px 0;border-bottom:1px solid #e2ebf0}
+#hce-contact .directory div:last-child{padding-bottom:0;border-bottom:0}
+#hce-contact .directory dt{font-size:.9rem;font-weight:700;color:var(--navy);margin:0}
+#hce-contact .directory dd{margin:3px 0 0;font-size:.9rem;overflow-wrap:anywhere}
+#hce-contact .consult{background:#edf5f8;border:1px solid #c5dce3;box-shadow:none}
+#hce-contact .consult h3{margin-bottom:7px}
+#hce-contact .consult p{font-size:.92rem}
+#hce-contact .consult a{display:inline-block;font-weight:700;margin-top:10px}
+#hce-contact .faq{margin:0 0 20px}
+#hce-contact .faq details{border-bottom:1px solid var(--border);padding:11px 0}
+#hce-contact .faq details:last-child{border-bottom:0;padding-bottom:0}
+#hce-contact .faq summary{cursor:pointer;color:var(--navy);font-weight:600;font-size:.98rem;padding:3px 0}
+#hce-contact .faq details p{margin-top:8px;color:var(--muted);font-size:.93rem;padding-left:16px}
+#hce-contact .final-cta{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;background:#102a43;border-radius:10px;padding:23px 26px;color:#fff}
+#hce-contact .final-cta h2{color:#fff;font-size:1.3rem;margin-bottom:5px}
+#hce-contact .final-cta p{color:#e0edf6;font-size:.94rem}
+#hce-contact .final-cta .btn{background:white;color:var(--navy)}
+@media(max-width:1000px){#hce-contact .contact-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}#hce-contact .panel{padding:19px}}
+@media(max-width:760px){#hce-contact{padding:12px}#hce-contact .hero{padding:25px 20px}#hce-contact .quick-grid{grid-template-columns:1fr;gap:9px}#hce-contact .contact-grid{grid-template-columns:1fr}#hce-contact .side-stack{gap:12px}#hce-contact .panel{padding:18px}#hce-contact .final-cta{padding:20px}}
+@media(max-width:490px){#hce-contact .fields{grid-template-columns:1fr}#hce-contact .hero-actions .btn{width:100%}#hce-contact .submit-row .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){#hce-contact *,#hce-contact *::before,#hce-contact *::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
-
 <body>
-
 <div id="header"></div>
-<script>
-fetch("header.html").then(r=>r.text()).then(d=>document.getElementById("header").innerHTML=d);
-</script>
-
-<section>
-    <h2>Contact Us</h2>
-    <div class="contact-box">
-		<p><strong>Customer Support:</strong> tc@houstoncng.com</p>
-        <p><strong>Project Support:</strong> tc@houstoncng.com</p>
-		<p></p>
-		<p><strong>Product Subscription:</strong> tc@houstoncng.com</p>
-		<p></p>
-		<p><strong>Commodity Prices:</strong> jessica.jones@houstoncng.com</p>
-		<p><strong>Market Intelligence:</strong> jennifer.smith@houstoncng.com</p>
-		<p></p>
-		<p><strong>Fuels Quality:</strong> mary.taylor@houstoncng.com</p>
-		<p><strong>Fuels Specifications:</strong> linda.johnson@houstoncng.com</p>
-		<p></p>
-        <p><strong>Location: Energy Corridoor SW Houston, Texas </strong> </p>
-        
-    </div>
+<main id="hce-contact">
+<div class="breadcrumb"><a href="/">Home</a> / Contact us</div>
+<section class="hero" aria-labelledby="contact-title">
+<h1 id="contact-title">Let's Engineer Smarter Solutions Together</h1>
+<p>Connect with Houston Chemical &amp; Energy LLC to discuss engineering consulting, AI-powered solutions, energy market intelligence and project opportunities.</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="#inquiry">Send an Inquiry <span aria-hidden="true">↓</span></a>
+<a class="btn btn-outline" href="prod-library.html">Explore Our Services <span aria-hidden="true">→</span></a>
+</div>
+</section>
+<section class="quick-grid" aria-label="Quick contact details">
+<article class="quick-card"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div><h3>Email us</h3><p><a href="mailto:tc@houstoncng.com">tc@houstoncng.com</a><br>Customer and project support</p></div></article>
+<article class="quick-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><div><h3>Houston, Texas, USA</h3><p>U.S. Gulf Coast engineering and energy industry focus</p></div></article>
+<article class="quick-card"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18m-11 0v2h4v-2"/></svg><div><h3>Business inquiries</h3><p>Engineering, AI, digital tools, energy and technical advisory</p></div></article>
 </section>
 
-<section>
-    <h3>Contact</h3>
-    <p>Submit your inquiry below.</p>
-    <div class="contact-form">
-        <form action="https://formspree.io/f/xlgzbngj" method="POST">
-            <label>Name</label><input type="text" name="name" required>
-            <label>Your Email</label><input type="email" name="email" required>
-            <label>Message</label><textarea name="message" rows="6" required></textarea>
-            <button type="submit">Send Message</button>
-        </form>
-    </div>
+<div class="contact-grid">
+<section class="panel form-panel" id="inquiry" aria-labelledby="inquiry-heading">
+<div class="section-heading"><h2 id="inquiry-heading">Tell Us About Your Project</h2></div>
+<p class="intro">Share your engineering challenge, business objective or technology requirements. We look forward to exploring how we can help.</p>
+<p class="required-note"><span class="required">*</span> Required fields</p>
+<form id="contact-form" action="https://formspree.io/f/xlgzbngj" method="POST" accept-charset="UTF-8">
+<div class="fields">
+<div class="field"><label for="name">Full Name <span class="required">*</span></label><input id="name" name="name" type="text" autocomplete="name" maxlength="120" required aria-describedby="name-error"><span class="field-error" id="name-error"></span></div>
+<div class="field"><label for="email">Business Email <span class="required">*</span></label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="email-error"><span class="field-error" id="email-error"></span></div>
+<div class="field"><label for="company">Company / Organization</label><input id="company" name="company" type="text" autocomplete="organization" maxlength="160" aria-describedby="company-error"><span class="field-error" id="company-error"></span></div>
+<div class="field"><label for="phone">Phone Number <span id="phone-required" class="required" hidden>*</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" aria-describedby="phone-error"><span class="field-error" id="phone-error"></span></div>
+<div class="field"><label for="industry">Industry</label><select id="industry" name="industry" aria-describedby="industry-error"><option value="">Select your industry</option><option>Oil &amp; Gas Upstream</option><option>Oil &amp; Gas Midstream</option><option>Refining &amp; Petrochemicals</option><option>Chemicals &amp; Manufacturing</option><option>Renewable Energy</option><option>Power &amp; Utilities</option><option>Other</option></select><span class="field-error" id="industry-error"></span></div>
+<div class="field"><label for="service">Service of Interest <span class="required">*</span></label><select id="service" name="service" required aria-describedby="service-error"><option value="">Select a service</option><option>Engineering &amp; Technical Consulting</option><option>AI &amp; Advanced Analytics</option><option>Process Safety &amp; Risk Assessment</option><option>Process Optimization</option><option>Energy Market Intelligence</option><option>Digital Engineering Tools</option><option>Project Feasibility &amp; Economics</option><option>Renewable Energy &amp; Sustainability</option><option>Strategic Advisory</option><option>Product Subscription / Customer Support</option><option>Other</option></select><span class="field-error" id="service-error"></span></div>
+<div class="field full"><label for="message">Project Description / Message <span class="required">*</span></label><textarea id="message" name="message" rows="6" maxlength="6000" required aria-describedby="message-help message-error" placeholder="Describe the project scope, objectives, timeline or type of assistance needed."></textarea><span class="field-help" id="message-help">Please do not include confidential, proprietary or sensitive personal information.</span><span class="field-error" id="message-error"></span></div>
+<div class="field full"><label for="preferred-contact">Preferred Contact Method</label><select id="preferred-contact" name="preferred_contact_method" aria-describedby="preferred-contact-error"><option value="">No preference</option><option value="Email">Email</option><option value="Phone">Phone</option></select><span class="field-error" id="preferred-contact-error"></span></div>
+</div>
+<div class="privacy">
+<p>Inquiry information is submitted through Formspree for delivery to HCE and follow-up on your request. See <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">Formspree's privacy policy</a> for information about its processing.</p>
+<div class="consent"><input id="consent" name="privacy_consent" type="checkbox" value="Agreed" required aria-describedby="consent-error"><label for="consent">I agree that the information I submit may be used to respond to my inquiry. <span class="required">*</span></label></div><div class="field-error" id="consent-error"></div>
+</div>
+<div class="spam-trap" aria-hidden="true"><label for="contact-website">Leave this field blank</label><input id="contact-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+<div class="submit-row"><button type="submit" class="btn btn-primary" id="send-message">Send Message <span aria-hidden="true">→</span></button><span class="field-help">Prefer email? <a href="mailto:tc@houstoncng.com">Contact us directly.</a></span></div>
+<div class="status" role="status" aria-live="polite" id="form-status" tabindex="-1"></div>
+<noscript><p class="field-help">Your inquiry will be submitted through the secure Formspree form in your browser.</p></noscript>
+</form>
 </section>
+<aside class="side-stack" aria-label="Company and departmental contact information">
+<section class="panel" aria-labelledby="contact-directory">
+<div class="section-heading"><h2 id="contact-directory">Contact Information</h2></div>
+<div class="company-details"><h3>Houston Chemical &amp; Energy LLC</h3><p>Houston, Texas, USA<br><a href="https://houstoncng.com/">houstoncng.com</a></p></div>
+<h3>Departmental email directory</h3>
+<dl class="directory">
+<div><dt>Customer Support</dt><dd><a href="mailto:tc@houstoncng.com">tc@houstoncng.com</a></dd></div>
+<div><dt>Project Support</dt><dd><a href="mailto:tc@houstoncng.com">tc@houstoncng.com</a></dd></div>
+<div><dt>Product Subscription</dt><dd><a href="mailto:tc@houstoncng.com">tc@houstoncng.com</a></dd></div>
+<div><dt>Commodity Prices</dt><dd><a href="mailto:jessica.jones@houstoncng.com">jessica.jones@houstoncng.com</a></dd></div>
+<div><dt>Market Intelligence</dt><dd><a href="mailto:jennifer.smith@houstoncng.com">jennifer.smith@houstoncng.com</a></dd></div>
+<div><dt>Fuels Quality</dt><dd><a href="mailto:mary.taylor@houstoncng.com">mary.taylor@houstoncng.com</a></dd></div>
+<div><dt>Fuels Specifications</dt><dd><a href="mailto:linda.johnson@houstoncng.com">linda.johnson@houstoncng.com</a></dd></div>
+</dl>
+</section>
+<section class="panel consult"><h3>Discuss a consulting engagement</h3><p>Whether you are evaluating a capital project, optimizing process performance or exploring AI-enabled engineering technology, describe your objectives using the inquiry form.</p><a href="#inquiry">Start a project inquiry →</a></section>
+</aside>
+</div>
 
+<section class="panel faq" aria-labelledby="faq-heading">
+<div class="section-heading"><h2 id="faq-heading">Frequently Asked Questions</h2></div>
+<details><summary>What types of projects can I discuss with HCE?</summary><p>Inquiries may cover process engineering, refinery and petrochemical optimization, process safety, AI and analytics, energy markets, digital engineering tools, project economics and energy transition. Service scope and availability are confirmed for each engagement.</p></details>
+<details><summary>What information should I include in a project inquiry?</summary><p>Include your industry, the main challenge or business objective, anticipated timeline and the type of support needed. Avoid sharing confidential technical documents or proprietary information through the initial form.</p></details>
+<details><summary>How can I request technical support or product subscription information?</summary><p>Choose Product Subscription / Customer Support in the inquiry form, or email <a href="mailto:tc@houstoncng.com">tc@houstoncng.com</a> directly.</p></details>
+<details><summary>Can I request an introductory consultation?</summary><p>Yes. Indicate that you would like to discuss a potential engagement, and provide your preferred contact method. Any consultation timing and scope can be arranged during follow-up.</p></details>
+</section>
+<section class="final-cta"><div><h2>Explore Our Engineering &amp; AI Solutions</h2><p>Learn more about our technical capabilities and industry focus.</p></div><a href="about.html" class="btn">About HCE <span aria-hidden="true">→</span></a></section>
+</main>
 <div id="footer"></div>
 <script>
-fetch("footer.html").then(r=>r.text()).then(d=>document.getElementById("footer").innerHTML=d);
+(function(){
+  // Retain the original shared header and footer integration.
+  ['header','footer'].forEach(function(id){
+    fetch(id + '.html').then(function(r){if(!r.ok)throw new Error('Navigation unavailable');return r.text();})
+      .then(function(markup){document.getElementById(id).innerHTML=markup;})
+      .catch(function(){});
+  });
+  const form=document.getElementById('contact-form');
+  const button=document.getElementById('send-message');
+  const status=document.getElementById('form-status');
+  const preferred=document.getElementById('preferred-contact');
+  const phone=document.getElementById('phone');
+  const fields=Array.from(form.querySelectorAll('input:not([name="_gotcha"]), select, textarea'));
+  let pending=false;
+  const touched=new Set();
+  function setStatus(message,type){
+    status.className='status '+type;
+    status.textContent=message;
+  }
+  function phoneRequirement(){
+    phone.required=preferred.value==='Phone';
+    document.getElementById('phone-required').hidden=!phone.required;
+  }
+  function validate(field){
+    const error=document.getElementById(field.id+'-error');
+    field.setCustomValidity('');
+    if(field.required && field.type!=='checkbox' && !field.value.trim()){
+      field.setCustomValidity(field.id==='phone'?'Enter a phone number for phone contact.':'Please complete this required field.');
+    }
+    if(field.id==='consent' && !field.checked)field.setCustomValidity('Please confirm the privacy consent.');
+    const valid=field.validity.valid;
+    if(!valid){
+      field.setAttribute('aria-invalid','true');
+      if(error)error.textContent=field.validity.typeMismatch?'Enter a valid business email address.':field.validationMessage;
+    }else{
+      field.removeAttribute('aria-invalid');
+      if(error)error.textContent='';
+    }
+    return valid;
+  }
+  phoneRequirement();
+  // Keep native browser validation when JavaScript is unavailable.
+  form.noValidate=true;
+  fields.forEach(function(field){
+    field.addEventListener('blur',function(){touched.add(field);validate(field);});
+    field.addEventListener('input',function(){if(touched.has(field)||field.getAttribute('aria-invalid')==='true')validate(field);});
+    field.addEventListener('change',function(){touched.add(field);validate(field);});
+  });
+  preferred.addEventListener('change',function(){phoneRequirement();if(touched.has(phone)||phone.required)validate(phone);});
+  form.addEventListener('submit',async function(event){
+    event.preventDefault();
+    if(pending)return;
+    phoneRequirement();
+    let firstInvalid=null;
+    fields.forEach(function(field){
+      touched.add(field);
+      if(!validate(field)&&!firstInvalid)firstInvalid=field;
+    });
+    if(firstInvalid){
+      setStatus('Please review the highlighted fields before submitting.','error');
+      firstInvalid.focus();
+      return;
+    }
+    if(form.elements._gotcha.value.trim()){
+      setStatus('The message could not be submitted. Please email tc@houstoncng.com directly.','error');
+      return;
+    }
+    const payload=new FormData(form);
+    pending=true;
+    button.disabled=true;
+    button.textContent='Sending…';
+    form.setAttribute('aria-busy','true');
+    setStatus('Submitting your inquiry…','pending');
+    const controller=new AbortController();
+    const timeout=setTimeout(function(){controller.abort();},25000);
+    try{
+      const response=await fetch(form.action,{method:'POST',body:payload,headers:{'Accept':'application/json'},signal:controller.signal});
+      const result=await response.json().catch(function(){return null;});
+      if(response.ok && result && !result.errors && result.ok===true){
+        form.reset();
+        phoneRequirement();
+        touched.clear();
+        fields.forEach(function(field){field.removeAttribute('aria-invalid');field.setCustomValidity('');const error=document.getElementById(field.id+'-error');if(error)error.textContent='';});
+        setStatus('Thank you. Your message was accepted by the inquiry service.','success');
+      }else{
+        setStatus('Your inquiry was not confirmed. Please check your information and try again, or email tc@houstoncng.com directly.','error');
+      }
+    }catch(error){
+      setStatus('We could not confirm submission. Your details have been retained. Please try again or email tc@houstoncng.com directly.','error');
+    }finally{
+      clearTimeout(timeout);
+      pending=false;
+      button.disabled=false;
+      button.innerHTML='Send Message <span aria-hidden="true">→</span>';
+      form.removeAttribute('aria-busy');
+      status.focus();
+    }
+  });
+})();
 </script>
-
 </body>
 </html>
