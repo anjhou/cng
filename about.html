@@ -1,26 +1,265 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>About | Houston Chemical and Energy AI Consulting</title><link rel="stylesheet" href="/static/css/global-styles.css?v=20261125p2"><script defer src="/static/js/global.js?v=20261127header1"></script>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About Us | Houston Chemical &amp; Energy AI Consulting</title>
+<meta name="description" content="Discover Houston Chemical &amp; Energy LLC, a Houston-based engineering and AI consulting company focused on oil and gas, refining, petrochemicals, renewable energy, process optimization, and intelligent digital solutions.">
+<link rel="canonical" href="https://houstoncng.com/about.html">
+<link rel="stylesheet" href="/static/css/global-styles.css?v=20261125p2">
+<script defer src="/static/js/global.js?v=20261127header1"></script>
 <style>
-#about-page{max-width:1400px;margin:0 auto;padding:24px;color:#173653}#about-page .about-panel{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:20px;margin:0 0 16px}#about-page h1,#about-page h2{color:#123c62;margin:0 0 12px;line-height:1.3}#about-page h1{font-size:1.65rem}#about-page h2{font-size:1.3rem}#about-page p{color:#43566a;line-height:1.65;margin:0}#about-page .industry-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}#about-page .industry-card{border:1px solid #cbd5e1;border-radius:6px;overflow:hidden;background:#fff}#about-page .industry-card h3{background:#174b79;color:#fff;padding:12px 15px;margin:0;font-size:1rem;line-height:1.4}#about-page .industry-card ul{margin:0;padding:0;list-style:none}#about-page .industry-card li{color:#173653;background:#fff;padding:9px 14px;border-bottom:1px solid #dce4ec;line-height:1.4;overflow-wrap:anywhere}#about-page .industry-card li:nth-child(even){background:#edf3f8}#about-page .industry-card li:last-child{border-bottom:0}@media(max-width:1000px){#about-page .industry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){#about-page{padding:12px}#about-page .about-panel{padding:14px}#about-page .industry-grid{grid-template-columns:1fr}}
+#about-page{--navy:#123c62;--deep:#102e49;--teal:#087e80;--ink:#20394d;--muted:#4a6071;--line:#ccdce6;--pale:#edf5f8;box-sizing:border-box;color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif;display:block;width:100%;max-width:1400px;margin:0 auto;padding:24px;text-align:left;float:none}
+#about-page *,#about-page *::before,#about-page *::after{box-sizing:border-box}
+#about-page section,#about-page article,#about-page aside{min-width:0;max-width:none;float:none;text-align:left}
+#about-page h1,#about-page h2,#about-page h3,#about-page h4{margin:0;color:var(--navy);line-height:1.22;font-family:inherit;letter-spacing:normal;text-align:left}
+#about-page h1{font-size:clamp(2rem,4.1vw,3.5rem);font-weight:750;max-width:850px}
+#about-page h2{font-size:1.55rem;font-weight:700}
+#about-page h3{font-size:1.09rem;font-weight:700}
+#about-page h4{font-size:.95rem}
+#about-page p{margin:0;color:var(--ink);font:inherit;text-align:left;max-width:none}
+#about-page a{color:var(--navy);text-decoration:none}
+#about-page a:hover{text-decoration:underline}
+#about-page a:focus-visible,#about-page button:focus-visible{outline:3px solid #f8ad47;outline-offset:3px}
+#about-page .about-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+#about-page .crumb{color:var(--muted);font-size:.88rem}
+#about-page .print-btn{background:var(--navy);color:#fff;border:1px solid var(--navy);border-radius:5px;padding:10px 15px;cursor:pointer;font:600 .92rem/1.4 Arial,sans-serif}
+#about-page .print-btn:hover{background:#0b2b48}
+#about-page .hero{position:relative;background:linear-gradient(120deg,#102e49 0%,#174f70 100%);border-radius:10px;border:1px solid #143c58;padding:38px 42px;color:#fff;overflow:hidden}
+#about-page .hero-brand{color:#b7eae5;font-weight:700;font-size:.95rem;letter-spacing:.065em;text-transform:uppercase;margin-bottom:15px}
+#about-page .hero h1{color:white;margin:0 0 13px}
+#about-page .hero p{color:#e3f3f7;font-size:1.12rem;max-width:950px}
+#about-page .hero .location{display:inline-block;margin-top:20px;color:#d6efee;font-size:.88rem;font-weight:700;letter-spacing:.03em;border-top:2px solid #6ecec4;padding-top:10px}
+#about-page .section-nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 22px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.9rem;font-weight:600}
+#about-page .section-nav a{padding:4px 0}
+#about-page .panel{border:1px solid var(--line);border-radius:8px;background:#fff;padding:24px;margin:0 0 16px;scroll-margin-top:95px}
+#about-page .section-title{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+#about-page .section-title::before{content:"";height:1.25em;width:5px;border-radius:2px;background:var(--teal);flex:none}
+#about-page .intro-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:stretch}
+#about-page .overview p+p{margin-top:10px}
+#about-page .purpose{display:grid;gap:12px}
+#about-page .purpose article{border-left:4px solid var(--teal);background:var(--pale);padding:16px 18px;border-radius:0 6px 6px 0}
+#about-page .purpose h3{margin-bottom:6px}
+#about-page .philosophy{font-weight:700;color:var(--navy);border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+#about-page .service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#about-page .service{border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:7px;padding:17px 17px 15px;background:#fff}
+#about-page .service h3{margin:0 0 10px;min-height:2.44em}
+#about-page .service ul{margin:0;padding:0;list-style:none}
+#about-page .service li{position:relative;margin:5px 0;padding-left:14px;line-height:1.42;list-style:none;text-align:left;color:var(--ink)}
+#about-page .service li::before{content:"";position:absolute;left:1px;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--teal)}
+#about-page .availability{margin-top:14px;color:var(--muted);font-size:.87rem}
+#about-page .process-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+#about-page .step{padding:14px;background:var(--pale);border-radius:6px;border-top:3px solid var(--teal)}
+#about-page .step .step-label{color:var(--teal);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+#about-page .step h3{margin-bottom:8px}
+#about-page .step p{font-size:.94rem}
+#about-page .industry-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#about-page .industry{padding:13px 14px;border:1px solid var(--line);border-radius:6px;background:#f9fcfd}
+#about-page .industry h3{font-size:1rem;margin-bottom:6px}
+#about-page .industry p{font-size:.94rem}
+#about-page .product-focus{border-top:1px solid var(--line);margin-top:17px;padding-top:16px}
+#about-page .product-focus>h3{margin-bottom:11px}
+#about-page .product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#about-page .product-grid article{border-left:3px solid #8dbdc2;padding:0 0 0 12px}
+#about-page .product-grid h4{margin-bottom:6px}
+#about-page .product-grid p{font-size:.87rem;line-height:1.5;color:var(--muted)}
+#about-page .lower-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
+#about-page .lower-grid .panel{margin-bottom:16px}
+#about-page .item-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px 18px}
+#about-page .item h3{margin-bottom:4px;font-size:1rem}
+#about-page .item p{font-size:.94rem}
+#about-page .future{background:var(--pale);border:1px solid var(--line);border-radius:7px;padding:20px;margin-bottom:16px}
+#about-page .future h2{margin-bottom:8px}
+#about-page .contact{background:var(--deep);color:white;border-radius:8px;padding:26px;display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:center}
+#about-page .contact h2,#about-page .contact h3{color:#fff;margin-bottom:8px}
+#about-page .contact p{color:#e2edf4}
+#about-page .contact a{color:#b7eae5;overflow-wrap:anywhere}
+#about-page .contact .company{border-left:2px solid #60c7c0;padding-left:18px}
+#about-page .contact-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#about-page .contact-links a{padding:8px 12px;border:1px solid #79bdbf;border-radius:4px;font-weight:600;font-size:.85rem}
+#about-page .contact-links a:hover{background:#2a5b71}
+#about-page .print-url{display:none}
+@media(max-width:1050px){
+#about-page .service-grid,#about-page .industry-grid,#about-page .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#about-page .process-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#about-page .lower-grid{grid-template-columns:1fr;gap:0}
+}
+@media(max-width:720px){
+#about-page{padding:12px}
+#about-page .hero{padding:26px 20px}
+#about-page .hero h1{font-size:2rem}
+#about-page .panel{padding:16px}
+#about-page .intro-grid,#about-page .contact{grid-template-columns:1fr;gap:16px}
+#about-page .service-grid,#about-page .process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#about-page .service h3{min-height:0}
+#about-page .contact{padding:20px}
+}
+@media(max-width:490px){
+#about-page .service-grid,#about-page .process-grid,#about-page .industry-grid,#about-page .product-grid,#about-page .item-grid{grid-template-columns:1fr}
+#about-page .section-nav{gap:3px 12px}
+}
+@page{size:594mm 841mm;margin:13mm}
+@media print{
+html,body.hce-page{margin:0!important;padding:0!important;width:auto!important;height:auto!important;min-height:0!important;background:#fff!important;overflow:visible!important}
+body.hce-page>#header,body.hce-page>#footer,body.hce-page>header,body.hce-page>footer,body.hce-page>nav,body.hce-page>.site-header,body.hce-page>.site-footer{display:none!important}
+#about-page{font-size:16.5pt!important;line-height:1.40;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;overflow:visible!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+#about-page .about-toolbar,#about-page .section-nav,#about-page .contact-links{display:none!important}
+#about-page .hero{padding:10mm 12mm;border-radius:2.5mm;margin-bottom:5mm}
+#about-page .hero-brand{font-size:16.5pt;margin-bottom:3mm}
+#about-page h1,#about-page .hero h1{font-size:43pt;max-width:none;margin-bottom:3mm}
+#about-page .hero p{font-size:20pt;max-width:none}
+#about-page .hero .location{font-size:14.5pt;margin-top:4mm;padding-top:2mm}
+#about-page h2{font-size:24pt}
+#about-page h3,#about-page .industry h3,#about-page .item h3{font-size:19pt}
+#about-page h4,#about-page .product-grid h4{font-size:16.5pt}
+#about-page .section-title{margin-bottom:3mm;gap:3mm}
+#about-page .panel{padding:4mm 5mm;margin-bottom:3mm;border-radius:2mm;break-inside:avoid}
+#about-page .intro-grid{grid-template-columns:1.3fr 1fr;gap:5mm}
+#about-page .overview p+p{margin-top:2.5mm}
+#about-page .purpose{gap:3mm}
+#about-page .purpose article{padding:4mm 5mm}
+#about-page .purpose h3{margin-bottom:1.5mm}
+#about-page .philosophy{margin-top:3mm;padding-top:3mm}
+#about-page .service-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm}
+#about-page .service{padding:3mm 3.5mm;border-radius:1.8mm;break-inside:avoid}
+#about-page .service h3{margin-bottom:2mm;min-height:0}
+#about-page .service li{padding-left:4mm;margin:1mm 0;line-height:1.35}
+#about-page .service li::before{width:1.4mm;height:1.4mm}
+#about-page .availability{font-size:14.5pt;margin-top:3mm}
+#about-page .process-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:3mm}
+#about-page .step{padding:3.5mm}
+#about-page .step .step-label{font-size:15pt;margin-bottom:1.5mm}
+#about-page .step h3{margin-bottom:1.5mm}
+#about-page .step p,#about-page .industry p,#about-page .item p{font-size:16.5pt}
+#about-page .industry-grid,#about-page .product-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:3mm}
+#about-page .industry{padding:3.5mm}
+#about-page .industry h3{margin-bottom:1.5mm}
+#about-page .product-focus{margin-top:3mm;padding-top:3mm}
+#about-page .product-focus>h3{margin-bottom:2.5mm}
+#about-page .product-grid article{padding-left:3mm}
+#about-page .product-grid h4{margin-bottom:1.5mm}
+#about-page .product-grid p{font-size:15.5pt;line-height:1.38}
+#about-page .lower-grid{grid-template-columns:1.15fr 1fr;gap:4mm}
+#about-page .lower-grid .panel{margin-bottom:3mm}
+#about-page .item-grid{grid-template-columns:1fr 1fr;gap:3mm 4mm}
+#about-page .item h3{margin-bottom:1mm}
+#about-page .future{padding:4mm 6mm;margin-bottom:3mm;break-inside:avoid}
+#about-page .future h2{margin-bottom:2mm}
+#about-page .contact{grid-template-columns:1.6fr 1fr;gap:5mm;padding:5mm 7mm;break-inside:avoid}
+#about-page .contact .company{padding-left:4mm}
+#about-page .contact h2,#about-page .contact h3{margin-bottom:2mm}
+#about-page .print-url{display:block}
+}
+</style>
+</head>
+<body class="hce-page">
+<div id="header"></div>
+<main id="about-page">
+<div class="about-toolbar"><div class="crumb"><a href="https://houstoncng.com/">Home</a> / About us</div><button type="button" class="print-btn" onclick="window.print()" title="Print or save as PDF on A1 portrait paper">Print / Save as A1 PDF</button></div>
+<div class="hero">
+<div class="hero-brand">Houston Chemical &amp; Energy LLC</div>
+<h1>Engineering Expertise Meets Artificial Intelligence</h1>
+<p>Transforming chemical and energy industry challenges into smarter engineering, operational and business solutions.</p>
+<span class="location">Houston, Texas, USA &nbsp; | &nbsp; U.S. Gulf Coast focus</span>
+</div>
+<nav class="section-nav" aria-label="About page navigation">
+<a href="#who-we-are">Who we are</a><a href="#services">Core capabilities</a><a href="#approach">Our approach</a><a href="#industries">Industries</a><a href="#why-hce">Why HCE</a><a href="#commitment">Commitment</a><a href="#contact">Contact</a>
+</nav>
 
-/* Scoped alignment overrides: independent of shared page and section defaults. */
-body.hce-page #about-page{display:block;box-sizing:border-box;width:100%;max-width:1400px;margin:0 auto;padding:24px;text-align:left;float:none}
-#about-page .about-panel{display:block;box-sizing:border-box;width:100%;max-width:none;margin:0 0 16px;padding:20px;text-align:left;float:none}
-#about-page .about-panel > h1,#about-page .about-panel > h2,#about-page .about-panel > p{display:block;width:100%;max-width:none;margin-left:0;margin-right:0;text-align:left}
-#about-page .industry-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch;width:100%}
-#about-page .industry-card{display:flex;flex-direction:column;box-sizing:border-box;width:100%;min-width:0;max-width:none;margin:0;padding:0;text-align:left;float:none}
-#about-page .industry-card h3{display:flex;align-items:center;justify-content:flex-start;min-height:54px;box-sizing:border-box;width:100%;text-align:left;margin:0}
-#about-page .industry-card ul{display:block;flex:1;width:100%;margin:0;padding:0;list-style:none;text-align:left}
-#about-page .industry-card li{display:flex;align-items:center;justify-content:flex-start;box-sizing:border-box;min-height:48px;width:100%;margin:0;padding:9px 14px;text-align:left;list-style:none}
-#about-page .industry-card li::before{content:none}
-@media(max-width:1000px){#about-page .industry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){body.hce-page #about-page{padding:12px}#about-page .about-panel{padding:14px}#about-page .industry-grid{grid-template-columns:1fr}}
-</style></head><body class="hce-page"><div id="header"></div><main id="about-page">
-<section class="about-panel"><h1>About Our Practice</h1><p>Houston Chemical &amp; Energy AI Consulting delivers oil &amp; gas and chemical project services supported by AI-powered market insight, economic analysis, and innovative solutions.</p></section>
-<section class="about-panel"><h2>Our Approach</h2><p>We deliver technically sound, commercially relevant, and actionable engineering solutions.</p></section>
-<section class="about-panel"><h2>Industry Focus</h2><div class="industry-grid">
-<section class="industry-card"><h3>Energy – Oil &amp; Gas</h3><ul><li>LNG</li><li>C3–C4 LPG</li><li>NGLs</li><li>Oil &amp; Gas</li><li>Refinery Fuels</li><li>Coal</li><li>Renewables</li></ul></section>
-<section class="industry-card"><h3>Refinery Fuels</h3><ul><li>Gasoline</li><li>Ultra-Low Sulfur Diesel (ULSD)</li><li>Jet (Jet A / Jet A-1)</li><li>Kerosene</li><li>Marine Fuel Oil (Bunker Fuel)</li><li>Liquefied Petroleum Gas (LPG)</li><li>Naphtha</li><li>Heavy Fuel Oil (HFO)</li><li>Vacuum Gas Oil (VGO)</li><li>Petroleum Coke (Petcoke)</li><li>Asphalt / Bitumen</li><li>Fuel Gas</li><li>Residual Fuel Oil</li><li>Heating Oil</li><li>Sustainable Aviation Fuel (SAF)</li><li>Renewable Diesel</li><li>Biofuels / Ethanol Blends</li></ul></section>
-<section class="industry-card"><h3>Chemicals</h3><ul><li>Acetic Acid</li><li>Benzene</li><li>Caustic Soda (NaOH)</li><li>Chlorine (Cl2)</li><li>Electronic-grade acids and solvents</li><li>MEG</li><li>Methanol</li><li>Silicones</li><li>Sulfuric Acid (H2SO4)</li><li>Toluene</li><li>Xylenes (MX, PX, OX)</li></ul></section>
-<section class="industry-card"><h3>Transportation</h3><ul><li>Road Transportation</li><li>Aviation</li><li>Marine Shipping</li><li>Rail Transportation</li><li>Public Transit (Buses &amp; Metro)</li><li>Construction &amp; Mining Equipment</li><li>Agricultural Transportation</li><li>Pipeline Transportation</li><li>Military Transportation</li><li>Space Transportation</li></ul></section>
-</div></section></main><div id="footer"></div></body></html>
+<section class="panel" id="who-we-are" aria-labelledby="overview-heading">
+<div class="intro-grid">
+<div class="overview">
+<div class="section-title"><h2 id="overview-heading">Who we are</h2></div>
+<p>Houston Chemical &amp; Energy LLC (HCE) is a Houston-based engineering, energy and AI consulting company. We combine chemical and process engineering expertise, industry knowledge, advanced analytics and intelligent digital technologies to help organizations improve asset performance, operational efficiency, safety and decision-making.</p>
+<p>Our focus spans chemical and petrochemical manufacturing, refining, oil and gas, power generation, renewable energy and emerging energy-transition sectors. With an emphasis on the U.S. Gulf Coast, we aim to connect established engineering practices with modern computational technologies.</p>
+<div class="philosophy">Our philosophy: combine engineering knowledge with intelligent technology to deliver practical, measurable business value.</div>
+</div>
+<div class="purpose">
+<article><h3>Our mission</h3><p>Empower energy and chemical organizations through engineering expertise, AI, advanced analytics and digital solutions that improve safety, reliability, efficiency, sustainability and profitability.</p></article>
+<article><h3>Our vision</h3><p>Become a trusted engineering and AI consulting partner for global chemical and energy industries, recognized for practical innovation, technical excellence and intelligent decision support.</p></article>
+</div>
+</div>
+</section>
+
+<section class="panel" id="services" aria-labelledby="services-heading">
+<div class="section-title"><h2 id="services-heading">What we do</h2></div>
+<div class="service-grid">
+<article class="service"><h3>Engineering &amp; technical consulting</h3><ul><li>Chemical and process engineering</li><li>Refinery and petrochemical process studies</li><li>Process design and optimization</li><li>Process safety, HAZOP and risk assessment</li><li>Equipment performance and reliability</li><li>Energy efficiency and emissions reduction</li><li>Feasibility and project engineering</li></ul></article>
+<article class="service"><h3>Oil &amp; gas consulting</h3><ul><li>Upstream development and production studies</li><li>Reservoir and asset evaluation</li><li>Midstream pipelines and gas processing</li><li>LNG infrastructure and terminal evaluation</li><li>Downstream refining and petrochemical optimization</li><li>Asset valuation and technical advisory</li></ul></article>
+<article class="service"><h3>AI &amp; advanced analytics</h3><ul><li>AI-assisted engineering calculations</li><li>Predictive maintenance and reliability analytics</li><li>Process performance monitoring</li><li>Operational decision support</li><li>Engineering data analysis and visualization</li><li>Machine learning applications</li><li>Intelligent technical knowledge systems</li></ul></article>
+<article class="service"><h3>Digital engineering tools</h3><ul><li>Interactive engineering calculators</li><li>Process flow diagram development</li><li>Hydraulics and equipment sizing</li><li>Process safety assessment tools</li><li>Engineering economics and project evaluation</li><li>Technical dashboards and reporting</li><li>Web-based engineering applications</li></ul></article>
+<article class="service"><h3>Energy markets &amp; business intelligence</h3><ul><li>Crude oil and natural gas market analysis</li><li>Refining and petrochemical market intelligence</li><li>Commodity price monitoring</li><li>Supply-demand and market trends</li><li>Project economics and investment screening</li><li>Strategic planning and business advisory</li></ul></article>
+<article class="service"><h3>Renewable energy &amp; energy transition</h3><ul><li>Solar and wind project evaluation</li><li>Battery energy storage systems</li><li>Green hydrogen and low-carbon fuels</li><li>Carbon capture, utilization and storage</li><li>Sustainable aviation and renewable fuels</li><li>Environmental and sustainability assessment</li><li>Energy transition strategy</li></ul></article>
+</div>
+<p class="availability">These are HCE's areas of service focus and technology development. Availability, scope and any required professional authorizations are confirmed for each engagement.</p>
+</section>
+
+<section class="panel" id="approach" aria-labelledby="approach-heading">
+<div class="section-title"><h2 id="approach-heading">Our approach</h2></div>
+<div class="process-grid">
+<article class="step"><div class="step-label">Step 1</div><h3>Understand the challenge</h3><p>Define engineering, operational, commercial and strategic objectives.</p></article>
+<article class="step"><div class="step-label">Step 2</div><h3>Apply engineering fundamentals</h3><p>Develop technically sound solutions using established principles and appropriate standards.</p></article>
+<article class="step"><div class="step-label">Step 3</div><h3>Integrate AI &amp; analytics</h3><p>Use intelligent computation, data analysis and automation to support decisions.</p></article>
+<article class="step"><div class="step-label">Step 4</div><h3>Deliver practical solutions</h3><p>Translate findings into actionable recommendations, tools and business insights.</p></article>
+<article class="step"><div class="step-label">Step 5</div><h3>Support continuous improvement</h3><p>Evaluate performance, identify opportunities and adapt to change.</p></article>
+</div>
+</section>
+
+<section class="panel" id="industries" aria-labelledby="industries-heading">
+<div class="section-title"><h2 id="industries-heading">Industries we serve</h2></div>
+<div class="industry-grid">
+<article class="industry"><h3>Oil &amp; gas upstream</h3><p>Exploration, reservoir, drilling, production and asset evaluation.</p></article>
+<article class="industry"><h3>Oil &amp; gas midstream</h3><p>Pipelines, gas processing, LNG, storage and terminals.</p></article>
+<article class="industry"><h3>Downstream refining</h3><p>Optimization, process safety, reliability and planning.</p></article>
+<article class="industry"><h3>Petrochemicals</h3><p>Process engineering, technology evaluation and plant optimization.</p></article>
+<article class="industry"><h3>Chemicals</h3><p>Process development, manufacturing efficiency and safety.</p></article>
+<article class="industry"><h3>Renewable energy</h3><p>Solar, wind, hydrogen and battery storage.</p></article>
+<article class="industry"><h3>Power &amp; utilities</h3><p>Energy systems, grid integration and power markets.</p></article>
+<article class="industry"><h3>Energy technology</h3><p>AI applications, digital engineering and analytics.</p></article>
+</div>
+<div class="product-focus">
+<h3>Product &amp; market coverage</h3>
+<div class="product-grid">
+<article><h4>Energy &amp; oil and gas</h4><p>LNG, C3-C4 LPG, NGLs, oil and gas, refinery fuels, coal, renewables.</p></article>
+<article><h4>Refinery fuels &amp; products</h4><p>Gasoline, ULSD, Jet A/A-1, kerosene, marine fuel oil, LPG, naphtha, heavy fuel oil, VGO, petroleum coke, asphalt/bitumen, fuel gas, residual fuel oil, heating oil, SAF, renewable diesel, biofuels and ethanol blends.</p></article>
+<article><h4>Chemicals</h4><p>Acetic acid, benzene, caustic soda, chlorine, electronic-grade acids and solvents, MEG, methanol, silicones, sulfuric acid, toluene and xylenes (MX, PX, OX).</p></article>
+<article><h4>Transportation</h4><p>Road, aviation, marine, rail, public transit, construction and mining equipment, agricultural transportation, pipelines, military and space transportation.</p></article>
+</div>
+</div>
+</section>
+
+<div class="lower-grid">
+<section class="panel" id="why-hce" aria-labelledby="why-heading">
+<div class="section-title"><h2 id="why-heading">Why choose HCE?</h2></div>
+<div class="item-grid">
+<article class="item"><h3>Engineering-driven intelligence</h3><p>Engineering fundamentals integrated with advanced computation.</p></article>
+<article class="item"><h3>Industry-focused solutions</h3><p>Relevant to chemical, refining, oil and gas and energy challenges.</p></article>
+<article class="item"><h3>AI-enabled innovation</h3><p>Practical applications for engineering productivity and decision-making.</p></article>
+<article class="item"><h3>U.S. Gulf Coast focus</h3><p>Aligned with a major refining, petrochemical, LNG and energy hub.</p></article>
+<article class="item"><h3>Technical &amp; commercial perspective</h3><p>Integrating feasibility, operations, economics and business objectives.</p></article>
+<article class="item"><h3>Practical digital solutions</h3><p>Accessible tools, useful analytics and actionable technical insights.</p></article>
+</div>
+</section>
+<section class="panel" id="commitment" aria-labelledby="values-heading">
+<div class="section-title"><h2 id="values-heading">Our commitment</h2></div>
+<div class="item-grid">
+<article class="item"><h3>Technical excellence</h3><p>Sound engineering principles.</p></article>
+<article class="item"><h3>Innovation</h3><p>AI and advanced digital technologies.</p></article>
+<article class="item"><h3>Safety</h3><p>Responsible engineering and risk management.</p></article>
+<article class="item"><h3>Integrity</h3><p>Objective, transparent assessments.</p></article>
+<article class="item"><h3>Sustainability</h3><p>Resource efficiency and lower-carbon solutions.</p></article>
+<article class="item"><h3>Client value</h3><p>Practical solutions and measurable results.</p></article>
+</div>
+</section>
+</div>
+
+<section class="future" aria-labelledby="future-heading"><h2 id="future-heading">Looking ahead</h2><p>Digital transformation, AI, changing energy markets and demands for operational efficiency are reshaping the chemical and energy industries. HCE aims to make advanced engineering knowledge, intelligent tools and data-driven decision support more accessible to businesses, engineers, investors and energy professionals.</p></section>
+
+<section class="contact" id="contact" aria-labelledby="contact-heading">
+<div><h2 id="contact-heading">Let's build smarter energy solutions together</h2><p>Whether you are evaluating an energy project, improving process performance, exploring AI applications or developing digital engineering solutions, we welcome opportunities to collaborate.</p><div class="contact-links"><a href="https://houstoncng.com/">Visit our website</a><a href="https://houstoncng.com/prod-library.html">Explore services</a><a href="https://houstoncng.com/Modeling.html">Engineering tools</a></div></div>
+<div class="company"><h3>Houston Chemical &amp; Energy LLC</h3><p>Houston, Texas, USA</p><p><a href="https://houstoncng.com/">houstoncng.com</a></p></div>
+</section>
+</main>
+<div id="footer"></div>
+</body>
+</html>
